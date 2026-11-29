@@ -46,3 +46,12 @@ instance/
 *.backup
 *.backup-*
 *.before_fix
+
+# Merchandise redesign backups
+*.before_stock_redesign
+backend/backups/
+
+# Older local code backups
+*.before_ticketing
+*.before_transaction_fixes
+*.before-ticketing

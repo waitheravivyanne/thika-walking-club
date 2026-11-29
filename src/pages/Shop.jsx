@@ -21,7 +21,16 @@ const API_BASE_URL = (
 const API_URL = `${API_BASE_URL}/api/merchandise`;
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-const COLOURS = ['Black', 'White', 'Green'];
+
+const PRODUCT_OPTIONS = {
+  tshirt: { sizes: SIZES, colours: ['Black', 'White'] },
+  hoodie: { sizes: SIZES, colours: ['Black', 'White'] },
+  cropped_hoodie: { sizes: SIZES, colours: ['Black', 'White'] },
+  vest_top: { sizes: SIZES, colours: ['Black', 'White'] },
+  crop_top: { sizes: SIZES, colours: ['Black', 'White'] },
+  shorts: { sizes: SIZES, colours: ['Black', 'White', 'Green'] },
+  hat: { sizes: ['ONE SIZE'], colours: ['Black', 'White'] }
+};
 
 function Shop() {
   const [products, setProducts] = useState([]);
@@ -75,6 +84,19 @@ function Shop() {
     );
   }, [products, search]);
 
+  const selectedOptions = selectedProduct
+    ? PRODUCT_OPTIONS[selectedProduct.product_type] || {
+        sizes: [...new Set(
+          selectedProduct.variants.map((variant) => variant.size)
+        )],
+        colours: [...new Set(
+          selectedProduct.variants.map((variant) => variant.colour)
+        )]
+      }
+    : { sizes: SIZES, colours: ['Black', 'White'] };
+
+  const isHat = selectedProduct?.product_type === 'hat';
+
   const availableVariant = selectedProduct?.variants?.find(
     (variant) =>
       variant.size === selectedSize &&
@@ -95,9 +117,24 @@ function Shop() {
     `KSh ${Number(price).toLocaleString('en-KE')}`;
 
   const openProduct = (product) => {
+    const options = PRODUCT_OPTIONS[product.product_type] || {
+      sizes: [...new Set(product.variants.map((variant) => variant.size))],
+      colours: [...new Set(product.variants.map((variant) => variant.colour))]
+    };
+
     setSelectedProduct(product);
-    setSelectedSize('M');
-    setSelectedColour('Black');
+    setSelectedSize(
+      product.product_type === 'hat'
+        ? 'ONE SIZE'
+        : options.sizes.includes('M')
+          ? 'M'
+          : options.sizes[0]
+    );
+    setSelectedColour(
+      options.colours.includes('Black')
+        ? 'Black'
+        : options.colours[0]
+    );
     setQuantity(1);
   };
 
@@ -417,22 +454,14 @@ function Shop() {
                   'Official Thika Walking Club merchandise.'}
               </p>
 
-              <div className="shop-option-group">
-                <h4>SELECT SIZE</h4>
+              {!isHat && (
+                <div className="shop-option-group">
+                  <h4>SELECT SIZE</h4>
 
-                <div className="shop-size-options">
-                  {SIZES.map((size) => {
-                    const inStock = selectedProduct.variants.some(
-                      (variant) =>
-                        variant.size === size &&
-                        variant.colour === selectedColour &&
-                        variant.stock_quantity > 0
-                    );
-
-                    return (
+                  <div className="shop-size-options">
+                    {selectedOptions.sizes.map((size) => (
                       <button
                         key={size}
-                        disabled={!inStock}
                         className={
                           selectedSize === size ? 'active' : ''
                         }
@@ -443,49 +472,39 @@ function Shop() {
                       >
                         {size}
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="shop-option-group">
                 <h4>SELECT COLOUR</h4>
 
                 <div className="shop-colour-options">
-                  {COLOURS.map((colour) => {
-                    const inStock = selectedProduct.variants.some(
-                      (variant) =>
-                        variant.size === selectedSize &&
-                        variant.colour === colour &&
-                        variant.stock_quantity > 0
-                    );
-
-                    return (
-                      <button
-                        key={colour}
-                        disabled={!inStock}
-                        className={
-                          selectedColour === colour ? 'active' : ''
-                        }
-                        onClick={() => {
-                          setSelectedColour(colour);
-                          setQuantity(1);
-                        }}
-                      >
-                        <span
-                          className={`shop-colour-dot ${colour.toLowerCase()}`}
-                        />
-                        {colour}
-                      </button>
-                    );
-                  })}
+                  {selectedOptions.colours.map((colour) => (
+                    <button
+                      key={colour}
+                      className={
+                        selectedColour === colour ? 'active' : ''
+                      }
+                      onClick={() => {
+                        setSelectedColour(colour);
+                        setQuantity(1);
+                      }}
+                    >
+                      <span
+                        className={`shop-colour-dot ${colour.toLowerCase()}`}
+                      />
+                      {colour}
+                    </button>
+                  ))}
                 </div>
               </div>
 
               <div className="shop-stock">
                 {availableVariant?.stock_quantity > 0
-                  ? `${availableVariant.stock_quantity} AVAILABLE`
-                  : 'CURRENTLY OUT OF STOCK'}
+                  ? 'IN STOCK'
+                  : 'SOLD OUT'}
               </div>
 
               <div className="shop-quantity-row">
@@ -591,7 +610,7 @@ function Shop() {
 
                       <div className="shop-cart-item-details">
                         <h3>{item.name}</h3>
-                        <p>{item.size} · {item.colour}</p>
+                        <p>{item.size !== 'ONE SIZE' && `${item.size} · `}{item.colour}</p>
                         <strong>{formatPrice(item.price)}</strong>
 
                         <div className="shop-quantity-control">
@@ -683,7 +702,7 @@ function Shop() {
               {cart.map((item) => (
                 <div className="shop-checkout-summary-row" key={item.variant_id}>
                   <span>
-                    {item.name} ({item.size}, {item.colour}) × {item.quantity}
+                    {item.name} ({item.size !== 'ONE SIZE' ? `${item.size}, ` : ''}{item.colour}) × {item.quantity}
                   </span>
                   <strong>{formatPrice(item.price * item.quantity)}</strong>
                 </div>

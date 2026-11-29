@@ -29,7 +29,19 @@ const API_BASE_URL = (
 const API_URL = `${API_BASE_URL}/api/merchandise`;
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-const COLOURS = ['Black', 'White'];
+
+const PRODUCT_OPTIONS = {
+  tshirt: { label: 'T-SHIRT', sizes: SIZES, colours: ['Black', 'White'] },
+  hoodie: { label: 'TWC HOODIES', sizes: SIZES, colours: ['Black', 'White'] },
+  cropped_hoodie: { label: 'TWC CROPPED HOODIES', sizes: SIZES, colours: ['Black', 'White'] },
+  vest_top: { label: 'VEST TOPS', sizes: SIZES, colours: ['Black', 'White'] },
+  crop_top: { label: 'TWC CROP TOPS', sizes: SIZES, colours: ['Black', 'White'] },
+  shorts: { label: 'TWC BRANDED SHORTS', sizes: SIZES, colours: ['Black', 'White', 'Green'] },
+  hat: { label: 'TWC HATS', sizes: ['ONE SIZE'], colours: ['Black', 'White'] }
+};
+
+const getProductOptions = (productType) =>
+  PRODUCT_OPTIONS[productType] || PRODUCT_OPTIONS.tshirt;
 
 const ORDER_STATUSES = [
   'Pending',
@@ -45,16 +57,18 @@ const PAYMENT_STATUSES = [
   'Rejected'
 ];
 
-const createEmptyForm = () => {
+const createEmptyForm = (productType = 'tshirt') => {
+  const options = getProductOptions(productType);
   const stock = {};
 
-  SIZES.forEach((size) => {
-    COLOURS.forEach((colour) => {
-      stock[`stock_${size}_${colour}`] = '0';
+  options.sizes.forEach((size) => {
+    options.colours.forEach((colour) => {
+      stock[`stock_${size}_${colour}`] = '100';
     });
   });
 
   return {
+    product_type: productType,
     name: '',
     description: '',
     price: '',
@@ -159,6 +173,18 @@ function AdminMerchandise() {
   }, []);
 
   const updateField = (name, value) => {
+    if (name === 'product_type') {
+      setForm((previous) => ({
+        ...createEmptyForm(value),
+        name: previous.name,
+        description: previous.description,
+        price: previous.price,
+        is_published: previous.is_published,
+        image: previous.image
+      }));
+      return;
+    }
+
     setForm((previous) => ({
       ...previous,
       [name]: value
@@ -195,8 +221,10 @@ function AdminMerchandise() {
   };
 
   const openEditProduct = (product) => {
+    const productType = product.product_type || 'tshirt';
+
     const nextForm = {
-      ...createEmptyForm(),
+      ...createEmptyForm(productType),
       name: product.name || '',
       description: product.description || '',
       price: String(product.price ?? ''),
@@ -204,12 +232,16 @@ function AdminMerchandise() {
       image: null
     };
 
-    (product.variants || []).forEach((variant) => {
-      const key = `stock_${variant.size}_${variant.colour}`;
+    const options = getProductOptions(productType);
 
-      nextForm[key] = String(
-        variant.stock_quantity ?? 0
-      );
+    (product.variants || []).forEach((variant) => {
+      if (
+        options.sizes.includes(variant.size) &&
+        options.colours.includes(variant.colour)
+      ) {
+        const key = `stock_${variant.size}_${variant.colour}`;
+        nextForm[key] = String(variant.stock_quantity ?? 0);
+      }
     });
 
     setEditingProduct(product);
@@ -240,11 +272,11 @@ function AdminMerchandise() {
       return;
     }
 
-    for (const size of SIZES) {
-      for (const colour of COLOURS) {
-        const value = Number(
-          form[`stock_${size}_${colour}`]
-        );
+    const productOptions = getProductOptions(form.product_type);
+
+    for (const size of productOptions.sizes) {
+      for (const colour of productOptions.colours) {
+        const value = Number(form[`stock_${size}_${colour}`]);
 
         if (!Number.isInteger(value) || value < 0) {
           setError('Stock quantities must be whole numbers of zero or more.');
@@ -268,15 +300,18 @@ function AdminMerchandise() {
         String(form.is_published)
       );
 
+      if (!editingProduct) {
+        body.append('product_type', form.product_type);
+      }
+
       if (form.image) {
         body.append('image', form.image);
       }
 
-      SIZES.forEach((size) => {
-        COLOURS.forEach((colour) => {
+      productOptions.sizes.forEach((size) => {
+        productOptions.colours.forEach((colour) => {
           const key = `stock_${size}_${colour}`;
-
-          body.append(key, form[key] || '0');
+          body.append(key, form[key] ?? '100');
         });
       });
 
@@ -962,6 +997,25 @@ function AdminMerchandise() {
                   />
                 </label>
 
+                {!editingProduct && (
+                  <label className="merchandise-form-full">
+                    PRODUCT TYPE
+
+                    <select
+                      value={form.product_type}
+                      onChange={(event) =>
+                        updateField('product_type', event.target.value)
+                      }
+                    >
+                      {Object.entries(PRODUCT_OPTIONS).map(([type, option]) => (
+                        <option key={type} value={type}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+
                 <label>
                   PRICE (KSh)
 
@@ -1061,50 +1115,36 @@ function AdminMerchandise() {
                     <thead>
                       <tr>
                         <th>SIZE</th>
-                        <th>BLACK</th>
-                        <th>WHITE</th>
+                        {getProductOptions(form.product_type).colours.map((colour) => (
+                          <th key={colour}>{colour.toUpperCase()}</th>
+                        ))}
                       </tr>
                     </thead>
 
                     <tbody>
-
-                      {SIZES.map((size) => (
-
+                      {getProductOptions(form.product_type).sizes.map((size) => (
                         <tr key={size}>
-
                           <td>{size}</td>
 
-                          {COLOURS.map((colour) => {
-
+                          {getProductOptions(form.product_type).colours.map((colour) => {
                             const key = `stock_${size}_${colour}`;
 
                             return (
-
                               <td key={key}>
-
                                 <input
                                   type="number"
                                   min="0"
                                   step="1"
-                                  value={form[key]}
+                                  value={form[key] ?? '100'}
                                   onChange={(event) =>
-                                    updateField(
-                                      key,
-                                      event.target.value
-                                    )
+                                    updateField(key, event.target.value)
                                   }
                                 />
-
                               </td>
-
                             );
-
                           })}
-
                         </tr>
-
                       ))}
-
                     </tbody>
 
                   </table>

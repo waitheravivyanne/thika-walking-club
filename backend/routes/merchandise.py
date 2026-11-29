@@ -31,8 +31,42 @@ from cloudinary_storage import (
 
 merchandise_bp = Blueprint("merchandise", __name__)
 
-ALLOWED_SIZES = {"XS", "S", "M", "L", "XL", "XXL"}
-ALLOWED_COLOURS = {"Black", "White"}
+STANDARD_SIZES = ["XS", "S", "M", "L", "XL", "XXL"]
+
+PRODUCT_OPTIONS = {
+    "tshirt": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White"]
+    },
+    "hoodie": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White"]
+    },
+    "cropped_hoodie": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White"]
+    },
+    "vest_top": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White"]
+    },
+    "crop_top": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White"]
+    },
+    "shorts": {
+        "sizes": STANDARD_SIZES,
+        "colours": ["Black", "White", "Green"]
+    },
+    "hat": {
+        "sizes": ["ONE SIZE"],
+        "colours": ["Black", "White"]
+    }
+}
+
+ALLOWED_PRODUCT_TYPES = set(PRODUCT_OPTIONS)
+ALLOWED_SIZES = set(STANDARD_SIZES) | {"ONE SIZE"}
+ALLOWED_COLOURS = {"Black", "White", "Green"}
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 MAX_FILE_SIZE = 8 * 1024 * 1024
 
@@ -158,7 +192,7 @@ def serialize_variant(variant):
     }
 
 
-def serialize_product(product):
+def serialize_product(product, public=False):
     stored_image = product.image_url
 
     if is_cloudinary_image(stored_image):
@@ -167,16 +201,27 @@ def serialize_product(product):
         # Preserve existing local image URLs.
         image_url = stored_image
 
+    variants = product.variants
+
+    # Customers should only see the ONE SIZE hat variants.
+    # Keep legacy hat variants available to administrators.
+    if public and product.product_type == "hat":
+        variants = [
+            variant for variant in variants
+            if variant.size == "ONE SIZE"
+        ]
+
     return {
         "id": product.id,
         "name": product.name,
         "description": product.description,
+        "product_type": product.product_type,
         "price": float(product.price),
         "image_url": image_url,
         "is_published": product.is_published,
         "variants": [
             serialize_variant(variant)
-            for variant in product.variants
+            for variant in variants
         ],
         "created_at": (
             product.created_at.isoformat()
@@ -201,7 +246,7 @@ def public_products():
     return jsonify({
         "status": "success",
         "products": [
-            serialize_product(product)
+            serialize_product(product, public=True)
             for product in products
         ]
     }), 200
@@ -226,7 +271,7 @@ def public_product_detail(product_id):
 
     return jsonify({
         "status": "success",
-        "product": serialize_product(product)
+        "product": serialize_product(product, public=True)
     }), 200
 
 
@@ -281,6 +326,15 @@ def create_product():
     name = (request.form.get("name") or "").strip()
     description = (request.form.get("description") or "").strip()
     price_value = request.form.get("price")
+    product_type = (request.form.get("product_type") or "").strip()
+
+    if product_type not in PRODUCT_OPTIONS:
+        return jsonify({
+            "status": "error",
+            "message": "Select a valid product type."
+        }), 400
+
+    options = PRODUCT_OPTIONS[product_type]
 
     published = (
         request.form.get(
@@ -333,6 +387,7 @@ def create_product():
         name=name,
         description=description,
         price=price,
+        product_type=product_type,
         image_url=image_url,
         is_published=published
     )
@@ -341,13 +396,13 @@ def create_product():
         db.session.add(product)
         db.session.flush()
 
-        for size in sorted(ALLOWED_SIZES):
+        for size in options["sizes"]:
 
-            for colour in sorted(ALLOWED_COLOURS):
+            for colour in options["colours"]:
 
                 stock_value = request.form.get(
                     f"stock_{size}_{colour}",
-                    "0"
+                    "100"
                 )
 
                 try:
@@ -448,6 +503,20 @@ def update_product(product_id):
     price_value = request.form.get("price")
     published = request.form.get("is_published")
 
+    submitted_type = request.form.get("product_type")
+    if submitted_type is not None and submitted_type != product.product_type:
+        return jsonify({
+            "status": "error",
+            "message": "Product type cannot be changed after creation."
+        }), 400
+
+    options = PRODUCT_OPTIONS.get(product.product_type)
+    if options is None:
+        return jsonify({
+            "status": "error",
+            "message": "This product has an invalid product type."
+        }), 400
+
     if name is not None:
 
         name = name.strip()
@@ -509,9 +578,9 @@ def update_product(product_id):
 
     try:
 
-        for size in sorted(ALLOWED_SIZES):
+        for size in options["sizes"]:
 
-            for colour in sorted(ALLOWED_COLOURS):
+            for colour in options["colours"]:
 
                 key = f"stock_{size}_{colour}"
                 value = request.form.get(key)
@@ -732,9 +801,16 @@ def place_order():
                     "A selected product is unavailable."
                 )
 
+            product_options = PRODUCT_OPTIONS.get(
+                product.product_type
+            )
+
+            if not product_options:
+                raise ValueError("Invalid product type.")
+
             if (
-                variant.size not in ALLOWED_SIZES
-                or variant.colour not in ALLOWED_COLOURS
+                variant.size not in product_options["sizes"]
+                or variant.colour not in product_options["colours"]
             ):
                 raise ValueError("Invalid product option.")
 
