@@ -478,3 +478,27 @@ class TrainingEnquiry(db.Model):
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+
+class SiteVisit(db.Model):
+    __tablename__ = "site_visits"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    visitor_hash = db.Column(
+        db.String(64),
+        nullable=False,
+        index=True
+    )
+
+    page_path = db.Column(
+        db.String(255),
+        nullable=False,
+        index=True
+    )
+
+    visited_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        index=True
+    )

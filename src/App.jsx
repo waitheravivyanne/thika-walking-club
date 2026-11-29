@@ -6,7 +6,7 @@ import {
   useLocation
 } from 'react-router-dom';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -32,10 +32,37 @@ import AdminEvents from './pages/AdminEvents';
 import AdminPhotos from './pages/AdminPhotos';
 import AdminAdvertisements from './pages/AdminAdvertisements';
 import AdminTraining from './pages/AdminTraining';
-
 import Advertise from './pages/Advertise';
 import PersonalTraining from './pages/PersonalTraining';
-// import Membership from './pages/Membership';
+import AdminAnalytics from './pages/AdminAnalytics';
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+).replace(/\/$/, '');
+
+function getVisitorId() {
+  const storageKey = 'twc_analytics_visitor_id';
+
+  try {
+    let visitorId = localStorage.getItem(storageKey);
+
+    if (!visitorId) {
+      visitorId = (
+        typeof crypto !== 'undefined' &&
+        typeof crypto.randomUUID === 'function'
+      )
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+
+      localStorage.setItem(storageKey, visitorId);
+    }
+
+    return visitorId;
+  } catch (error) {
+    // If browser storage is unavailable, use a temporary identifier.
+    return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
+}
 
 // Automatically scroll to the top when the page changes.
 function ScrollToTop() {
@@ -47,6 +74,54 @@ function ScrollToTop() {
       left: 0,
       behavior: 'instant'
     });
+  }, [pathname]);
+
+  return null;
+}
+
+// Track anonymous visits to public website pages.
+// Track anonymous visits to public website pages.
+function SiteAnalytics() {
+  const { pathname } = useLocation();
+  const lastTrackedPath = useRef('');
+
+  useEffect(() => {
+    // Prevent duplicate tracking of the same navigation.
+    if (lastTrackedPath.current === pathname) {
+      return;
+    }
+
+    lastTrackedPath.current = pathname;
+
+    const excludedPages = [
+      '/login',
+      '/activate',
+      '/member-dashboard'
+    ];
+
+    const isAdminPage = pathname.toLowerCase().startsWith('/admin');
+    const isExcludedPage = excludedPages.includes(pathname);
+
+    if (isAdminPage || isExcludedPage) {
+      return;
+    }
+
+    const visitorId = getVisitorId();
+
+    fetch(`${API_BASE_URL}/api/analytics/visit`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        visitor_id: visitorId,
+        page_path: pathname
+      }),
+      credentials: 'omit'
+    }).catch(() => {
+      // Analytics failures must never interrupt website browsing.
+    });
+
   }, [pathname]);
 
   return null;
@@ -66,12 +141,14 @@ function AppContent() {
     '/admin/events',
     '/admin/photos',
     '/admin/advertisements',
-    '/admin/training'
+    '/admin/training',
+    'admin/analytics'
   ].includes(location.pathname);
 
   return (
     <>
       <ScrollToTop />
+      <SiteAnalytics />
 
       {!isAccountPage && <Navbar />}
 
@@ -103,7 +180,6 @@ function AppContent() {
         <Route path="/admin/testimonials" element={<AdminTestimonials />} />
         <Route path="/admin/events" element={<AdminEvents />} />
         <Route path="/admin/photos" element={<AdminPhotos />} />
-        {/* <Route path="/membership" element={<Membership />} /> */}
 
         {/* ADMIN ADVERTISEMENTS AND TRAINING */}
         <Route
@@ -115,10 +191,17 @@ function AppContent() {
           path="/admin/training"
           element={<AdminTraining />}
         />
+        <Route
+  path="/admin/analytics"
+  element={<AdminAnalytics />}
+/>
       </Routes>
 
       {!isAccountPage && <Footer />}
     </>
+
+
+
   );
 }
 

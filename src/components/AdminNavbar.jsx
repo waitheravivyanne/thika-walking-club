@@ -25,6 +25,7 @@ function AdminNavbar() {
 
   const adminLinks = [
     { label: 'Dashboard', path: '/admin-dashboard', end: true },
+    { label: 'Website Analytics', path: '/admin/analytics' },
     { label: 'Memberships', path: '/admin/members' },
     { label: 'Merchandise', path: '/admin/merchandise' },
     { label: 'Feedback', path: '/admin/feedback' },

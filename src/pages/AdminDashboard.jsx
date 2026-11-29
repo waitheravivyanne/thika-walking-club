@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -8,7 +9,8 @@ import {
   LogOut,
   RefreshCw,
   ArrowRight,
-  ShieldCheck
+  ShieldCheck,
+  BarChart3
 } from 'lucide-react';
 
 import AdminNavbar from '../components/AdminNavbar';
@@ -158,6 +160,7 @@ function AdminDashboard() {
 
         <div className="admin-management-grid">
 
+          {/* MEMBERSHIP MANAGEMENT */}
           <button
             className="admin-management-card"
             onClick={() => navigate('/admin/members')}
@@ -179,6 +182,7 @@ function AdminDashboard() {
             </div>
           </button>
 
+          {/* FEEDBACK MANAGEMENT */}
           <button
             className="admin-management-card"
             onClick={() => navigate('/admin/feedback')}
@@ -200,6 +204,7 @@ function AdminDashboard() {
             </div>
           </button>
 
+          {/* MERCHANDISE MANAGEMENT */}
           <button
             className="admin-management-card"
             onClick={() => navigate('/admin/merchandise')}
@@ -221,6 +226,7 @@ function AdminDashboard() {
             </div>
           </button>
 
+          {/* EVENTS MANAGEMENT */}
           <button
             className="admin-management-card"
             onClick={() => navigate('/admin/events')}
@@ -238,6 +244,30 @@ function AdminDashboard() {
 
             <div className="admin-card-link">
               MANAGE EVENTS
+              <ArrowRight size={18} />
+            </div>
+          </button>
+
+          {/* WEBSITE ANALYTICS */}
+          <button
+            className="admin-management-card"
+            onClick={() => navigate('/admin/analytics')}
+          >
+            <div className="admin-card-icon">
+              <BarChart3 size={32} />
+            </div>
+
+            <div className="admin-card-content">
+              <span>WEBSITE PERFORMANCE</span>
+              <h3>Website Analytics</h3>
+              <strong>→</strong>
+              <p>
+                View website visits, traffic trends and popular pages
+              </p>
+            </div>
+
+            <div className="admin-card-link">
+              VIEW ANALYTICS
               <ArrowRight size={18} />
             </div>
           </button>

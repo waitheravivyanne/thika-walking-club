@@ -18,6 +18,8 @@ from routes.merchandise import merchandise_bp
 from routes.testimonials import testimonials_bp
 from routes.advertisements import advertisements_bp
 from routes.personal_training import training_bp
+from routes.analytics import analytics_bp
+
 load_dotenv()
 
 
@@ -105,6 +107,11 @@ def create_app():
     training_bp,
     url_prefix="/api/training"
 )
+
+    app.register_blueprint(
+    analytics_bp,
+    url_prefix="/api/analytics"
+    )
 
     @app.route("/api/stats", methods=["GET"])
     def public_stats():
