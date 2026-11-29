@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LockKeyhole, Mail, CheckCircle, AlertCircle } from 'lucide-react';
 
+import '../styles/PasswordPages.css';
 import '../styles/Login.css';
 
 const API_BASE_URL = (
@@ -173,6 +174,9 @@ function Login() {
           </button>
 
         </form>
+<p className="member-login-forgot">
+  <Link to="/forgot-password">Forgot Password?</Link>
+</p>
 
         <p className="member-login-register">
           Not yet a member? <Link to="/register">Apply to join TWC</Link>

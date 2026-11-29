@@ -21,6 +21,9 @@ import Partnerships from './pages/Partnerships';
 import Register from './pages/Register';
 import Activate from './pages/Activate';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import ChangePassword from './pages/ChangePassword';
 import MemberDashboard from './pages/MemberDashboard';
 
 import AdminDashboard from './pages/AdminDashboard';
@@ -95,6 +98,9 @@ function SiteAnalytics() {
 
     const excludedPages = [
       '/login',
+      '/forgot-password',
+      '/reset-password',
+      '/change-password',
       '/activate',
       '/member-dashboard'
     ];
@@ -133,6 +139,9 @@ function AppContent() {
   const isAccountPage = [
     '/activate',
     '/login',
+    '/forgot-password',
+    '/reset-password',
+    '/change-password',
     '/admin-dashboard',
     '/admin/members',
     '/admin/merchandise',
@@ -142,7 +151,7 @@ function AppContent() {
     '/admin/photos',
     '/admin/advertisements',
     '/admin/training',
-    'admin/analytics'
+    '/admin/analytics'
   ].includes(location.pathname);
 
   return (
@@ -170,6 +179,9 @@ function AppContent() {
         {/* MEMBER ACCOUNT */}
         <Route path="/activate" element={<Activate />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/member-dashboard" element={<MemberDashboard />} />
 
         {/* ADMIN DASHBOARD */}

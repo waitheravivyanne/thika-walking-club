@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   UserRound,
+  LockKeyhole,
   Mail,
   Phone,
   ShieldCheck,
@@ -25,6 +26,7 @@ import {
   Award
 } from 'lucide-react';
 
+import '../styles/PasswordPages.css';
 import '../styles/MemberDashboard.css';
 
 const API_BASE_URL = (
@@ -549,6 +551,14 @@ function MemberDashboard() {
           >
             <LogOut size={17} />
             LOG OUT
+          </button>
+          <button
+            type="button"
+            className="member-change-password-button"
+            onClick={() => navigate('/change-password')}
+          >
+            <LockKeyhole size={17} />
+            CHANGE PASSWORD
           </button>
         </div>
 

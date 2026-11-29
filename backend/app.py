@@ -3,13 +3,14 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
 from extensions import db, migrate, jwt
-from models import MembershipApplication, Member, WebsitePhoto, Testimonial, Advertisement, TrainingEnquiry
+from models import MembershipApplication, Member, WebsitePhoto, Testimonial, Advertisement, TrainingEnquiry, PasswordResetToken
 import os
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from routes.membership import membership_bp
 from routes.admin import admin_bp
 from routes.auth import auth_bp
+from routes.passwords import passwords_bp
 from routes.activation import activation_bp
 from routes.feedback import feedback_bp
 from routes.events import events_bp
@@ -68,6 +69,10 @@ def create_app():
     auth_bp,
     url_prefix="/api/auth"
 )
+    app.register_blueprint(
+        passwords_bp,
+        url_prefix="/api/auth"
+    )
 
     app.register_blueprint(
     admin_bp,
