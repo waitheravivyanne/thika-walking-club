@@ -202,7 +202,7 @@ function Advertise() {
             <div>
               <h3>M-Pesa Payment</h3>
               <p>Pay through our official Buy Goods Till:</p>
-              <strong>123456</strong>
+              <strong>1874272</strong>
               <span>THIKA WALKING HUB</span>
             </div>
           </div>

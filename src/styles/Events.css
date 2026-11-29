@@ -359,3 +359,84 @@
 .event-card p.event-description {
   color: #222222 !important;
 }
+/* =====================================
+   MULTI-TICKET BOOKING
+===================================== */
+
+.event-quantity-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px;
+  background: #f4f8f4;
+  border: 1px solid #dce8dc;
+  border-radius: 10px;
+}
+
+.event-quantity-box label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #173d27;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event-quantity-box input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #b9cbbb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #17251b;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.event-quantity-box input:focus {
+  outline: none;
+  border-color: #237a43;
+  box-shadow: 0 0 0 3px rgba(35, 122, 67, 0.12);
+}
+
+.event-quantity-box small {
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.event-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d5e2d5;
+  color: #173d27;
+  font-family: 'Poppins', sans-serif;
+}
+
+.event-total span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event-total strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .event-quantity-box {
+    padding: 13px;
+  }
+
+  .event-total strong {
+    font-size: 16px;
+  }
+}

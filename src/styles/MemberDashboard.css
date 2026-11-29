@@ -1484,3 +1484,145 @@
     transform: none;
   }
 }
+
+/* MULTI-TICKET BOOKING AND QR TICKETS */
+
+.member-event-booking {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 16px;
+  background: #f0f7f1;
+  border-radius: 10px;
+}
+
+.member-event-booking label,
+.member-event-payment label {
+  font-weight: 700;
+  font-size: 12px;
+  color: #101510;
+}
+
+.member-event-booking input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid #b8cdbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.member-event-total {
+  font-weight: 800;
+  color: #005c24;
+  margin: 5px 0;
+}
+
+.member-event-payment {
+  display: grid;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid #cbdccc;
+}
+
+.member-event-payment p,
+.member-event-payment small {
+  color: #26352a;
+  line-height: 1.6;
+}
+
+.member-booking-summary {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f0f7f1;
+  border-radius: 8px;
+}
+
+.member-booking-summary p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.member-ticket-list {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #dce5dd;
+}
+
+.member-ticket-list h4 {
+  margin: 0 0 14px;
+  color: #005c24;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.member-ticket-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f7fbf8;
+  border: 1px solid #dce8de;
+  border-radius: 10px;
+}
+
+.member-ticket-qr {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  border-radius: 6px;
+}
+
+.member-ticket-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.member-ticket-info {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.member-ticket-info strong {
+  color: #101510;
+  overflow-wrap: anywhere;
+}
+
+.member-ticket-info span {
+  color: #005c24;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.member-ticket-pending {
+  margin-top: 14px;
+  color: #6b6250;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .member-ticket-item {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .member-ticket-qr {
+    flex-basis: 100px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .member-booking-summary {
+    padding: 11px;
+  }
+}
+

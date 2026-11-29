@@ -381,7 +381,7 @@ function AdminAdvertisements() {
 
                       <div>
                         <span>Payment destination</span>
-                        <strong>123456 — THIKA WALKING HUB</strong>
+                        <strong>1874272 — THIKA WALKING HUB</strong>
                       </div>
                     </div>
 

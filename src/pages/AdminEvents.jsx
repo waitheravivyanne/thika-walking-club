@@ -51,6 +51,9 @@ function AdminEvents() {
   const [registrationLoading, setRegistrationLoading] = useState(false);
 
   const [paymentSavingId, setPaymentSavingId] = useState(null);
+  const [resendingTicketsId, setResendingTicketsId] = useState(null);
+  const [checkingIn, setCheckingIn] = useState(false);
+  const [qrToken, setQrToken] = useState('');
 
   const token = localStorage.getItem('twc_member_token');
 
@@ -308,6 +311,91 @@ function AdminEvents() {
 
     } finally {
       setPaymentSavingId(null);
+    }
+  };
+
+  // ==========================================
+  // RESEND BOOKING TICKETS
+  // ==========================================
+
+  const resendTickets = async (registration) => {
+    if (!window.confirm(
+      `Resend the tickets for booking ${registration.booking_reference}?`
+    )) {
+      return;
+    }
+
+    setResendingTicketsId(registration.id);
+    setError('');
+    setMessage('');
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/events/admin/registrations/${registration.id}/resend-tickets`,
+        {
+          method: 'POST',
+          headers: requestHeaders
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to resend tickets.');
+      }
+
+      setMessage(result.message);
+      await viewRegistrations(selectedEvent);
+
+    } catch (err) {
+      setError(err.message || 'Unable to resend tickets.');
+    } finally {
+      setResendingTicketsId(null);
+    }
+  };
+
+  // ==========================================
+  // CHECK IN ONE TICKET
+  // ==========================================
+
+  const checkInTicket = async (tokenValue = qrToken) => {
+    const cleanToken = tokenValue.trim();
+
+    if (!cleanToken) {
+      setError('Enter or scan a ticket QR code first.');
+      return;
+    }
+
+    setCheckingIn(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/events/admin/tickets/check-in`,
+        {
+          method: 'POST',
+          headers: requestHeaders,
+          body: JSON.stringify({ qr_token: cleanToken })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Ticket check-in failed.');
+      }
+
+      setMessage(result.message);
+      setQrToken('');
+
+      if (selectedEvent) {
+        await viewRegistrations(selectedEvent);
+      }
+    } catch (err) {
+      setError(err.message || 'Ticket check-in failed.');
+    } finally {
+      setCheckingIn(false);
     }
   };
 
@@ -715,6 +803,29 @@ function AdminEvents() {
 
               <div className="event-registration-list">
 
+                <form
+                  className="admin-ticket-checkin"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    checkInTicket();
+                  }}
+                >
+                  <h3> TICKET QR CHECK-IN </h3>
+                  <p>Enter the decoded QR token to check in one ticket.</p>
+                  <div className="admin-ticket-checkin-controls">
+                    <input
+                      type="text"
+                      value={qrToken}
+                      onChange={(event) => setQrToken(event.target.value)}
+                      placeholder="Paste ticket QR token"
+                      required
+                    />
+                    <button type="submit" disabled={checkingIn}>
+                      {checkingIn ? 'CHECKING IN...' : 'CHECK IN TICKET'}
+                    </button>
+                  </div>
+                </form>
+
                 {registrations.map((registration) => (
 
                   <article
@@ -785,7 +896,7 @@ function AdminEvents() {
 
                         <p>
                           <strong>Amount:</strong>{' '}
-                          KSh {Number(registration.fee).toLocaleString()}
+                          KSh {Number(registration.total_amount ?? registration.fee).toLocaleString()}
                         </p>
 
                         <p>
@@ -888,6 +999,88 @@ function AdminEvents() {
                       </div>
 
                     )}
+
+                    {/* BOOKING AND TICKET DETAILS */}
+
+                    <div className="admin-booking-ticket-details">
+                      <h4>BOOKING DETAILS</h4>
+
+                      <p>
+                        <strong>Booking reference:</strong>{' '}
+                        {registration.booking_reference || 'Not available'}
+                      </p>
+
+                      <p>
+                        <strong>Tickets booked:</strong>{' '}
+                        {registration.ticket_quantity || 1}
+                      </p>
+
+                      <p>
+                        <strong>Total booking amount:</strong>{' '}
+                        KSh {Number(
+                          registration.total_amount ?? registration.fee ?? 0
+                        ).toLocaleString()}
+                      </p>
+
+                      <h4>INDIVIDUAL TICKETS</h4>
+
+                      {registration.tickets?.length > 0 ? (
+                        <>
+                          <div className="admin-issued-ticket-list">
+                            {registration.tickets.map((ticket) => (
+                              <div
+                                className="admin-issued-ticket"
+                                key={ticket.id}
+                              >
+                                {ticket.qr_code && (
+                                  <img
+                                    src={ticket.qr_code}
+                                    alt={`QR code for ${ticket.ticket_number}`}
+                                  />
+                                )}
+
+                                <div>
+                                  <strong>{ticket.ticket_number}</strong>
+                                  <span className={
+                                    ticket.checked_in
+                                      ? 'admin-ticket-checked-in'
+                                      : 'admin-ticket-not-checked-in'
+                                  }>
+                                    {ticket.checked_in
+                                      ? 'CHECKED IN'
+                                      : 'NOT CHECKED IN'}
+                                  </span>
+                                  {ticket.checked_in_at && (
+                                    <small>
+                                      Checked in: {new Date(
+                                        ticket.checked_in_at
+                                      ).toLocaleString()}
+                                    </small>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            className="admin-resend-tickets-button"
+                            onClick={() => resendTickets(registration)}
+                            disabled={resendingTicketsId === registration.id}
+                          >
+                            <RefreshCw size={16} />
+                            {resendingTicketsId === registration.id
+                              ? 'RESENDING...'
+                              : 'RESEND TICKET EMAIL'}
+                          </button>
+                        </>
+                      ) : (
+                        <p className="admin-no-tickets">
+                          Tickets have not been issued yet. For paid bookings,
+                          verify the M-Pesa payment first.
+                        </p>
+                      )}
+                    </div>
 
                   </article>
 

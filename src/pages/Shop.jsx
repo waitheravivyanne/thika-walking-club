@@ -724,7 +724,7 @@ function Shop() {
               <div className="shop-payment-notice">
                 <h3>M-PESA BUY GOODS PAYMENT</h3>
                 <p>Pay for your merchandise using the official club Till:</p>
-                <strong>BUY GOODS TILL NUMBER: 123456</strong>
+                <strong>BUY GOODS TILL NUMBER: 1874272</strong>
                 <p><strong>Business name: THIKA WALKING HUB</strong></p>
                 <p>
                   After making payment, enter your M-Pesa transaction code

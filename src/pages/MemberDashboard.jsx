@@ -109,6 +109,8 @@ function MemberDashboard() {
   const [eventsError, setEventsError] = useState('');
   const [eventMessage, setEventMessage] = useState('');
   const [registering, setRegistering] = useState(null);
+  const [eventTicketQuantities, setEventTicketQuantities] = useState({});
+  const [eventMpesaCodes, setEventMpesaCodes] = useState({});
 
   const [testimonial, setTestimonial] = useState(null);
   const [testimonialMessage, setTestimonialMessage] = useState('');
@@ -400,6 +402,25 @@ function MemberDashboard() {
       return;
     }
 
+    const quantity = Number(eventTicketQuantities[event.id] ?? 1);
+    const isPaid = Number(event.fee) > 0;
+    const mpesaCode = (eventMpesaCodes[event.id] || '').trim();
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      setEventMessage('Please select between 1 and 10 tickets.');
+      return;
+    }
+
+    if (isPaid && !mpesaCode) {
+      setEventMessage('Please enter your M-Pesa transaction code.');
+      return;
+    }
+
+    if (isPaid && mpesaCode.length > 40) {
+      setEventMessage('The M-Pesa transaction code is too long.');
+      return;
+    }
+
     setRegistering(event.id);
     setEventMessage('');
     setEventsError('');
@@ -412,7 +433,11 @@ function MemberDashboard() {
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json'
-          }
+          },
+          body: JSON.stringify({
+            ticket_quantity: quantity,
+            mpesa_transaction_code: isPaid ? mpesaCode : ''
+          })
         }
       );
 
@@ -425,6 +450,14 @@ function MemberDashboard() {
       }
 
       setEventMessage(result.message);
+      setEventTicketQuantities(previous => ({
+        ...previous,
+        [event.id]: 1
+      }));
+      setEventMpesaCodes(previous => ({
+        ...previous,
+        [event.id]: ''
+      }));
 
       await loadMemberEvents(token);
 
@@ -782,11 +815,13 @@ function MemberDashboard() {
           ) : (
             <div className="member-events-grid">
               {events.map(event => {
-                const isRegistered = registeredEventIds.includes(event.id);
                 const isFull = (
                   event.capacity !== null &&
                   event.registered_count >= event.capacity
                 );
+                const isPaid = Number(event.fee) > 0;
+                const quantity = Number(eventTicketQuantities[event.id] ?? 1);
+                const totalAmount = Number(event.fee) * quantity;
 
                 return (
                   <article
@@ -821,38 +856,96 @@ function MemberDashboard() {
 
                       <span>
                         <Wallet size={16} />
-                        {Number(event.fee) === 0
-                          ? 'FREE'
-                          : `KSh ${Number(event.fee).toLocaleString('en-KE')}`}
+                        {isPaid
+                          ? `KSh ${Number(event.fee).toLocaleString('en-KE')} per ticket`
+                          : 'FREE'}
                       </span>
 
                       {event.capacity !== null && (
                         <span>
                           <Users size={16} />
-                          {event.registered_count} / {event.capacity} registered
+                          {event.registered_count} / {event.capacity} tickets booked
                         </span>
+                      )}
+                    </div>
+
+                    <div className="member-event-booking">
+                      <label htmlFor={`ticket-quantity-${event.id}`}>
+                        NUMBER OF TICKETS
+                      </label>
+
+                      <input
+                        id={`ticket-quantity-${event.id}`}
+                        type="number"
+                        min="1"
+                        max="10"
+                        step="1"
+                        value={eventTicketQuantities[event.id] ?? 1}
+                        disabled={isFull || registering === event.id}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setEventTicketQuantities(previous => ({
+                            ...previous,
+                            [event.id]: value === ''
+                              ? ''
+                              : Math.max(1, Math.min(10, Number(value)))
+                          }));
+                        }}
+                      />
+
+                      <p className="member-event-total">
+                        TOTAL: {isPaid
+                          ? `KSh ${totalAmount.toLocaleString('en-KE')}`
+                          : 'FREE'}
+                      </p>
+
+                      {isPaid && (
+                        <div className="member-event-payment">
+                          <p>
+                            Pay to M-Pesa Till <strong>1874272</strong>
+                            <br />
+                            Business: <strong>THIKA WALKING HUB</strong>
+                          </p>
+
+                          <label htmlFor={`mpesa-code-${event.id}`}>
+                            M-PESA TRANSACTION CODE
+                          </label>
+
+                          <input
+                            id={`mpesa-code-${event.id}`}
+                            type="text"
+                            maxLength="40"
+                            placeholder="Enter your M-Pesa code"
+                            value={eventMpesaCodes[event.id] || ''}
+                            disabled={registering === event.id}
+                            onChange={(e) => {
+                              setEventMpesaCodes(previous => ({
+                                ...previous,
+                                [event.id]: e.target.value.toUpperCase()
+                              }));
+                            }}
+                          />
+
+                          <small>
+                            Tickets will be issued after the club verifies your payment.
+                          </small>
+                        </div>
                       )}
                     </div>
 
                     <button
                       type="button"
                       className="member-event-button"
-                      disabled={
-                        isRegistered ||
-                        isFull ||
-                        registering === event.id
-                      }
+                      disabled={isFull || registering === event.id}
                       onClick={() => handleEventRegistration(event)}
                     >
                       {registering === event.id
-                        ? 'REGISTERING...'
-                        : isRegistered
-                          ? 'ALREADY REGISTERED'
-                          : isFull
-                            ? 'FULLY BOOKED'
-                            : Number(event.fee) === 0
-                              ? 'JOIN THIS EVENT'
-                              : 'REGISTER FOR EVENT'}
+                        ? 'PROCESSING BOOKING...'
+                        : isFull
+                          ? 'FULLY BOOKED'
+                          : isPaid
+                            ? 'BOOK AND SUBMIT PAYMENT'
+                            : 'BOOK TICKETS'}
                     </button>
                   </article>
                 );
@@ -893,7 +986,7 @@ function MemberDashboard() {
                 className="member-registration-card"
                 key={registration.id}
               >
-                <div>
+                <div className="member-registration-details">
                   <h3>{registration.event_name}</h3>
 
                   <p>
@@ -916,19 +1009,84 @@ function MemberDashboard() {
                     {' '}
                     {Number(registration.fee) === 0
                       ? 'FREE'
-                      : `KSh ${Number(registration.fee).toLocaleString('en-KE')}`}
+                      : `KSh ${Number(registration.fee).toLocaleString('en-KE')} per ticket`}
                   </p>
-                </div>
 
-                <span
-                  className={`member-registration-status ${
-                    registration.status === 'Pending Payment'
-                      ? 'pending'
-                      : ''
-                  }`}
-                >
-                  {registration.status.toUpperCase()}
-                </span>
+                  <div className="member-booking-summary">
+                    <p>
+                      <strong>BOOKING REFERENCE:</strong>{' '}
+                      {registration.booking_reference || 'Not available'}
+                    </p>
+
+                    <p>
+                      <strong>TICKETS BOOKED:</strong>{' '}
+                      {registration.ticket_quantity || 1}
+                    </p>
+
+                    <p>
+                      <strong>TOTAL AMOUNT:</strong>{' '}
+                      {Number(registration.total_amount) === 0
+                        ? 'FREE'
+                        : `KSh ${Number(registration.total_amount).toLocaleString('en-KE')}`}
+                    </p>
+
+                    {Number(registration.fee) > 0 && (
+                      <p>
+                        <strong>PAYMENT:</strong>{' '}
+                        {registration.payment_status || 'Verification Pending'}
+                      </p>
+                    )}
+                  </div>
+
+                  <span
+                    className={`member-registration-status ${
+                      registration.status === 'Pending Payment'
+                        ? 'pending'
+                        : ''
+                    }`}
+                  >
+                    {registration.status.toUpperCase()}
+                  </span>
+
+                  {registration.tickets?.length > 0 ? (
+                    <div className="member-ticket-list">
+                      <h4>YOUR EVENT TICKETS</h4>
+
+                      {registration.tickets.map(ticket => (
+                        <div
+                          className="member-ticket-item"
+                          key={ticket.id}
+                        >
+                          <div className="member-ticket-qr">
+                            {ticket.qr_code && (
+                              <img
+                                src={ticket.qr_code}
+                                alt={`QR code for ticket ${ticket.ticket_number}`}
+                              />
+                            )}
+                          </div>
+
+                          <div className="member-ticket-info">
+                            <strong>{ticket.ticket_number}</strong>
+
+                            <span>
+                              {ticket.checked_in
+                                ? 'CHECKED IN'
+                                : 'NOT CHECKED IN'}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="member-ticket-pending">
+                      Your tickets will appear here once your booking is confirmed
+                      {Number(registration.fee) > 0
+                        ? ' and payment has been verified.'
+                        : '.'}
+                    </p>
+                  )}
+                </div>
               </article>
             ))
           )}

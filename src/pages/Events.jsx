@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -9,7 +10,8 @@ import {
   RefreshCw,
   LogIn,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  Ticket
 } from 'lucide-react';
 
 import '../styles/Events.css';
@@ -26,8 +28,8 @@ function Events() {
   const [registering, setRegistering] = useState(null);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
-  const [registeredEvents, setRegisteredEvents] = useState([]);
   const [mpesaCodes, setMpesaCodes] = useState({});
+  const [ticketQuantities, setTicketQuantities] = useState({});
 
   const token = localStorage.getItem('twc_member_token');
 
@@ -52,37 +54,34 @@ function Events() {
     }
   };
 
-  const loadMyRegistrations = async () => {
-    if (!token) return;
-
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/events/my-registrations`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      if (response.ok) {
-        const result = await response.json();
-
-        setRegisteredEvents(
-          (result.registrations || []).map(
-            registration => registration.event_id
-          )
-        );
-      }
-    } catch (error) {
-      console.error('Could not load registrations:', error);
-    }
-  };
-
   useEffect(() => {
     loadEvents();
-    loadMyRegistrations();
   }, []);
+
+  const getQuantity = (eventId) => {
+    const quantity = Number(ticketQuantities[eventId] || 1);
+
+    if (!Number.isInteger(quantity)) return 1;
+
+    return Math.min(10, Math.max(1, quantity));
+  };
+
+  const handleQuantityChange = (eventId, value) => {
+    const quantity = Number(value);
+
+    if (!Number.isInteger(quantity)) {
+      setTicketQuantities(previous => ({
+        ...previous,
+        [eventId]: value
+      }));
+      return;
+    }
+
+    setTicketQuantities(previous => ({
+      ...previous,
+      [eventId]: Math.min(10, Math.max(1, quantity))
+    }));
+  };
 
   const handleRegistration = async (event) => {
     if (!token) {
@@ -91,12 +90,19 @@ function Events() {
     }
 
     const isFree = Number(event.fee) === 0;
+    const quantity = getQuantity(event.id);
     const transactionCode = (
       mpesaCodes[event.id] || ''
     ).trim().toUpperCase();
 
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      setMessage('Please select between 1 and 10 tickets.');
+      setMessageType('error');
+      return;
+    }
+
     if (!isFree && !transactionCode) {
-      setMessage('Please enter your M-Pesa transaction code before registering.');
+      setMessage('Please enter your M-Pesa transaction code before booking.');
       setMessageType('error');
       return;
     }
@@ -120,6 +126,7 @@ function Events() {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            ticket_quantity: quantity,
             mpesa_transaction_code: isFree ? '' : transactionCode
           })
         }
@@ -129,27 +136,26 @@ function Events() {
 
       if (!response.ok) {
         throw new Error(
-          result.message || 'Registration could not be completed.'
+          result.message || 'Your booking could not be completed.'
         );
       }
-
-      setRegisteredEvents(previous =>
-        previous.includes(event.id)
-          ? previous
-          : [...previous, event.id]
-      );
 
       setMpesaCodes(previous => ({
         ...previous,
         [event.id]: ''
       }));
 
+      setTicketQuantities(previous => ({
+        ...previous,
+        [event.id]: 1
+      }));
+
       setMessage(
         result.message ||
         (
           isFree
-            ? 'You have registered successfully.'
-            : 'Your payment details have been submitted for verification.'
+            ? `Your booking for ${quantity} ticket(s) was successful.`
+            : `Your booking for ${quantity} ticket(s) has been submitted for payment verification.`
         )
       );
 
@@ -157,7 +163,7 @@ function Events() {
 
       await loadEvents();
     } catch (error) {
-      setMessage(error.message || 'Registration could not be completed.');
+      setMessage(error.message || 'Your booking could not be completed.');
       setMessageType('error');
     } finally {
       setRegistering(null);
@@ -277,12 +283,25 @@ function Events() {
         ) : (
           events.map(event => {
             const isFree = Number(event.fee) === 0;
-            const isRegistered = registeredEvents.includes(event.id);
+            const quantity = getQuantity(event.id);
+            const unitFee = Number(event.fee) || 0;
+            const totalAmount = unitFee * quantity;
 
             const isFull =
               event.capacity !== null &&
               event.capacity !== undefined &&
-              event.registered_count >= event.capacity;
+              Number(event.registered_count) >= Number(event.capacity);
+
+            const remainingCapacity =
+              event.capacity !== null &&
+              event.capacity !== undefined
+                ? Math.max(
+                    0,
+                    Number(event.capacity) - Number(event.registered_count)
+                  )
+                : 10;
+
+            const maximumQuantity = Math.min(10, remainingCapacity);
 
             return (
               <article className="event-card" key={event.id}>
@@ -295,7 +314,7 @@ function Events() {
                   <span className={isFree ? 'event-free' : 'event-paid'}>
                     {isFree
                       ? 'FREE'
-                      : `KSH ${Number(event.fee).toLocaleString('en-KE')}`
+                      : `KSH ${unitFee.toLocaleString('en-KE')} PER TICKET`
                     }
                   </span>
                 </div>
@@ -330,11 +349,48 @@ function Events() {
                   <p>
                     <Users size={17} />
                     {event.capacity
-                      ? `${event.registered_count} / ${event.capacity} registered`
-                      : `${event.registered_count} registered`
+                      ? `${event.registered_count} / ${event.capacity} tickets booked`
+                      : `${event.registered_count} tickets booked`
                     }
                   </p>
 
+                </div>
+
+                <div className="event-quantity-box">
+                  <label htmlFor={`ticket-quantity-${event.id}`}>
+                    <Ticket size={17} />
+                    NUMBER OF TICKETS
+                  </label>
+
+                  <input
+                    id={`ticket-quantity-${event.id}`}
+                    type="number"
+                    min="1"
+                    max={maximumQuantity}
+                    value={ticketQuantities[event.id] ?? 1}
+                    onChange={(e) =>
+                      handleQuantityChange(event.id, e.target.value)
+                    }
+                    disabled={
+                      isFull ||
+                      registering === event.id
+                    }
+                  />
+
+                  <small>
+                    You can book up to 10 tickets in one booking.
+                    {event.capacity
+                      ? ` ${remainingCapacity} ticket(s) currently available.`
+                      : ''
+                    }
+                  </small>
+
+                  <div className="event-total">
+                    <span>TOTAL AMOUNT</span>
+                    <strong>
+                      KSH {totalAmount.toLocaleString('en-KE')}
+                    </strong>
+                  </div>
                 </div>
 
                 {!isFree && (
@@ -344,9 +400,9 @@ function Events() {
                     <span>
                       <strong>M-PESA BUY GOODS PAYMENT</strong>
                       <br />
-                      Pay the event participation fee using:
+                      Pay the total amount shown above using:
                       <br />
-                      <strong>BUY GOODS TILL: 123456</strong>
+                      <strong>BUY GOODS TILL: 1874272</strong>
                       <br />
                       <strong>Business name: THIKA WALKING HUB</strong>
                       <br />
@@ -356,7 +412,7 @@ function Events() {
                   </div>
                 )}
 
-                {!isFree && !isRegistered && (
+                {!isFree && (
                   <div className="event-mpesa-input">
                     <label htmlFor={`mpesa-code-${event.id}`}>
                       M-PESA TRANSACTION CODE
@@ -378,7 +434,6 @@ function Events() {
                       }}
                       placeholder="Enter your M-Pesa code"
                       maxLength={40}
-                      required
                       disabled={registering === event.id || isFull}
                     />
 
@@ -392,30 +447,28 @@ function Events() {
                   className="event-button"
                   type="button"
                   disabled={
-                    isRegistered ||
                     isFull ||
-                    registering === event.id
+                    registering === event.id ||
+                    maximumQuantity < 1
                   }
                   onClick={() => handleRegistration(event)}
                 >
                   {registering === event.id
-                    ? 'SUBMITTING...'
-                    : isRegistered
-                      ? 'ALREADY REGISTERED'
-                      : isFull
-                        ? 'FULLY BOOKED'
-                        : !token
-                          ? 'LOG IN TO REGISTER'
-                          : isFree
-                            ? 'JOIN THIS WALK'
-                            : 'SUBMIT PAYMENT DETAILS'
+                    ? 'SUBMITTING BOOKING...'
+                    : isFull
+                      ? 'FULLY BOOKED'
+                      : !token
+                        ? 'LOG IN TO BOOK'
+                        : isFree
+                          ? 'BOOK YOUR TICKETS'
+                          : 'SUBMIT BOOKING & PAYMENT'
                   }
                 </button>
 
                 {!token && (
                   <p className="event-login-note">
                     <LogIn size={14} />
-                    Member login required to register.
+                    Active member login required to book tickets.
                   </p>
                 )}
 

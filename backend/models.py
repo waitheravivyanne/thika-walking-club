@@ -119,6 +119,7 @@ class Event(db.Model):
     )
 
 
+
 class EventRegistration(db.Model):
     __tablename__ = "event_registrations"
 
@@ -136,11 +137,30 @@ class EventRegistration(db.Model):
         nullable=True
     )
 
+    booking_reference = db.Column(
+        db.String(40),
+        nullable=False,
+        unique=True
+    )
+
+    ticket_quantity = db.Column(
+        db.Integer,
+        nullable=False,
+        default=1
+    )
+
+    total_amount = db.Column(
+        db.Numeric(10, 2),
+        nullable=False,
+        default=0
+    )
+
     status = db.Column(
         db.String(20),
         nullable=False,
         default="Registered"
     )
+
     mpesa_transaction_code = db.Column(
         db.String(40),
         nullable=True
@@ -152,6 +172,11 @@ class EventRegistration(db.Model):
         default="Not Required"
     )
 
+    tickets_email_sent_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=True
+    )
+
     created_at = db.Column(
         db.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
@@ -159,14 +184,56 @@ class EventRegistration(db.Model):
 
     event = db.relationship("Event", backref="registrations")
     member = db.relationship("Member", backref="event_registrations")
-
-    __table_args__ = (
-        db.UniqueConstraint(
-            "event_id",
-            "member_id",
-            name="uq_event_member_registration"
-        ),
+    tickets = db.relationship(
+        "EventTicket",
+        back_populates="registration"
     )
+
+
+class EventTicket(db.Model):
+    __tablename__ = "event_tickets"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    registration_id = db.Column(
+        db.Integer,
+        db.ForeignKey("event_registrations.id"),
+        nullable=False
+    )
+
+    ticket_number = db.Column(
+        db.String(40),
+        nullable=False,
+        unique=True
+    )
+
+    qr_token = db.Column(
+        db.String(100),
+        nullable=False,
+        unique=True
+    )
+
+    checked_in = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
+    checked_in_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    registration = db.relationship(
+        "EventRegistration",
+        back_populates="tickets"
+    )
+
 
 
 class WebsitePhoto(db.Model):
