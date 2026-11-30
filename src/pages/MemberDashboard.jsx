@@ -507,11 +507,13 @@ function MemberDashboard() {
       return;
     }
 
-    const quantity = Number(eventTicketQuantities[event.id] ?? 1);
     const isPaid = Number(event.fee) > 0;
+    const quantity = isPaid
+      ? Number(eventTicketQuantities[event.id] ?? 1)
+      : 1;
     const mpesaCode = (eventMpesaCodes[event.id] || '').trim();
 
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    if (isPaid && (!Number.isInteger(quantity) || quantity < 1 || quantity > 10)) {
       setEventMessage('Please select between 1 and 10 tickets.');
       return;
     }
@@ -986,6 +988,7 @@ function MemberDashboard() {
                       )}
                     </div>
 
+                    {isPaid && (
                     <div className="member-event-booking">
                       <label htmlFor={`ticket-quantity-${event.id}`}>
                         NUMBER OF TICKETS
@@ -1050,6 +1053,7 @@ function MemberDashboard() {
                         </div>
                       )}
                     </div>
+                    )}
 
                     <button
                       type="button"
@@ -1063,7 +1067,7 @@ function MemberDashboard() {
                           ? 'FULLY BOOKED'
                           : isPaid
                             ? 'BOOK AND SUBMIT PAYMENT'
-                            : 'BOOK TICKETS'}
+                            : 'REGISTER FOR FREE'}
                     </button>
                   </article>
                 );

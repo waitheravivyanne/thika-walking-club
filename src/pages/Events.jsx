@@ -90,12 +90,12 @@ function Events() {
     }
 
     const isFree = Number(event.fee) === 0;
-    const quantity = getQuantity(event.id);
+    const quantity = isFree ? 1 : getQuantity(event.id);
     const transactionCode = (
       mpesaCodes[event.id] || ''
     ).trim().toUpperCase();
 
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    if (!isFree && (!Number.isInteger(quantity) || quantity < 1 || quantity > 10)) {
       setMessage('Please select between 1 and 10 tickets.');
       setMessageType('error');
       return;
@@ -283,7 +283,7 @@ function Events() {
         ) : (
           events.map(event => {
             const isFree = Number(event.fee) === 0;
-            const quantity = getQuantity(event.id);
+            const quantity = isFree ? 1 : getQuantity(event.id);
             const unitFee = Number(event.fee) || 0;
             const totalAmount = unitFee * quantity;
 
@@ -356,6 +356,7 @@ function Events() {
 
                 </div>
 
+                {!isFree && (
                 <div className="event-quantity-box">
                   <label htmlFor={`ticket-quantity-${event.id}`}>
                     <Ticket size={17} />
@@ -392,6 +393,8 @@ function Events() {
                     </strong>
                   </div>
                 </div>
+
+                )}
 
                 {!isFree && (
                   <div className="event-payment">
@@ -460,7 +463,7 @@ function Events() {
                       : !token
                         ? 'LOG IN TO BOOK'
                         : isFree
-                          ? 'BOOK YOUR TICKETS'
+                          ? 'REGISTER FOR FREE'
                           : 'SUBMIT BOOKING & PAYMENT'
                   }
                 </button>
