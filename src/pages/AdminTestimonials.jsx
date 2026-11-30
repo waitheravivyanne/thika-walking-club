@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,7 +11,10 @@ import {
   Clock,
   CalendarDays,
   UserRound,
-  ShieldCheck
+  ShieldCheck,
+  Image as ImageIcon,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 
 import AdminNavbar from '../components/AdminNavbar';
@@ -65,7 +69,6 @@ function AdminTestimonials() {
       }
 
       setTestimonials(result.testimonials || []);
-
     } catch (err) {
       setError(err.message || 'Unable to connect to the server.');
     } finally {
@@ -115,10 +118,11 @@ function AdminTestimonials() {
         );
       }
 
-      setSuccess(result.message || `Testimonial ${status.toLowerCase()}.`);
+      setSuccess(
+        result.message || `Testimonial ${status.toLowerCase()}.`
+      );
 
       await loadTestimonials();
-
     } catch (err) {
       setError(err.message || 'Unable to update testimonial.');
     } finally {
@@ -155,7 +159,6 @@ function AdminTestimonials() {
     <main className="admin-testimonials-page">
 
       <header className="testimonials-header">
-
         <div className="testimonials-header-brand">
           <MessageSquare size={32} />
 
@@ -173,7 +176,6 @@ function AdminTestimonials() {
           <ArrowLeft size={17} />
           DASHBOARD
         </button>
-
       </header>
 
       <AdminNavbar />
@@ -181,13 +183,12 @@ function AdminTestimonials() {
       <section className="testimonials-content">
 
         <div className="testimonials-welcome">
-
           <div>
             <span>ADMINISTRATION</span>
             <h2>Member Testimonials</h2>
             <p>
-              Review member experiences and choose which testimonials
-              may be displayed on the TWC homepage.
+              Review member experiences, check optional photos and
+              choose which testimonials may appear on the TWC homepage.
             </p>
           </div>
 
@@ -200,7 +201,6 @@ function AdminTestimonials() {
             <RefreshCw size={17} />
             {loading ? 'LOADING...' : 'REFRESH'}
           </button>
-
         </div>
 
         <div className="testimonials-stats">
@@ -253,12 +253,9 @@ function AdminTestimonials() {
         )}
 
         <div className="testimonials-list-heading">
-
           <div>
             <h3>SUBMITTED TESTIMONIALS</h3>
-            <span>
-              {filteredTestimonials.length} submission(s)
-            </span>
+            <span>{filteredTestimonials.length} submission(s)</span>
           </div>
 
           <label className="testimonials-filter">
@@ -273,7 +270,6 @@ function AdminTestimonials() {
               <option value="Rejected">Rejected</option>
             </select>
           </label>
-
         </div>
 
         {loading ? (
@@ -300,7 +296,6 @@ function AdminTestimonials() {
               >
 
                 <div className="admin-testimonial-top">
-
                   <div className="admin-testimonial-member">
                     <div className="admin-testimonial-avatar">
                       <UserRound size={22} />
@@ -313,11 +308,10 @@ function AdminTestimonials() {
                   </div>
 
                   <span
-                    className={`admin-testimonial-status ${item.status.toLowerCase()}`}
+                    className={`admin-testimonial-status ${(item.status || 'pending').toLowerCase()}`}
                   >
                     {item.status}
                   </span>
-
                 </div>
 
                 <div className="admin-testimonial-message">
@@ -328,6 +322,79 @@ function AdminTestimonials() {
                 <div className="admin-testimonial-date">
                   <CalendarDays size={15} />
                   Submitted: {formatDate(item.created_at)}
+                </div>
+
+                <div className="admin-testimonial-photos-section">
+                  <div className="admin-testimonial-photos-heading">
+                    <ImageIcon size={18} />
+                    <strong>OPTIONAL MEMBER PHOTOS</strong>
+                  </div>
+
+                  {(item.before_photo_url || item.after_photo_url) ? (
+                    <div className="admin-testimonial-photo-grid">
+
+                      {item.before_photo_url && (
+                        <div className="admin-testimonial-photo">
+                          <span>BEFORE PHOTO</span>
+                          <a
+                            href={item.before_photo_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <img
+                              src={item.before_photo_url}
+                              alt="Member's submitted before photo"
+                              loading="lazy"
+                            />
+                          </a>
+                        </div>
+                      )}
+
+                      {item.after_photo_url && (
+                        <div className="admin-testimonial-photo">
+                          <span>AFTER PHOTO</span>
+                          <a
+                            href={item.after_photo_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <img
+                              src={item.after_photo_url}
+                              alt="Member's submitted after photo"
+                              loading="lazy"
+                            />
+                          </a>
+                        </div>
+                      )}
+
+                    </div>
+                  ) : (
+                    <p className="admin-testimonial-no-photos">
+                      No photos were submitted with this testimonial.
+                    </p>
+                  )}
+
+                  <div
+                    className={`admin-testimonial-photo-consent ${
+                      item.photos_consent_to_publish
+                        ? 'photo-consent-yes'
+                        : 'photo-consent-no'
+                    }`}
+                  >
+                    {item.photos_consent_to_publish ? (
+                      <>
+                        <Eye size={17} />
+                        Member has consented to public display of submitted
+                        photos.
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff size={17} />
+                        Photos are for admin review only. Public photo
+                        display has not been authorised.
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className="admin-testimonial-actions">
@@ -384,7 +451,6 @@ function AdminTestimonials() {
         )}
 
       </section>
-
     </main>
   );
 }

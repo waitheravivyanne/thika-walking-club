@@ -304,6 +304,22 @@ class Testimonial(db.Model):
         nullable=False
     )
 
+    before_photo_url = db.Column(
+        db.String(500),
+        nullable=True
+    )
+
+    after_photo_url = db.Column(
+        db.String(500),
+        nullable=True
+    )
+
+    photos_consent_to_publish = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
     consent_to_publish = db.Column(
         db.Boolean,
         nullable=False,

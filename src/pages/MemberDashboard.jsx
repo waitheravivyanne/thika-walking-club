@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -114,9 +115,22 @@ function MemberDashboard() {
   const [eventTicketQuantities, setEventTicketQuantities] = useState({});
   const [eventMpesaCodes, setEventMpesaCodes] = useState({});
 
+  // TESTIMONIAL STATES
+
   const [testimonial, setTestimonial] = useState(null);
   const [testimonialMessage, setTestimonialMessage] = useState('');
   const [testimonialConsent, setTestimonialConsent] = useState(false);
+
+  // OPTIONAL TESTIMONIAL PHOTOS
+
+  const [beforePhoto, setBeforePhoto] = useState(null);
+  const [afterPhoto, setAfterPhoto] = useState(null);
+
+  const [beforePhotoPreview, setBeforePhotoPreview] = useState('');
+  const [afterPhotoPreview, setAfterPhotoPreview] = useState('');
+
+  const [photosConsent, setPhotosConsent] = useState(false);
+
   const [testimonialLoading, setTestimonialLoading] = useState(true);
   const [testimonialSaving, setTestimonialSaving] = useState(false);
   const [testimonialError, setTestimonialError] = useState('');
@@ -144,8 +158,16 @@ function MemberDashboard() {
         );
       }
 
-      setTestimonial(result.testimonial || null);
-      setTestimonialMessage(result.testimonial?.message || '');
+      const savedTestimonial = result.testimonial || null;
+
+      setTestimonial(savedTestimonial);
+      setTestimonialMessage(savedTestimonial?.message || '');
+
+      // Keep the member's previous photo-sharing permission.
+      setPhotosConsent(
+        Boolean(savedTestimonial?.photos_consent_to_publish)
+      );
+
     } catch (testimonialLoadError) {
       setTestimonialError(testimonialLoadError.message);
     } finally {
@@ -197,6 +219,7 @@ function MemberDashboard() {
 
         if (!cancelled) {
           setMember(result.member);
+
           setFormData({
             full_name: result.member.full_name || '',
             phone: result.member.phone || ''
@@ -243,6 +266,7 @@ function MemberDashboard() {
       full_name: member.full_name || '',
       phone: member.phone || ''
     });
+
     setSuccess('');
     setError('');
     setEditing(true);
@@ -253,6 +277,7 @@ function MemberDashboard() {
       full_name: member.full_name || '',
       phone: member.phone || ''
     });
+
     setEditing(false);
     setError('');
     setSuccess('');
@@ -331,6 +356,50 @@ function MemberDashboard() {
     }
   };
 
+  // TESTIMONIAL PHOTO SELECTION AND PREVIEW
+
+  const handleTestimonialPhotoChange = (event, photoType) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setTestimonialError('Please select a valid image.');
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setTestimonialError('Each photo must not exceed 5 MB.');
+      event.target.value = '';
+      return;
+    }
+
+    setTestimonialError('');
+    setTestimonialSuccess('');
+
+    const preview = URL.createObjectURL(file);
+
+    if (photoType === 'before') {
+      if (beforePhotoPreview) {
+        URL.revokeObjectURL(beforePhotoPreview);
+      }
+
+      setBeforePhoto(file);
+      setBeforePhotoPreview(preview);
+
+    } else {
+      if (afterPhotoPreview) {
+        URL.revokeObjectURL(afterPhotoPreview);
+      }
+
+      setAfterPhoto(file);
+      setAfterPhotoPreview(preview);
+    }
+  };
+
+  // TESTIMONIAL SUBMISSION
+
   const handleTestimonialSubmit = async (event) => {
     event.preventDefault();
 
@@ -362,18 +431,32 @@ function MemberDashboard() {
     setTestimonialSuccess('');
 
     try {
+      const formData = new FormData();
+
+      formData.append('message', message);
+      formData.append('consent_to_publish', 'true');
+
+      formData.append(
+        'photos_consent_to_publish',
+        String(photosConsent)
+      );
+
+      if (beforePhoto) {
+        formData.append('before_photo', beforePhoto);
+      }
+
+      if (afterPhoto) {
+        formData.append('after_photo', afterPhoto);
+      }
+
       const response = await fetch(
         `${API_BASE_URL}/api/testimonials/`,
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`
           },
-          body: JSON.stringify({
-            message,
-            consent_to_publish: true
-          })
+          body: formData
         }
       );
 
@@ -385,10 +468,30 @@ function MemberDashboard() {
         );
       }
 
+      if (beforePhotoPreview) {
+        URL.revokeObjectURL(beforePhotoPreview);
+      }
+
+      if (afterPhotoPreview) {
+        URL.revokeObjectURL(afterPhotoPreview);
+      }
+
       setTestimonial(result.testimonial);
       setTestimonialMessage(result.testimonial.message);
       setTestimonialConsent(false);
+
+      setBeforePhoto(null);
+      setAfterPhoto(null);
+
+      setBeforePhotoPreview('');
+      setAfterPhotoPreview('');
+
+      setPhotosConsent(
+        Boolean(result.testimonial.photos_consent_to_publish)
+      );
+
       setTestimonialSuccess(result.message);
+
     } catch (submissionError) {
       setTestimonialError(submissionError.message);
     } finally {
@@ -452,10 +555,12 @@ function MemberDashboard() {
       }
 
       setEventMessage(result.message);
+
       setEventTicketQuantities(previous => ({
         ...previous,
         [event.id]: 1
       }));
+
       setEventMpesaCodes(previous => ({
         ...previous,
         [event.id]: ''
@@ -552,6 +657,7 @@ function MemberDashboard() {
             <LogOut size={17} />
             LOG OUT
           </button>
+
           <button
             type="button"
             className="member-change-password-button"
@@ -829,6 +935,7 @@ function MemberDashboard() {
                   event.capacity !== null &&
                   event.registered_count >= event.capacity
                 );
+
                 const isPaid = Number(event.fee) > 0;
                 const quantity = Number(eventTicketQuantities[event.id] ?? 1);
                 const totalAmount = Number(event.fee) * quantity;
@@ -894,6 +1001,7 @@ function MemberDashboard() {
                         disabled={isFull || registering === event.id}
                         onChange={(e) => {
                           const value = e.target.value;
+
                           setEventTicketQuantities(previous => ({
                             ...previous,
                             [event.id]: value === ''
@@ -1106,6 +1214,7 @@ function MemberDashboard() {
             className="member-events-link"
             onClick={() => {
               const token = localStorage.getItem('twc_member_token');
+
               if (token) loadMemberEvents(token);
             }}
           >
@@ -1163,6 +1272,7 @@ function MemberDashboard() {
               {testimonial && (
                 <div className="member-testimonial-status">
                   <span>YOUR CURRENT REVIEW STATUS</span>
+
                   <strong className={
                     testimonial.status === 'Approved'
                       ? 'approved'
@@ -1182,6 +1292,7 @@ function MemberDashboard() {
                 <div className="member-testimonial-name">
                   <label>YOUR NAME</label>
                   <strong>{member.full_name}</strong>
+
                   <small>
                     This name will be displayed alongside your
                     testimonial if you give consent and it is approved.
@@ -1214,6 +1325,92 @@ function MemberDashboard() {
                   </small>
                 </div>
 
+                {/* OPTIONAL BEFORE AND AFTER PHOTOS */}
+
+                <div className="member-testimonial-photo-grid">
+
+                  <div className="member-testimonial-photo-field">
+                    <label htmlFor="testimonial-before-photo">
+                      BEFORE PHOTO (OPTIONAL)
+                    </label>
+
+                    <input
+                      id="testimonial-before-photo"
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) =>
+                        handleTestimonialPhotoChange(event, 'before')
+                      }
+                    />
+
+                    <small>
+                      Choose an optional image. Maximum size: 5 MB.
+                    </small>
+
+                    {(beforePhotoPreview || testimonial?.before_photo_url) && (
+                      <img
+                        src={
+                          beforePhotoPreview ||
+                          testimonial.before_photo_url
+                        }
+                        alt="Before photo preview"
+                        className="member-testimonial-photo-preview"
+                      />
+                    )}
+                  </div>
+
+                  <div className="member-testimonial-photo-field">
+                    <label htmlFor="testimonial-after-photo">
+                      AFTER PHOTO (OPTIONAL)
+                    </label>
+
+                    <input
+                      id="testimonial-after-photo"
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) =>
+                        handleTestimonialPhotoChange(event, 'after')
+                      }
+                    />
+
+                    <small>
+                      Choose an optional image. Maximum size: 5 MB.
+                    </small>
+
+                    {(afterPhotoPreview || testimonial?.after_photo_url) && (
+                      <img
+                        src={
+                          afterPhotoPreview ||
+                          testimonial.after_photo_url
+                        }
+                        alt="After photo preview"
+                        className="member-testimonial-photo-preview"
+                      />
+                    )}
+                  </div>
+
+                </div>
+
+                {/* SEPARATE PHOTO PUBLICATION CONSENT */}
+
+                <label className="member-testimonial-consent">
+                  <input
+                    type="checkbox"
+                    checked={photosConsent}
+                    onChange={(event) =>
+                      setPhotosConsent(event.target.checked)
+                    }
+                  />
+
+                  <span>
+                    I give Thika Walking Club permission to display
+                    the photos I submit alongside my approved
+                    testimonial. Sharing photos is optional.
+                  </span>
+                </label>
+
+                {/* TESTIMONIAL PUBLICATION CONSENT */}
+
                 <label className="member-testimonial-consent">
                   <input
                     type="checkbox"
@@ -1222,6 +1419,7 @@ function MemberDashboard() {
                       setTestimonialConsent(event.target.checked)
                     }
                   />
+
                   <span>
                     I agree that Thika Walking Club may publicly
                     display my full name and testimonial on its website
@@ -1235,6 +1433,7 @@ function MemberDashboard() {
                   disabled={testimonialSaving || testimonialLoading}
                 >
                   <Send size={16} />
+
                   {testimonialSaving
                     ? 'SUBMITTING...'
                     : testimonial

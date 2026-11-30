@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
@@ -124,18 +125,19 @@ function Home() {
             </h2>
 
             <div className="green-line"></div>
+
             <p className="section-subtitle">
               Welcome to Thika Walking club where our main mission is to make our population healthier physically, mentally and socially through organized walking, hiking and boot camp events.
 
-We strive to assemble a pool of people where by people from different backgrounds can interact and be aligned to this healthy mission with ease of accommodation.
+              We strive to assemble a pool of people where by people from different backgrounds can interact and be aligned to this healthy mission with ease of accommodation.
 
-We also do collaborations with like minded corporations and organizations for mutual benefit.
+              We also do collaborations with like minded corporations and organizations for mutual benefit.
 
-The overwhelming positive feedback from members who have already participated has made us want to reach more to the masses so that they can also benefit from the events.
+              The overwhelming positive feedback from members who have already participated has made us want to reach more to the masses so that they can also benefit from the events.
 
-I hope that you will have an amazing experience as you walk and connect with us.
+              I hope that you will have an amazing experience as you walk and connect with us.
 
-Walk, connect and and more importantly, be healthier. Join us in our upcoming events.
+              Walk, connect and and more importantly, be healthier. Join us in our upcoming events.
             </p>
 
             <Link to="/about" className="btn btn-primary intro-button">
@@ -198,15 +200,17 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
             </h2>
 
             <div className="green-line"></div>
-<p className="section-subtitle">
-  <strong>Pat Okaji:</strong> "At Thika Walking Club, we believe every step counts.
-  We are building a community that inspires healthier living,
-  friendship and transformation."
-  <br /><br />
-  <strong>Laurence Kinyua:</strong> "Whether you are taking your first step
-  or chasing a new personal best, there is a place for you here.
-  Together, we walk stronger!"
-</p>
+
+            <p className="section-subtitle">
+              <strong>Pat Okaji:</strong> "At Thika Walking Club, we believe every step counts.
+              We are building a community that inspires healthier living,
+              friendship and transformation."
+              <br /><br />
+              <strong>Laurence Kinyua:</strong> "Whether you are taking your first step
+              or chasing a new personal best, there is a place for you here.
+              Together, we walk stronger!"
+            </p>
+
             <p className="president-message">
               One vision. One community. One step at a time.
             </p>
@@ -601,12 +605,10 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
         </div>
       </section>
 
-
       {/* BUY TWC A SODA */}
       <section className="soda-support-section">
         <div className="container">
           <div className="soda-support-card">
-            
 
             <span className="soda-support-label">
               A LITTLE LOVE GOES A LONG WAY
@@ -623,12 +625,11 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
             </p>
 
             <div className="soda-support-decoration" aria-hidden="true">
-  
-</div>
+            </div>
 
-<div className="soda-pointing-hand" aria-hidden="true">
-  👇
-</div>
+            <div className="soda-pointing-hand" aria-hidden="true">
+              👇
+            </div>
 
             <a
               href="https://buymesoda.com/eWsRxseBPzerXprP1YfunozIqMj1"
@@ -636,19 +637,21 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
               rel="noopener noreferrer"
               className="soda-support-button"
             >
-              BUY TWC A SODA 
+              BUY TWC A SODA
             </a>
 
-            <small>Every bit of support is appreciated. TWC TO THE WORLD! Thank you!</small>
+            <small>
+              Every bit of support is appreciated. TWC TO THE WORLD! Thank you!
+            </small>
           </div>
         </div>
       </section>
-
 
       {/* APPROVED MEMBER TESTIMONIALS */}
       {testimonials.length > 0 && (
         <section className="twc-testimonials-section">
           <div className="container">
+
             <div className="section-heading">
               <span className="eyebrow">VOICES OF OUR COMMUNITY</span>
 
@@ -663,6 +666,7 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
             </div>
 
             <div className="twc-testimonial-slider">
+
               <div
                 className="twc-testimonial-card"
                 aria-live="polite"
@@ -675,6 +679,41 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
                 <p className="twc-testimonial-message">
                   {testimonials[activeTestimonial]?.message}
                 </p>
+
+                {/* PUBLIC TESTIMONIAL PHOTOS */}
+                {testimonials[activeTestimonial]?.photos_consent_to_publish === true &&
+                  (
+                    testimonials[activeTestimonial]?.before_photo_url ||
+                    testimonials[activeTestimonial]?.after_photo_url
+                  ) && (
+                    <div className="twc-public-testimonial-photos">
+
+                      {testimonials[activeTestimonial]?.before_photo_url && (
+                        <div className="twc-public-testimonial-photo">
+                          <span>BEFORE PHOTO</span>
+
+                          <img
+                            src={testimonials[activeTestimonial].before_photo_url}
+                            alt="Member submitted before photo"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                      {testimonials[activeTestimonial]?.after_photo_url && (
+                        <div className="twc-public-testimonial-photo">
+                          <span>AFTER PHOTO</span>
+
+                          <img
+                            src={testimonials[activeTestimonial].after_photo_url}
+                            alt="Member submitted after photo"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                    </div>
+                  )}
 
                 <div className="twc-testimonial-author">
                   {testimonials[activeTestimonial]?.full_name}
@@ -703,6 +742,7 @@ Walk, connect and and more importantly, be healthier. Join us in our upcoming ev
                   </div>
                 </div>
               )}
+
             </div>
           </div>
         </section>

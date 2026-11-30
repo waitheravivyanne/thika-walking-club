@@ -1626,3 +1626,58 @@
   }
 }
 
+
+/* TESTIMONIAL PHOTO UPLOADS */
+
+.member-testimonial-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.member-testimonial-photo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e1ebe3;
+  border-radius: 10px;
+  background: #f8fbf9;
+}
+
+.member-testimonial-photo-field label {
+  color: #005c24;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.member-testimonial-photo-field input {
+  width: 100%;
+  max-width: 100%;
+  color: #101510;
+  font: inherit;
+  font-size: 12px;
+}
+
+.member-testimonial-photo-field small {
+  color: #555;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.member-testimonial-photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #edf3ee;
+}
+
+@media (max-width: 600px) {
+  .member-testimonial-photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
