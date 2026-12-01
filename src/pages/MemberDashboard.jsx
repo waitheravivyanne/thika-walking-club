@@ -643,6 +643,14 @@ function MemberDashboard() {
 
       <section className="member-dashboard-content">
 
+        <nav className="member-quick-nav" aria-label="Member dashboard navigation">
+          <a href="#member-profile"><UserRound size={17} /> My Profile</a>
+          <a href="#member-privileges"><Award size={17} /> Privileges</a>
+          <a href="#member-upcoming-events"><CalendarDays size={17} /> Events</a>
+          <a href="#member-registrations"><Wallet size={17} /> My Tickets</a>
+          <a href="#member-testimonial"><MessageSquare size={17} /> Testimonials</a>
+        </nav>
+
         <div className="member-dashboard-heading">
           <div>
             <span className="member-dashboard-eyebrow">
@@ -683,7 +691,7 @@ function MemberDashboard() {
           </div>
         )}
 
-        <div className="member-profile-card">
+        <div className="member-profile-card" id="member-profile">
 
           <div className="member-profile-avatar">
             <UserRound size={38} />
@@ -805,7 +813,7 @@ function MemberDashboard() {
 
         {/* TWC MEMBER PRIVILEGES */}
 
-        <section className="member-privileges-section">
+        <section className="member-privileges-section" id="member-privileges">
           <div className="member-privileges-heading">
             <span>MORE THAN A WALK. A COMMUNITY.</span>
             <h2>YOUR TWC MEMBERSHIP PRIVILEGES</h2>
@@ -903,7 +911,7 @@ function MemberDashboard() {
 
         {/* UPCOMING EVENTS */}
 
-        <section className="member-events-section">
+        <section className="member-events-section" id="member-upcoming-events">
           <div className="member-events-heading">
             <span>BE PART OF THE MOVEMENT</span>
             <h2>UPCOMING TWC EVENTS</h2>
@@ -1102,7 +1110,7 @@ function MemberDashboard() {
 
         {/* MEMBER REGISTRATION HISTORY */}
 
-        <section className="member-events-section">
+        <section className="member-events-section" id="member-registrations">
           <div className="member-events-heading">
             <span>YOUR TWC ACTIVITIES</span>
             <h2>MY EVENT REGISTRATIONS</h2>
@@ -1125,7 +1133,8 @@ function MemberDashboard() {
                 key={registration.id}
               >
                 <div className="member-registration-details">
-                  <h3>{registration.event_name}</h3>
+                  <div className="member-registration-main">
+                    <h3>{registration.event_name}</h3>
 
                   <p>
                     <CalendarDays size={14} />
@@ -1185,6 +1194,7 @@ function MemberDashboard() {
                   >
                     {registration.status.toUpperCase()}
                   </span>
+                  </div>
 
                   {registration.tickets?.length > 0 ? (
                     <div className="member-ticket-list">
@@ -1245,7 +1255,7 @@ function MemberDashboard() {
 
         {/* MEMBER TESTIMONIAL */}
 
-        <section className="member-testimonial-section">
+        <section className="member-testimonial-section" id="member-testimonial">
           <div className="member-events-heading">
             <span>YOUR VOICE MATTERS</span>
             <h2>SHARE YOUR TWC EXPERIENCE</h2>
