@@ -34,12 +34,13 @@ function Events() {
   const [messageType, setMessageType] = useState('');
   const [mpesaCodes, setMpesaCodes] = useState({});
   const [ticketQuantities, setTicketQuantities] = useState({});
+  const [authRequiredEventId, setAuthRequiredEventId] = useState(null);
 
+  // Read the current token on every render.
   const token = localStorage.getItem('twc_member_token');
 
   const loadEvents = async () => {
     setLoading(true);
-    setMessage('');
 
     try {
       const response = await fetch(`${API_BASE_URL}/api/events/`);
@@ -96,7 +97,18 @@ function Events() {
   };
 
   const handleRegistration = async (event) => {
-    if (!token) return;
+    // Visitors without a login session must first become members.
+    const currentToken = localStorage.getItem('twc_member_token');
+
+    if (!currentToken) {
+      setAuthRequiredEventId(String(event.id));
+      setExpandedEventId(String(event.id));
+      setMessage(
+        'Please create a TWC membership account or log in before registering.'
+      );
+      setMessageType('error');
+      return;
+    }
 
     const isFree = Number(event.fee) === 0;
     const quantity = isFree ? 1 : getQuantity(event.id);
@@ -135,7 +147,7 @@ function Events() {
         {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${currentToken}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -146,6 +158,21 @@ function Events() {
       );
 
       const result = await response.json();
+
+      // An expired or invalid token requires the member to authenticate again.
+      if (response.status === 401) {
+        localStorage.removeItem('twc_member_token');
+        localStorage.removeItem('twc_member');
+
+        setAuthRequiredEventId(String(event.id));
+        setExpandedEventId(String(event.id));
+
+        setMessage(
+          'Your login session has expired. Please log in again or create a TWC membership account to continue.'
+        );
+        setMessageType('error');
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(
@@ -338,6 +365,9 @@ function Events() {
             const loginUrl = `/login?event=${encodeURIComponent(event.id)}`;
             const registerUrl = `/register?event=${encodeURIComponent(event.id)}`;
 
+            const requiresAuthentication =
+              !token || authRequiredEventId === String(event.id);
+
             return (
               <article
                 className={`event-card ${isExpanded ? 'event-card-expanded' : ''}`}
@@ -510,11 +540,13 @@ function Events() {
                         >
                           FULLY BOOKED
                         </button>
-                      ) : !token ? (
+                      ) : requiresAuthentication ? (
                         <div className="event-auth-options">
                           <p>
-                            Sign in or create a TWC member account
-                            to register for this event.
+                            <strong>MEMBERSHIP REQUIRED</strong>
+                            <br />
+                            Become a Thika Walking Club member to register
+                            for this event. Already a member? Log in to continue.
                           </p>
 
                           <Link
@@ -530,7 +562,7 @@ function Events() {
                             to={registerUrl}
                           >
                             <UserPlus size={18} />
-                            CREATE AN ACCOUNT
+                            CREATE TWC MEMBERSHIP
                           </Link>
                         </div>
                       ) : (

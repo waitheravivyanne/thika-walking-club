@@ -830,3 +830,23 @@
     font-size: 11px;
   }
 }
+/* MEMBERSHIP PROMPT */
+
+.events-page .event-auth-options > p strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.4px;
+}
+/* MEMBERSHIP PROMPT */
+
+.events-page .event-auth-options > p strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.4px;
+}
