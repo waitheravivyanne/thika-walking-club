@@ -1,6 +1,12 @@
+
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { LockKeyhole, Mail, CheckCircle, AlertCircle } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import {
+  LockKeyhole,
+  Mail,
+  CheckCircle,
+  AlertCircle
+} from 'lucide-react';
 
 import '../styles/PasswordPages.css';
 import '../styles/Login.css';
@@ -11,6 +17,9 @@ const API_BASE_URL = (
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const selectedEvent = new URLSearchParams(location.search).get('event');
 
   const [formData, setFormData] = useState({
     email: '',
@@ -66,7 +75,9 @@ function Login() {
       }
 
       if (!result.access_token || !result.member) {
-        throw new Error('The server returned an incomplete login response.');
+        throw new Error(
+          'The server returned an incomplete login response.'
+        );
       }
 
       localStorage.setItem('twc_member_token', result.access_token);
@@ -74,14 +85,19 @@ function Login() {
 
       setFeedback({
         type: 'success',
-        message: 'Login successful. Opening your member dashboard...'
+        message: 'Login successful. Opening your account...'
       });
 
-      navigate(
+      // Admins always go to the admin dashboard.
+      // Members return to their selected event when applicable.
+      const destination =
         result.member.role === 'admin'
           ? '/admin-dashboard'
-          : '/member-dashboard'
-      );
+          : selectedEvent
+            ? `/events?event=${encodeURIComponent(selectedEvent)}`
+            : '/member-dashboard';
+
+      navigate(destination);
 
     } catch (error) {
       setFeedback({
@@ -93,6 +109,10 @@ function Login() {
       setLoading(false);
     }
   };
+
+  const registerUrl = selectedEvent
+    ? `/register?event=${encodeURIComponent(selectedEvent)}`
+    : '/register';
 
   return (
     <main className="member-login-page">
@@ -111,6 +131,12 @@ function Login() {
         <p className="member-login-description">
           Welcome back! Sign in to access your TWC member account.
         </p>
+
+        {selectedEvent && (
+          <p className="member-login-description">
+            Sign in to continue with your selected TWC event.
+          </p>
+        )}
 
         {feedback.message && (
           <div
@@ -174,12 +200,16 @@ function Login() {
           </button>
 
         </form>
-<p className="member-login-forgot">
-  <Link to="/forgot-password">Forgot Password?</Link>
-</p>
+
+        <p className="member-login-forgot">
+          <Link to="/forgot-password">Forgot Password?</Link>
+        </p>
 
         <p className="member-login-register">
-          Not yet a member? <Link to="/register">Apply to join TWC</Link>
+          Not yet a member?{' '}
+          <Link to={registerUrl}>
+            Apply to join TWC
+          </Link>
         </p>
 
         <Link to="/" className="member-login-home">

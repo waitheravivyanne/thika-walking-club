@@ -1,5 +1,6 @@
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   UserPlus,
   CheckCircle,
@@ -15,6 +16,14 @@ const API_BASE_URL = (
 ).replace(/\/$/, '');
 
 function Register() {
+  const location = useLocation();
+
+  const selectedEvent = new URLSearchParams(location.search).get('event');
+
+  const loginUrl = selectedEvent
+    ? `/login?event=${encodeURIComponent(selectedEvent)}`
+    : '/login';
+
   const [formData, setFormData] = useState({
     full_name: '',
     email: '',
@@ -144,10 +153,24 @@ function Register() {
 
         <div className="register-heading">
           <h2>CREATE YOUR ACCOUNT</h2>
+
           <p>
             Register today and become part of the Thika Walking Club community.
           </p>
         </div>
+
+        {selectedEvent && (
+          <div className="register-feedback success" role="status">
+            <CheckCircle size={22} />
+            <div>
+              <strong>REGISTERING FOR A TWC EVENT?</strong>
+              <p>
+                Create your member account, then log in to continue
+                with your selected event.
+              </p>
+            </div>
+          </div>
+        )}
 
         {submitted && (
           <div className="register-feedback success" role="status">
@@ -184,6 +207,7 @@ function Register() {
 
             <div className="register-field register-full">
               <label htmlFor="full_name">Full Name *</label>
+
               <input
                 id="full_name"
                 name="full_name"
@@ -199,6 +223,7 @@ function Register() {
 
             <div className="register-field register-full">
               <label htmlFor="email">Email Address *</label>
+
               <input
                 id="email"
                 name="email"
@@ -214,6 +239,7 @@ function Register() {
 
             <div className="register-field register-full">
               <label htmlFor="phone">Phone Number *</label>
+
               <input
                 id="phone"
                 name="phone"
@@ -303,7 +329,10 @@ function Register() {
 
           <div className="register-login-link">
             <p>
-              Already a member? <Link to="/login">Log in here</Link>
+              Already a member?{' '}
+              <Link to={loginUrl}>
+                Log in here
+              </Link>
             </p>
           </div>
 
