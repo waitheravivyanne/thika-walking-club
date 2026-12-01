@@ -58,7 +58,6 @@ function Footer() {
 
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
-          <Link to="/activities">Activities</Link>
           <Link to="/events">Events</Link>
           <Link to="/gallery">Gallery</Link>
           <Link to="/shop">Merchandise</Link>
