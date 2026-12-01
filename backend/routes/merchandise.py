@@ -278,6 +278,10 @@ def public_product_detail(product_id):
 @merchandise_bp.route("/payment-info", methods=["GET"])
 def payment_info():
 
+    is_demo = (
+        os.getenv("MPESA_TILL_DUMMY", "true").lower() == "true"
+    )
+
     return jsonify({
         "status": "success",
         "payment_method": "M-Pesa Till",
@@ -285,15 +289,11 @@ def payment_info():
             "MPESA_TILL_NUMBER",
             "000000"
         ),
-        "is_demo": (
-            os.getenv(
-                "MPESA_TILL_DUMMY",
-                "true"
-            ).lower() == "true"
-        ),
+        "is_demo": is_demo,
         "message": (
-            "DEMO ONLY: This is a placeholder Till Number. "
-            "Do not send money to it."
+            "DEMO ONLY: Do not send money to this number."
+            if is_demo
+            else "Use the official Thika Walking Club Buy Goods Till."
         )
     }), 200
 
