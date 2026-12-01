@@ -26,6 +26,7 @@ const emptyForm = {
   name: '',
   category: 'COMMUNITY WALK',
   description: '',
+  promo_caption: '',
   event_date: '',
   event_time: '',
   location: 'Thika, Kenya',
@@ -45,6 +46,10 @@ function AdminEvents() {
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  const [posterFile, setPosterFile] = useState(null);
+  const [posterPreview, setPosterPreview] = useState('');
+  const [removePoster, setRemovePoster] = useState(false);
 
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registrations, setRegistrations] = useState([]);
@@ -106,6 +111,14 @@ function AdminEvents() {
     loadEvents();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (posterPreview.startsWith('blob:')) {
+        URL.revokeObjectURL(posterPreview);
+      }
+    };
+  }, [posterPreview]);
+
   // ==========================================
   // FORM HANDLING
   // ==========================================
@@ -119,9 +132,41 @@ function AdminEvents() {
     }));
   };
 
+  const handlePosterChange = (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError('Choose a JPG, PNG or WebP image.');
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      setError('The event poster must not exceed 8 MB.');
+      event.target.value = '';
+      return;
+    }
+
+    setError('');
+    setPosterFile(file);
+    setPosterPreview(URL.createObjectURL(file));
+    setRemovePoster(false);
+  };
+
   const resetForm = () => {
     setForm(emptyForm);
     setEditingId(null);
+    setPosterFile(null);
+    setPosterPreview('');
+    setRemovePoster(false);
     setError('');
   };
 
@@ -136,13 +181,27 @@ function AdminEvents() {
     setError('');
     setMessage('');
 
-    const payload = {
+    const payload = new FormData();
+
+    const eventValues = {
       ...form,
       fee: Number(form.fee),
       capacity: form.capacity === ''
-        ? null
+        ? ''
         : Number(form.capacity)
     };
+
+    Object.entries(eventValues).forEach(([key, value]) => {
+      payload.append(key, value ?? '');
+    });
+
+    if (posterFile) {
+      payload.append('poster', posterFile);
+    }
+
+    if (removePoster) {
+      payload.append('remove_poster', 'true');
+    }
 
     try {
       const url = editingId
@@ -151,8 +210,10 @@ function AdminEvents() {
 
       const response = await fetch(url, {
         method: editingId ? 'PUT' : 'POST',
-        headers: requestHeaders,
-        body: JSON.stringify(payload)
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        body: payload
       });
 
       const result = await response.json();
@@ -188,6 +249,7 @@ function AdminEvents() {
       name: event.name,
       category: event.category,
       description: event.description,
+      promo_caption: event.promo_caption || '',
       event_date: event.event_date,
       event_time: event.event_time,
       location: event.location,
@@ -197,6 +259,9 @@ function AdminEvents() {
     });
 
     setEditingId(event.id);
+    setPosterFile(null);
+    setPosterPreview(event.poster_url || '');
+    setRemovePoster(false);
     setSelectedEvent(null);
 
     window.scrollTo({
@@ -521,6 +586,73 @@ function AdminEvents() {
                 rows={4}
               />
             </label>
+
+            <label className="event-form-full">
+              Promotional Caption
+
+              <textarea
+                name="promo_caption"
+                value={form.promo_caption}
+                onChange={handleChange}
+                placeholder="Add a promotional announcement for this event..."
+                maxLength={1000}
+                rows={3}
+              />
+
+              <small>
+                {form.promo_caption.length}/1000 characters
+              </small>
+            </label>
+
+            <div className="event-poster-upload event-form-full">
+              <label htmlFor="event-poster">
+                Event Poster (JPG, PNG or WebP, maximum 8 MB)
+              </label>
+
+              <input
+                id="event-poster"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handlePosterChange}
+              />
+
+              {posterPreview && (
+                <div className="event-poster-preview">
+                  <img
+                    src={posterPreview}
+                    alt="Event poster preview"
+                  />
+
+                  <button
+                    type="button"
+                    className="event-remove-poster-button"
+                    onClick={() => {
+                      setPosterFile(null);
+                      setPosterPreview('');
+                      setRemovePoster(Boolean(editingId));
+
+                      const input = document.getElementById('event-poster');
+                      if (input) input.value = '';
+                    }}
+                  >
+                    REMOVE POSTER
+                  </button>
+                </div>
+              )}
+
+              {editingId && !posterPreview && !removePoster && (
+                <small>
+                  No poster selected. The existing poster will be kept
+                  unless you upload a replacement.
+                </small>
+              )}
+
+              {removePoster && (
+                <small>
+                  The existing poster will be removed when you save.
+                </small>
+              )}
+            </div>
 
             <label>
               Event Date

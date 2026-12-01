@@ -306,6 +306,16 @@ function Events() {
             return (
               <article className="event-card" key={event.id}>
 
+                {event.poster_url && (
+                  <div className="event-public-poster">
+                    <img
+                      src={event.poster_url}
+                      alt={`${event.name} event poster`}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
                 <div className="event-card-top">
                   <span className="event-category">
                     {event.category}
@@ -328,6 +338,12 @@ function Events() {
                 <p className="event-description">
                   {event.description}
                 </p>
+
+                {event.promo_caption && (
+                  <div className="event-promo-caption">
+                    {event.promo_caption}
+                  </div>
+                )}
 
                 <div className="event-details">
 

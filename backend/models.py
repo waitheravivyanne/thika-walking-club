@@ -107,6 +107,10 @@ class Event(db.Model):
     fee = db.Column(db.Numeric(10, 2), nullable=False, default=0)
     capacity = db.Column(db.Integer, nullable=True)
 
+    poster_url = db.Column(db.String(1000), nullable=True)
+    poster_public_id = db.Column(db.String(255), nullable=True)
+    promo_caption = db.Column(db.Text, nullable=True)
+
     status = db.Column(
         db.String(20),
         nullable=False,

@@ -906,3 +906,60 @@
   }
 }
 
+
+/* Event poster upload and preview */
+.event-poster-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px dashed #9ab9a2;
+  border-radius: 12px;
+  background: #f7fbf8;
+}
+
+.event-poster-upload > label {
+  color: #101510;
+  font-weight: 800;
+}
+
+.event-poster-upload input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dce8df;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.event-poster-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.event-poster-preview img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  max-height: 460px;
+  object-fit: contain;
+  border: 1px solid #dce8df;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.event-remove-poster-button {
+  padding: 10px 16px;
+  border: 1px solid #b42318;
+  border-radius: 8px;
+  background: #fff;
+  color: #b42318;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.event-poster-upload small {
+  color: #405348;
+  line-height: 1.5;
+}

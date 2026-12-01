@@ -2,6 +2,7 @@
 import base64
 import html
 import io
+import os
 import secrets
 
 from datetime import date, datetime, time, timezone
@@ -9,7 +10,7 @@ from decimal import Decimal, InvalidOperation
 
 import qrcode
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -18,11 +19,94 @@ from extensions import db
 from models import Event, EventRegistration, EventTicket, Member
 from auth_utils import admin_required
 from email_service import send_email
+from werkzeug.utils import secure_filename
+from cloudinary_storage import upload_image, delete_image
 
 
 events_bp = Blueprint("events", __name__)
 
 MAX_TICKETS_PER_BOOKING = 10
+
+
+ALLOWED_POSTER_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
+MAX_POSTER_SIZE = 8 * 1024 * 1024
+
+
+def save_event_poster(file):
+    if not file or not file.filename:
+        return None, None
+
+    filename = secure_filename(file.filename)
+
+    if (
+        not filename
+        or "." not in filename
+        or filename.rsplit(".", 1)[1].lower()
+        not in ALLOWED_POSTER_EXTENSIONS
+    ):
+        return None, "Only JPG, JPEG, PNG and WEBP posters are allowed."
+
+    file.seek(0, os.SEEK_END)
+    size = file.tell()
+    file.seek(0)
+
+    if size == 0:
+        return None, "The selected poster is empty."
+
+    if size > MAX_POSTER_SIZE:
+        return None, "The event poster must not exceed 8 MB."
+
+    try:
+        uploaded = upload_image(
+            file,
+            folder="thika-walking-club/event-posters"
+        )
+
+        return {
+            "poster_url": uploaded["secure_url"],
+            "poster_public_id": uploaded["public_id"]
+        }, None
+
+    except Exception:
+        current_app.logger.exception("Event poster upload failed.")
+        return None, "Unable to upload the event poster. Please try again."
+
+
+def cleanup_event_poster(public_id):
+    if not public_id:
+        return
+
+    try:
+        delete_image(public_id)
+    except Exception:
+        current_app.logger.exception(
+            "Unable to delete an event poster from Cloudinary."
+        )
+
+
+def event_request_data():
+    if request.mimetype == "multipart/form-data":
+        return request.form
+
+    return request.get_json(silent=True) or {}
+
+
+def validate_promo_caption(value):
+    if value is None:
+        return ""
+
+    if not isinstance(value, str):
+        raise ValueError("The promotional caption must be text.")
+
+    caption = value.strip()
+
+    if len(caption) > 1000:
+        raise ValueError(
+            "The promotional caption must not exceed 1,000 characters."
+        )
+
+    return caption
+
 
 
 # ==========================================
@@ -93,6 +177,8 @@ def event_data(event):
         "fee": float(event.fee),
         "capacity": event.capacity,
         "status": event.status,
+        "poster_url": event.poster_url,
+        "promo_caption": event.promo_caption,
         "registered_count": registered_count
     }
 
@@ -705,11 +791,34 @@ def get_all_events():
 @admin_required()
 def create_event():
 
-    data = request.get_json(silent=True) or {}
+    data = event_request_data()
+    uploaded_public_id = None
 
     try:
         values = validate_event_data(data)
-        event = Event(**values)
+        promo_caption = validate_promo_caption(
+            data.get("promo_caption", "")
+        )
+
+        poster, upload_error = save_event_poster(
+            request.files.get("poster")
+        )
+
+        if upload_error:
+            return jsonify({
+                "status": "error",
+                "message": upload_error
+            }), 400
+
+        event = Event(
+            **values,
+            promo_caption=promo_caption
+        )
+
+        if poster:
+            event.poster_url = poster["poster_url"]
+            event.poster_public_id = poster["poster_public_id"]
+            uploaded_public_id = poster["poster_public_id"]
 
         db.session.add(event)
         db.session.commit()
@@ -721,6 +830,10 @@ def create_event():
         }), 201
 
     except ValueError as error:
+        db.session.rollback()
+        if uploaded_public_id:
+            cleanup_event_poster(uploaded_public_id)
+
         return jsonify({
             "status": "error",
             "message": str(error)
@@ -728,6 +841,10 @@ def create_event():
 
     except SQLAlchemyError:
         db.session.rollback()
+        if uploaded_public_id:
+            cleanup_event_poster(uploaded_public_id)
+
+        current_app.logger.exception("Unable to create event.")
 
         return jsonify({
             "status": "error",
@@ -746,10 +863,7 @@ def create_event():
 @admin_required()
 def update_event(event_id):
 
-    event = db.session.get(
-        Event,
-        event_id
-    )
+    event = db.session.get(Event, event_id)
 
     if not event:
         return jsonify({
@@ -757,15 +871,61 @@ def update_event(event_id):
             "message": "Event not found."
         }), 404
 
-    data = request.get_json(silent=True) or {}
+    data = event_request_data()
+
+    uploaded_public_id = None
+    old_public_id = event.poster_public_id
 
     try:
         values = validate_event_data(data)
+        promo_caption = validate_promo_caption(
+            data.get("promo_caption", event.promo_caption or "")
+        )
+
+        new_poster, upload_error = save_event_poster(
+            request.files.get("poster")
+        )
+
+        if upload_error:
+            return jsonify({
+                "status": "error",
+                "message": upload_error
+            }), 400
+
+        remove_poster = str(
+            data.get("remove_poster", "")
+        ).lower() in {"true", "1", "yes"}
+
+        if new_poster and remove_poster:
+            cleanup_event_poster(new_poster["poster_public_id"])
+
+            return jsonify({
+                "status": "error",
+                "message": "Choose either a new poster or poster removal."
+            }), 400
 
         for key, value in values.items():
             setattr(event, key, value)
 
+        event.promo_caption = promo_caption
+
+        if new_poster:
+            event.poster_url = new_poster["poster_url"]
+            event.poster_public_id = new_poster["poster_public_id"]
+            uploaded_public_id = new_poster["poster_public_id"]
+
+        elif remove_poster:
+            event.poster_url = None
+            event.poster_public_id = None
+
         db.session.commit()
+
+        if (
+            (new_poster or remove_poster)
+            and old_public_id
+            and old_public_id != event.poster_public_id
+        ):
+            cleanup_event_poster(old_public_id)
 
         return jsonify({
             "status": "success",
@@ -774,6 +934,11 @@ def update_event(event_id):
         }), 200
 
     except ValueError as error:
+        db.session.rollback()
+
+        if uploaded_public_id:
+            cleanup_event_poster(uploaded_public_id)
+
         return jsonify({
             "status": "error",
             "message": str(error)
@@ -781,6 +946,11 @@ def update_event(event_id):
 
     except SQLAlchemyError:
         db.session.rollback()
+
+        if uploaded_public_id:
+            cleanup_event_poster(uploaded_public_id)
+
+        current_app.logger.exception("Unable to update event.")
 
         return jsonify({
             "status": "error",
