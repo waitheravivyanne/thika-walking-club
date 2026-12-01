@@ -1,53 +1,63 @@
+import json
 import os
-
-import sib_api_v3_sdk
-from sib_api_v3_sdk.rest import ApiException
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 
 def send_email(recipient, subject, html_content, attachments=None):
-
-    api_key = os.getenv("BREVO_API_KEY")
+    api_key = os.getenv("RESEND_API_KEY")
     sender_email = os.getenv("MAIL_FROM")
 
     if not api_key or not sender_email:
-        print("Email configuration is missing.")
+        print("Resend email configuration is missing.")
         return False
 
-    configuration = sib_api_v3_sdk.Configuration()
-    configuration.api_key["api-key"] = api_key
+    payload = {
+        "from": sender_email,
+        "to": [recipient],
+        "subject": subject,
+        "html": html_content
+    }
+
+    if attachments:
+        payload["attachments"] = [
+            {
+                "filename": attachment["name"],
+                "content": attachment["content"]
+            }
+            for attachment in attachments
+        ]
+
+    request_data = json.dumps(payload).encode("utf-8")
+
+    request = Request(
+        "https://api.resend.com/emails",
+        data=request_data,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
 
     try:
-        with sib_api_v3_sdk.ApiClient(configuration) as api_client:
-
-            email_api = sib_api_v3_sdk.TransactionalEmailsApi(
-                api_client
-            )
-
-            email_attachments = []
-
-            for attachment in attachments or []:
-                email_attachments.append(
-                    sib_api_v3_sdk.SendSmtpEmailAttachment(
-                        content=attachment["content"],
-                        name=attachment["name"]
-                    )
-                )
-
-            email = sib_api_v3_sdk.SendSmtpEmail(
-                to=[{"email": recipient}],
-                sender={
-                    "name": "Thika Walking Club",
-                    "email": sender_email
-                },
-                subject=subject,
-                html_content=html_content,
-                attachment=email_attachments or None
-            )
-
-            email_api.send_transac_email(email)
-
+        with urlopen(request, timeout=30) as response:
+            result = json.loads(response.read().decode("utf-8"))
+            print(f"Resend accepted email. ID: {result.get('id')}")
             return True
 
-    except ApiException as error:
-        print(f"Brevo could not send the email: {error}")
+    except HTTPError as error:
+        error_details = error.read().decode("utf-8", errors="replace")
+        print(
+            f"Resend email request failed. "
+            f"HTTP {error.code}: {error_details}"
+        )
+        return False
+
+    except (URLError, TimeoutError, OSError) as error:
+        print(f"Resend connection failed: {error}")
+        return False
+
+    except (ValueError, KeyError) as error:
+        print(f"Unexpected Resend response: {error}")
         return False

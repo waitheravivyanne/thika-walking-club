@@ -134,14 +134,29 @@ def forgot_password():
     """
 
     try:
-        send_email(
+        sent = send_email(
             member.email,
             "Thika Walking Club - Password Reset",
             email_html
         )
-    except Exception:
-        # Do not reveal whether the account exists or whether email delivery failed.
-        pass
+
+        if not sent:
+            print("Password reset email could not be submitted to Resend.")
+
+            # Invalidate the unused token if email submission failed.
+            reset_record.used_at = utc_now()
+            db.session.commit()
+
+    except Exception as error:
+        db.session.rollback()
+        print(f"Password reset email error: {error}")
+
+        # Do not reveal account existence or email delivery details.
+        try:
+            reset_record.used_at = utc_now()
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
 
     return jsonify(generic_response), 200
 
