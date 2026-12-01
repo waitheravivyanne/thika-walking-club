@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -61,7 +62,6 @@ function Events() {
     loadEvents();
   }, []);
 
-  // Reopen the selected event when a member returns from login.
   useEffect(() => {
     const eventId = new URLSearchParams(location.search).get('event');
 
@@ -105,7 +105,10 @@ function Events() {
       mpesaCodes[event.id] || ''
     ).trim().toUpperCase();
 
-    if (!isFree && (!Number.isInteger(quantity) || quantity < 1 || quantity > 10)) {
+    if (
+      !isFree &&
+      (!Number.isInteger(quantity) || quantity < 1 || quantity > 10)
+    ) {
       setMessage('Please select between 1 and 10 tickets.');
       setMessageType('error');
       return;
@@ -208,6 +211,18 @@ function Events() {
     });
   };
 
+  const getPreview = (description) => {
+    if (!description) return 'More event information coming soon.';
+
+    const cleanDescription = description.trim();
+
+    if (cleanDescription.length <= 125) {
+      return cleanDescription;
+    }
+
+    return `${cleanDescription.slice(0, 125).trim()}...`;
+  };
+
   return (
     <main className="events-page">
 
@@ -264,7 +279,11 @@ function Events() {
         </div>
 
         {message && (
-          <div className={`events-message ${messageType}`}>
+          <div
+            className={`events-message ${messageType}`}
+            role="status"
+            aria-live="polite"
+          >
             {messageType === 'success'
               ? <CheckCircle size={19} />
               : <AlertCircle size={19} />
@@ -335,229 +354,229 @@ function Events() {
                   </div>
                 )}
 
-                <div className="event-card-top">
-                  <span className="event-category">
-                    {event.category}
-                  </span>
+                <div className="event-card-content">
 
-                  <span className={isFree ? 'event-free' : 'event-paid'}>
-                    {isFree
-                      ? 'FREE'
-                      : `KSH ${unitFee.toLocaleString('en-KE')}`
+                  <div className="event-card-top">
+                    <span className="event-category">
+                      {event.category || 'TWC EVENT'}
+                    </span>
+
+                    <span className={isFree ? 'event-free' : 'event-paid'}>
+                      {isFree
+                        ? 'FREE'
+                        : `KSH ${unitFee.toLocaleString('en-KE')}`
+                      }
+                    </span>
+                  </div>
+
+                  <h3>{event.name}</h3>
+
+                  <p className="event-description">
+                    {isExpanded
+                      ? event.description || 'More event information coming soon.'
+                      : getPreview(event.description)
                     }
-                  </span>
-                </div>
-
-                <h3>{event.name}</h3>
-
-                <p className="event-description">
-                  {event.description}
-                </p>
-
-                <div className="event-preview-details">
-                  <p>
-                    <CalendarDays size={17} />
-                    {formatDate(event.event_date)}
                   </p>
 
-                  <p>
-                    <MapPin size={17} />
-                    {event.location}
-                  </p>
-                </div>
+                  <div className="event-preview-details">
+                    <p>
+                      <CalendarDays size={17} />
+                      <span>{formatDate(event.event_date)}</span>
+                    </p>
 
-                <button
-                  type="button"
-                  className="event-read-more"
-                  aria-expanded={isExpanded}
-                  onClick={() => {
-                    setExpandedEventId(
-                      isExpanded ? null : String(event.id)
-                    );
-                  }}
-                >
-                  {isExpanded ? (
-                    <>
-                      SHOW LESS <ChevronUp size={18} />
-                    </>
-                  ) : (
-                    <>
-                      READ MORE <ChevronDown size={18} />
-                    </>
-                  )}
-                </button>
+                    <p>
+                      <MapPin size={17} />
+                      <span>{event.location || 'Location to be announced'}</span>
+                    </p>
+                  </div>
 
-                {isExpanded && (
-                  <div className="event-expanded-content">
+                  {isExpanded && (
+                    <div className="event-expanded-content">
 
-                    <div className="event-full-description">
-                      <h4>ABOUT THIS EVENT</h4>
-                      <p>{event.description}</p>
-                    </div>
-
-                    {event.promo_caption && (
-                      <div className="event-promo-caption">
-                        {event.promo_caption}
-                      </div>
-                    )}
-
-                    <div className="event-details">
-                      <p>
-                        <CalendarDays size={17} />
-                        {formatDate(event.event_date)}
-                      </p>
-
-                      <p>
-                        <Clock size={17} />
-                        {formatTime(event.event_time)}
-                      </p>
-
-                      <p>
-                        <MapPin size={17} />
-                        {event.location}
-                      </p>
-
-                      <p>
-                        <Users size={17} />
-                        {event.capacity
-                          ? `${event.registered_count} / ${event.capacity} tickets booked`
-                          : `${event.registered_count} tickets booked`
-                        }
-                      </p>
-                    </div>
-
-                    {!isFree && (
-                      <div className="event-quantity-box">
-                        <label htmlFor={`ticket-quantity-${event.id}`}>
-                          <Ticket size={17} />
-                          NUMBER OF TICKETS
-                        </label>
-
-                        <input
-                          id={`ticket-quantity-${event.id}`}
-                          type="number"
-                          min="1"
-                          max={maximumQuantity}
-                          value={ticketQuantities[event.id] ?? 1}
-                          onChange={(e) =>
-                            handleQuantityChange(event.id, e.target.value)
-                          }
-                          disabled={isFull || registering === event.id}
-                        />
-
-                        <small>
-                          You can book up to 10 tickets in one booking.
-                          {event.capacity
-                            ? ` ${remainingCapacity} ticket(s) currently available.`
-                            : ''
-                          }
-                        </small>
-
-                        <div className="event-total">
-                          <span>TOTAL AMOUNT</span>
-                          <strong>
-                            KSH {totalAmount.toLocaleString('en-KE')}
-                          </strong>
+                      {event.promo_caption && (
+                        <div className="event-promo-caption">
+                          {event.promo_caption}
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    {!isFree && (
-                      <div className="event-payment">
-                        <Wallet size={17} />
-                        <span>
-                          <strong>M-PESA BUY GOODS PAYMENT</strong>
-                          <br />
-                          Pay the total amount shown above using:
-                          <br />
-                          <strong>BUY GOODS TILL: 1874272</strong>
-                          <br />
-                          <strong>Business name: THIKA WALKING HUB</strong>
-                          <br />
-                          Keep your M-Pesa transaction confirmation.
-                          Your payment will be verified by TWC.
-                        </span>
-                      </div>
-                    )}
-
-                    {!isFree && (
-                      <div className="event-mpesa-input">
-                        <label htmlFor={`mpesa-code-${event.id}`}>
-                          M-PESA TRANSACTION CODE
-                        </label>
-
-                        <input
-                          id={`mpesa-code-${event.id}`}
-                          type="text"
-                          value={mpesaCodes[event.id] || ''}
-                          onChange={(e) => {
-                            const value = e.target.value
-                              .toUpperCase()
-                              .replace(/\s/g, '');
-
-                            setMpesaCodes(previous => ({
-                              ...previous,
-                              [event.id]: value
-                            }));
-                          }}
-                          placeholder="Enter your M-Pesa code"
-                          maxLength={40}
-                          disabled={registering === event.id || isFull}
-                        />
-
-                        <small>
-                          Enter the transaction code from your M-Pesa confirmation message.
-                        </small>
-                      </div>
-                    )}
-
-                    {isFull ? (
-                      <button
-                        className="event-button"
-                        type="button"
-                        disabled
-                      >
-                        FULLY BOOKED
-                      </button>
-                    ) : !token ? (
-                      <div className="event-auth-options">
+                      <div className="event-details">
                         <p>
-                          Join or sign in to your TWC member account
-                          to register for this event.
+                          <Clock size={17} />
+                          <span>{formatTime(event.event_time)}</span>
                         </p>
 
-                        <Link className="event-button" to={loginUrl}>
-                          <LogIn size={17} />
-                          LOG IN
-                        </Link>
-
-                        <Link className="event-signup-button" to={registerUrl}>
-                          <UserPlus size={17} />
-                          SIGN UP
-                        </Link>
+                        <p>
+                          <Users size={17} />
+                          <span>
+                            {event.capacity
+                              ? `${event.registered_count} / ${event.capacity} tickets booked`
+                              : `${event.registered_count} tickets booked`
+                            }
+                          </span>
+                        </p>
                       </div>
+
+                      {!isFree && (
+                        <div className="event-quantity-box">
+                          <label htmlFor={`ticket-quantity-${event.id}`}>
+                            <Ticket size={17} />
+                            NUMBER OF TICKETS
+                          </label>
+
+                          <input
+                            id={`ticket-quantity-${event.id}`}
+                            type="number"
+                            min="1"
+                            max={maximumQuantity}
+                            value={ticketQuantities[event.id] ?? 1}
+                            onChange={(e) =>
+                              handleQuantityChange(event.id, e.target.value)
+                            }
+                            disabled={isFull || registering === event.id}
+                          />
+
+                          <small>
+                            You can book up to 10 tickets in one booking.
+                            {event.capacity !== null &&
+                            event.capacity !== undefined
+                              ? ` ${remainingCapacity} ticket(s) currently available.`
+                              : ''
+                            }
+                          </small>
+
+                          <div className="event-total">
+                            <span>TOTAL AMOUNT</span>
+                            <strong>
+                              KSH {totalAmount.toLocaleString('en-KE')}
+                            </strong>
+                          </div>
+                        </div>
+                      )}
+
+                      {!isFree && (
+                        <div className="event-payment">
+                          <Wallet size={17} />
+                          <span>
+                            <strong>M-PESA BUY GOODS PAYMENT</strong>
+                            <br />
+                            Pay the total amount shown above using:
+                            <br />
+                            <strong>BUY GOODS TILL: 1874272</strong>
+                            <br />
+                            <strong>Business name: THIKA WALKING HUB</strong>
+                            <br />
+                            Keep your M-Pesa transaction confirmation.
+                            Your payment will be verified by TWC.
+                          </span>
+                        </div>
+                      )}
+
+                      {!isFree && (
+                        <div className="event-mpesa-input">
+                          <label htmlFor={`mpesa-code-${event.id}`}>
+                            M-PESA TRANSACTION CODE
+                          </label>
+
+                          <input
+                            id={`mpesa-code-${event.id}`}
+                            type="text"
+                            value={mpesaCodes[event.id] || ''}
+                            onChange={(e) => {
+                              const value = e.target.value
+                                .toUpperCase()
+                                .replace(/\s/g, '');
+
+                              setMpesaCodes(previous => ({
+                                ...previous,
+                                [event.id]: value
+                              }));
+                            }}
+                            placeholder="Enter your M-Pesa code"
+                            maxLength={40}
+                            disabled={registering === event.id || isFull}
+                          />
+
+                          <small>
+                            Enter the transaction code from your M-Pesa confirmation message.
+                          </small>
+                        </div>
+                      )}
+
+                      {isFull ? (
+                        <button
+                          className="event-action-button event-full-button"
+                          type="button"
+                          disabled
+                        >
+                          FULLY BOOKED
+                        </button>
+                      ) : !token ? (
+                        <div className="event-auth-options">
+                          <p>
+                            Sign in or create a TWC member account
+                            to register for this event.
+                          </p>
+
+                          <Link
+                            className="event-action-button event-login-button"
+                            to={loginUrl}
+                          >
+                            <LogIn size={18} />
+                            LOG IN TO REGISTER
+                          </Link>
+
+                          <Link
+                            className="event-action-button event-signup-button"
+                            to={registerUrl}
+                          >
+                            <UserPlus size={18} />
+                            CREATE AN ACCOUNT
+                          </Link>
+                        </div>
+                      ) : (
+                        <button
+                          className="event-action-button event-register-button"
+                          type="button"
+                          disabled={
+                            registering === event.id ||
+                            (!isFree && maximumQuantity < 1)
+                          }
+                          onClick={() => handleRegistration(event)}
+                        >
+                          {registering === event.id
+                            ? 'SUBMITTING BOOKING...'
+                            : isFree
+                              ? 'REGISTER FOR FREE'
+                              : 'SUBMIT BOOKING & PAYMENT'
+                          }
+                        </button>
+                      )}
+
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    className="event-read-more"
+                    aria-expanded={isExpanded}
+                    onClick={() => {
+                      setExpandedEventId(
+                        isExpanded ? null : String(event.id)
+                      );
+                    }}
+                  >
+                    {isExpanded ? (
+                      <>
+                        SHOW LESS <ChevronUp size={18} />
+                      </>
                     ) : (
-                      <button
-                        className="event-button"
-                        type="button"
-                        disabled={
-                          registering === event.id ||
-                          (!isFree && maximumQuantity < 1)
-                        }
-                        onClick={() => handleRegistration(event)}
-                      >
-                        {registering === event.id
-                          ? 'SUBMITTING BOOKING...'
-                          : isFree
-                            ? 'REGISTER FOR FREE'
-                            : 'SUBMIT BOOKING & PAYMENT'
-                        }
-                      </button>
+                      <>
+                        READ MORE <ChevronDown size={18} />
+                      </>
                     )}
+                  </button>
 
-                  </div>
-                )}
-
+                </div>
               </article>
             );
           })

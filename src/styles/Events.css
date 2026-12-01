@@ -1,688 +1,832 @@
 
-/* ===================================
+/* =========================================
    THIKA WALKING CLUB - EVENTS PAGE
-   WHITE & GREEN THEME
-=================================== */
+   CLEAN WHITE AND GREEN DESIGN
+========================================= */
 
 .events-page {
-  background: #FFFFFF;
-  color: #101510;
+  width: 100%;
   min-height: 100vh;
   padding-bottom: 60px;
+  background: #ffffff;
+  color: #101510;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.events-page *,
+.events-page *::before,
+.events-page *::after {
+  box-sizing: border-box;
 }
 
 /* HERO */
 
-.events-hero {
-  min-height: 340px;
-  padding: 90px 20px;
-  text-align: center;
+.events-page .events-hero {
+  min-height: 320px;
+  padding: 75px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #FFFFFF 50%, #EAF5EC);
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 50%, #eaf5ec);
 }
 
-.events-eyebrow {
-  color: #008C32;
+.events-page .events-eyebrow {
+  color: #008c32;
   font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
-.events-hero h1 {
+.events-page .events-hero h1 {
+  margin: 16px 0;
+  color: #005c24;
   font-family: 'Anton', sans-serif;
-  font-size: clamp(55px, 9vw, 95px);
-  margin: 15px 0;
-  line-height: 1;
-  color: #005C24;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.08;
 }
 
-.events-hero h1 span,
-.events-intro h2 span {
-  color: #008C32;
+.events-page .events-hero h1 span,
+.events-page .events-intro h2 span {
+  color: #008c32;
 }
 
-.events-hero p {
+.events-page .events-hero > p {
   max-width: 650px;
-  color: #222222;
-  line-height: 1.8;
+  margin: 0;
+  color: #333333;
   font-family: 'Poppins', sans-serif;
-}
-
-/* INTRODUCTION */
-
-.events-intro {
-  padding-top: 65px;
-  padding-bottom: 30px;
-  background: #FFFFFF;
-}
-
-.events-intro h2 {
-  font-family: 'Anton', sans-serif;
-  font-size: 38px;
-  margin-bottom: 12px;
-  color: #005C24;
-}
-
-.events-intro > p {
-  color: #222222;
+  font-size: 14px;
   line-height: 1.8;
-  max-width: 650px;
 }
 
-.events-free-note {
+/* INTRO */
+
+.events-page .events-intro {
+  padding-top: 55px;
+  padding-bottom: 20px;
+}
+
+.events-page .events-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.events-page .events-heading-row h2 {
+  margin: 0 0 10px;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.events-page .events-heading-row p {
+  margin: 0;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.events-page .events-refresh-button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #008c32;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #005c24;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.events-page .events-refresh-button:hover {
+  background: #eaf5ec;
+}
+
+.events-page .events-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* FREE WALK NOTE */
+
+.events-page .events-free-note {
+  margin-top: 25px;
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  gap: 18px;
-  background: #EAF5EC;
-  border: 1px solid #008C32;
+  gap: 16px;
+  background: #eaf5ec;
+  border: 1px solid #c6e3cc;
   border-radius: 10px;
-  padding: 20px;
-  margin-top: 30px;
 }
 
-.events-free-note svg {
-  color: #008C32;
+.events-page .events-free-note > svg {
   flex-shrink: 0;
+  color: #008c32;
 }
 
-.events-free-note strong {
-  color: #005C24;
+.events-page .events-free-note strong {
+  color: #005c24;
   font-family: 'Anton', sans-serif;
-  font-size: 20px;
-  letter-spacing: 1px;
+  font-size: 19px;
+  letter-spacing: 0.5px;
 }
 
-.events-free-note p {
-  color: #222222;
-  margin: 5px 0 0;
+.events-page .events-free-note p {
+  margin: 4px 0 0;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* FEEDBACK MESSAGE */
+
+.events-page .events-message {
+  margin-top: 20px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   line-height: 1.6;
+}
+
+.events-page .events-message svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.events-page .events-message.success {
+  color: #145c2e;
+  background: #eaf5ec;
+  border: 1px solid #b9ddc1;
+}
+
+.events-page .events-message.error {
+  color: #8a2020;
+  background: #fff0f0;
+  border: 1px solid #edc5c5;
 }
 
 /* EVENT GRID */
 
-.events-grid {
+.events-page .events-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  padding-top: 30px;
+  align-items: start;
+  gap: 24px;
+  padding-top: 25px;
 }
 
-.event-card {
-  background: #FFFFFF;
-  border: 1px solid #DCEBDD;
-  border-radius: 12px;
-  padding: 25px;
+.events-page .event-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  transition: 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 92, 36, 0.05);
-}
-
-.event-card:hover {
-  border-color: #008C32;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 140, 50, 0.10);
-}
-
-.event-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.event-category {
-  color: #222222;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.event-free,
-.event-paid {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.event-free {
-  background: #008C32;
-  color: #FFFFFF;
-}
-
-.event-paid {
-  background: #EAF5EC;
-  color: #005C24;
-  border: 1px solid #008C32;
-}
-
-.event-icon {
-  color: #008C32;
-  margin: 30px 0 15px;
-}
-
-.event-card h3 {
-  font-family: 'Anton', sans-serif;
-  font-size: 26px;
-  letter-spacing: 0.5px;
-  margin-bottom: 12px;
-  color: #005C24;
-}
-
-.event-description {
-  color: #222222;
-  font-size: 13px;
-  line-height: 1.8;
-  min-height: 70px;
-}
-
-.event-details {
-  border-top: 1px solid #DCEBDD;
-  border-bottom: 1px solid #DCEBDD;
-  padding: 18px 0;
-  margin: 20px 0;
-}
-
-.event-details p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #222222;
-  font-size: 12px;
-  margin: 10px 0;
-}
-
-.event-details svg,
-.event-payment svg {
-  color: #008C32;
-  flex-shrink: 0;
-}
-
-/* PAYMENT INFORMATION */
-
-.event-payment {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: #222222;
-  font-size: 12px;
-  line-height: 1.8;
-  margin-bottom: 20px;
-}
-
-/* EVENT BUTTON */
-
-.event-button {
-  width: 100%;
-  margin-top: auto;
-  padding: 14px;
-  background: #008C32;
-  border: 2px solid #008C32;
-  border-radius: 5px;
-  color: #FFFFFF;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 800;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.event-button:hover {
-  background: #005C24;
-  border-color: #005C24;
-  color: #FFFFFF;
-}
-
-/* BOTTOM CTA */
-
-.events-bottom {
-  margin-top: 75px;
-  padding: 65px 20px;
-  text-align: center;
-  background: #EAF5EC;
-}
-
-.events-bottom h2 {
-  color: #005C24;
-  font-family: 'Anton', sans-serif;
-  font-size: clamp(25px, 5vw, 42px);
-}
-
-.events-bottom p {
-  color: #222222;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-  .events-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .events-hero {
-    padding: 70px 20px;
-  }
-
-  .events-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .events-intro {
-    padding-top: 45px;
-  }
-
-  .events-free-note {
-    align-items: flex-start;
-  }
-}
-
-/* =====================================
-   EVENT M-PESA TRANSACTION CODE
-===================================== */
-
-.event-mpesa-input {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin: 18px 0;
-  padding: 16px;
-  background: #f4f8f4;
-  border: 1px solid #dce8dc;
-  border-radius: 10px;
-}
-
-.event-mpesa-input label {
-  color: #173d27;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.event-mpesa-input input {
-  width: 100%;
-  min-height: 46px;
-  padding: 12px 14px;
-  border: 1px solid #b9cbbb;
-  border-radius: 7px;
-  outline: none;
+  overflow: hidden;
   background: #ffffff;
-  color: #17251b;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  box-sizing: border-box;
+  border: 1px solid #dcebdd;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 92, 36, 0.06);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.event-mpesa-input input:focus {
-  border-color: #237a43;
-  box-shadow: 0 0 0 3px rgba(35, 122, 67, 0.12);
+.events-page .event-card:hover {
+  border-color: #008c32;
+  box-shadow: 0 8px 24px rgba(0, 92, 36, 0.10);
 }
 
-.event-mpesa-input input::placeholder {
-  color: #647267;
+.events-page .event-card-expanded {
+  border-color: #008c32;
 }
 
-.event-mpesa-input input:disabled {
-  background: #e9eee9;
-  cursor: not-allowed;
+/* POSTER */
+
+.events-page .event-public-poster {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #f7fbf8;
+  text-align: center;
 }
 
-.event-mpesa-input small {
-  color: #222222;
+.events-page .event-public-poster img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+}
+
+/* CARD CONTENT */
+
+.events-page .event-card-content {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.events-page .event-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.events-page .event-category {
+  color: #333333;
   font-family: 'Poppins', sans-serif;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
 }
 
-/* MOBILE */
-
-@media (max-width: 480px) {
-  .event-mpesa-input {
-    padding: 13px;
-  }
-
-  .event-mpesa-input input {
-    min-height: 44px;
-    font-size: 13px;
-  }
+.events-page .event-free,
+.events-page .event-paid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
 }
-/* ENSURE EVENT DESCRIPTIONS ARE DARK */
-.event-card p.event-description {
-  color: #222222 !important;
-}
-/* =====================================
-   MULTI-TICKET BOOKING
-===================================== */
 
-.event-quantity-box {
+.events-page .event-free {
+  background: #008c32;
+  color: #ffffff;
+}
+
+.events-page .event-paid {
+  background: #eaf5ec;
+  border: 1px solid #008c32;
+  color: #005c24;
+}
+
+.events-page .event-card h3 {
+  margin: 0 0 10px;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: 25px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION */
+
+.events-page .event-description {
+  margin: 0;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* PREVIEW DETAILS */
+
+.events-page .event-preview-details {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 18px 0;
-  padding: 16px;
-  background: #f4f8f4;
-  border: 1px solid #dce8dc;
-  border-radius: 10px;
+  margin-top: 17px;
+  padding: 15px 0;
+  border-top: 1px solid #e0eae1;
+  border-bottom: 1px solid #e0eae1;
 }
 
-.event-quantity-box label {
+.events-page .event-preview-details p {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.events-page .event-preview-details svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #008c32;
+}
+
+/* READ MORE */
+
+.events-page .event-read-more {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 12px 15px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #173d27;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #008c32;
+  border-radius: 6px;
+  background: #eaf5ec;
+  color: #005c24;
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.event-quantity-box input {
+.events-page .event-read-more:hover,
+.events-page .event-read-more:focus-visible {
+  background: #d5eed9;
+}
+
+.events-page .event-read-more:focus-visible,
+.events-page .event-action-button:focus-visible {
+  outline: 3px solid rgba(0, 140, 50, 0.3);
+  outline-offset: 3px;
+}
+
+/* EXPANDED INFORMATION */
+
+.events-page .event-expanded-content {
   width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  border: 1px solid #b9cbbb;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #17251b;
+  min-width: 0;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #dcebdd;
+}
+
+.events-page .event-promo-caption {
+  margin: 0 0 16px;
+  padding: 13px 14px;
+  border-left: 4px solid #008c32;
+  border-radius: 0 8px 8px 0;
+  background: #eaf5ec;
+  color: #101510;
   font-family: 'Poppins', sans-serif;
-  font-size: 15px;
-  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
-.event-quantity-box input:focus {
-  outline: none;
-  border-color: #237a43;
-  box-shadow: 0 0 0 3px rgba(35, 122, 67, 0.12);
+/* TIME AND CAPACITY */
+
+.events-page .event-details {
+  margin: 0 0 16px;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-top: 1px solid #e0eae1;
+  border-bottom: 1px solid #e0eae1;
 }
 
-.event-quantity-box small {
+.events-page .event-details p {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   color: #333333;
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
   line-height: 1.6;
 }
 
-.event-total {
+.events-page .event-details svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #008c32;
+}
+
+/* TICKET QUANTITY */
+
+.events-page .event-quantity-box {
+  margin: 14px 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f4f8f4;
+  border: 1px solid #dce8dc;
+  border-radius: 9px;
+}
+
+.events-page .event-quantity-box label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #173d27;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.events-page .event-quantity-box input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #b9cbbb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #17251b;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+}
+
+.events-page .event-quantity-box input:focus,
+.events-page .event-mpesa-input input:focus {
+  outline: none;
+  border-color: #237a43;
+  box-shadow: 0 0 0 3px rgba(35, 122, 67, 0.12);
+}
+
+.events-page .event-quantity-box small,
+.events-page .event-mpesa-input small {
+  color: #444444;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.events-page .event-total {
+  padding-top: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding-top: 12px;
+  gap: 10px;
   border-top: 1px solid #d5e2d5;
   color: #173d27;
   font-family: 'Poppins', sans-serif;
 }
 
-.event-total span {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.event-total strong {
-  font-size: 18px;
+.events-page .event-total span {
+  font-size: 11px;
   font-weight: 800;
 }
 
-@media (max-width: 480px) {
-  .event-quantity-box {
-    padding: 13px;
-  }
-
-  .event-total strong {
-    font-size: 16px;
-  }
+.events-page .event-total strong {
+  font-size: 16px;
+  font-weight: 800;
 }
 
-/* PUBLIC EVENT POSTERS */
-.event-public-poster {
-  width: 100%;
-  margin: 0 0 18px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #f7fbf8;
-  text-align: center;
-}
+/* M-PESA PAYMENT */
 
-.event-public-poster img {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-.event-promo-caption {
-  margin: 16px 0;
-  padding: 14px 16px;
-  border-left: 4px solid #008c32;
-  border-radius: 0 8px 8px 0;
-  background: #eaf5ec;
-  color: #101510;
+.events-page .event-payment {
+  margin: 14px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #333333;
   font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.7;
-  white-space: pre-line;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .event-public-poster img {
-    max-height: 420px;
-  }
-
-  .event-promo-caption {
-    padding: 12px;
-    font-size: 13px;
-  }
+.events-page .event-payment svg {
+  flex-shrink: 0;
+  color: #008c32;
+  margin-top: 2px;
 }
 
-/* =====================================
-   EVENT PREVIEW AND READ MORE
-===================================== */
-
-.event-card {
-  min-width: 0;
-  overflow: hidden;
+.events-page .event-payment strong {
+  color: #173d27;
 }
 
-.event-card-expanded {
-  border-color: #008C32;
-  box-shadow: 0 10px 28px rgba(0, 92, 36, 0.12);
-}
+/* M-PESA CODE */
 
-.event-card .event-public-poster {
-  margin: -25px -25px 20px;
-  width: calc(100% + 50px);
-  border-radius: 11px 11px 0 0;
-}
-
-.event-card .event-public-poster img {
-  max-height: 280px;
-  width: 100%;
-  object-fit: contain;
-}
-
-.event-card .event-card-top {
-  margin-bottom: 14px;
-}
-
-.event-card h3 {
-  margin-top: 5px;
-}
-
-.event-preview-details {
+.events-page .event-mpesa-input {
+  margin: 14px 0;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding: 15px 0;
-  margin-top: 8px;
-  border-top: 1px solid #DCEBDD;
+  background: #f4f8f4;
+  border: 1px solid #dce8dc;
+  border-radius: 9px;
 }
 
-.event-preview-details p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  color: #222222;
-  font-size: 12px;
-  line-height: 1.6;
+.events-page .event-mpesa-input label {
+  color: #173d27;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
 }
 
-.event-preview-details svg {
-  color: #008C32;
-  flex-shrink: 0;
-}
-
-.event-read-more {
+.events-page .event-mpesa-input input {
   width: 100%;
   min-height: 46px;
-  margin-top: 12px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: #EAF5EC;
-  border: 1px solid #008C32;
-  border-radius: 6px;
-  color: #005C24;
+  padding: 11px 12px;
+  border: 1px solid #b9cbbb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #17251b;
   font-family: 'Poppins', sans-serif;
   font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  position: relative;
-  z-index: 1;
 }
 
-.event-read-more:hover {
-  background: #D5EED9;
+.events-page .event-mpesa-input input::placeholder {
+  color: #647267;
 }
 
-.event-expanded-content {
+/* AUTHENTICATION OPTIONS */
+
+.events-page .event-auth-options {
   width: 100%;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #DCEBDD;
-  animation: eventReveal 0.25s ease;
-}
-
-@keyframes eventReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.event-full-description h4 {
-  margin: 0 0 8px;
-  color: #005C24;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.event-full-description p {
-  color: #222222;
-  font-size: 13px;
-  line-height: 1.8;
-  white-space: pre-line;
-}
-
-.event-auth-options {
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 11px;
 }
 
-.event-auth-options > p {
-  color: #222222;
-  font-size: 12px;
+.events-page .event-auth-options > p {
+  margin: 0 0 3px;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
   line-height: 1.7;
   text-align: center;
 }
 
-.event-auth-options .event-button,
-.event-signup-button {
+/* ALL EVENT ACTIONS */
+
+.events-page .event-action-button {
   width: 100%;
-  min-height: 48px;
-  padding: 13px;
+  min-height: 50px;
+  margin: 0;
+  padding: 13px 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
+  border: 2px solid transparent;
   border-radius: 6px;
   font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  box-sizing: border-box;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: auto;
+  box-sizing: border-box;
 }
 
-.event-auth-options .event-button {
-  background: #008C32;
-  border: 2px solid #008C32;
-  color: #FFFFFF;
+.events-page .event-login-button,
+.events-page .event-register-button {
+  background: #008c32;
+  border-color: #008c32;
+  color: #ffffff;
 }
 
-.event-auth-options .event-button:hover {
-  background: #005C24;
-  border-color: #005C24;
+.events-page .event-login-button:hover,
+.events-page .event-register-button:hover {
+  background: #005c24;
+  border-color: #005c24;
+  color: #ffffff;
 }
 
-.event-signup-button {
-  background: #FFFFFF;
-  border: 2px solid #008C32;
-  color: #005C24;
+.events-page .event-signup-button {
+  background: #ffffff;
+  border-color: #008c32;
+  color: #005c24;
 }
 
-.event-signup-button:hover {
-  background: #EAF5EC;
+.events-page .event-signup-button:hover {
+  background: #eaf5ec;
 }
 
-.event-button:disabled {
-  opacity: 0.6;
+.events-page .event-full-button {
+  background: #eeeeee;
+  border-color: #dddddd;
+  color: #666666;
   cursor: not-allowed;
 }
 
-.event-button:not(:disabled),
-.event-read-more,
-.event-signup-button {
-  pointer-events: auto;
+.events-page .event-action-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
-  .event-card {
-    padding: 18px;
-  }
+/* EMPTY STATE */
 
-  .event-card .event-public-poster {
-    margin: -18px -18px 18px;
-    width: calc(100% + 36px);
-  }
+.events-page .events-empty {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #f7fbf8;
+  border: 1px solid #dcebdd;
+  border-radius: 12px;
+  text-align: center;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+}
 
-  .event-card .event-public-poster img {
-    max-height: 240px;
-  }
+.events-page .events-empty svg {
+  color: #008c32;
+}
 
-  .event-read-more {
-    min-height: 48px;
+.events-page .events-empty h3 {
+  margin: 0;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+}
+
+.events-page .events-empty p {
+  max-width: 500px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* BOTTOM SECTION */
+
+.events-page .events-bottom {
+  margin-top: 65px;
+  padding: 55px 20px;
+  text-align: center;
+  background: #eaf5ec;
+}
+
+.events-page .events-bottom h2 {
+  margin: 0 0 10px;
+  color: #005c24;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(24px, 4vw, 40px);
+  line-height: 1.3;
+}
+
+.events-page .events-bottom p {
+  margin: 0;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .events-page .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .events-page {
+    padding-bottom: 35px;
+  }
+
+  .events-page .events-hero {
+    min-height: auto;
+    padding: 60px 20px;
+  }
+
+  .events-page .events-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .events-page .events-hero h1 {
+    font-size: clamp(46px, 13vw, 65px);
+  }
+
+  .events-page .events-hero > p {
+    max-width: 480px;
+    font-size: 12px;
+  }
+
+  .events-page .events-intro {
+    padding-top: 38px;
+  }
+
+  .events-page .events-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .events-page .events-heading-row h2 {
+    font-size: 31px;
+  }
+
+  .events-page .events-refresh-button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .events-page .events-free-note {
+    align-items: flex-start;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .events-page .events-free-note strong {
+    font-size: 17px;
+  }
+
+  .events-page .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .events-page .event-card {
+    width: 100%;
+  }
+
+  .events-page .event-card-content {
+    padding: 17px;
+  }
+
+  .events-page .event-public-poster img {
+    max-height: 300px;
+  }
+
+  .events-page .event-card h3 {
+    font-size: 23px;
+  }
+
+  .events-page .event-description {
+    font-size: 12px;
+  }
+
+  .events-page .event-read-more,
+  .events-page .event-action-button {
+    min-height: 50px;
+    font-size: 12px;
+  }
+
+  .events-page .event-auth-options {
+    gap: 12px;
+  }
+
+  .events-page .events-bottom {
+    margin-top: 45px;
+    padding: 42px 18px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .events-page .events-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .events-page .event-card-content {
+    padding: 14px;
+  }
+
+  .events-page .event-card h3 {
+    font-size: 21px;
+  }
+
+  .events-page .event-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .events-page .event-action-button {
+    padding: 12px 9px;
+    font-size: 11px;
+  }
+}
