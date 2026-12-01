@@ -217,7 +217,7 @@ function About() {
 
           <div className="about-leader-photo">
             <img
-              src="/images/thika-walking-new/PAT.JPG"
+              src="/images/optimized/PAT.webp"
               alt="Pat Okaji, Founder and President of Thika Walking Club"
             />
 

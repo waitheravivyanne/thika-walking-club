@@ -148,7 +148,7 @@ function Home() {
           <div className="intro-visual">
             <div className="intro-image">
               <img
-                src="/images/thika-walking-new/CAROUSEL3.JPG"
+                src="/images/optimized/CAROUSEL3.webp"
                 alt="Members of Thika Walking Club enjoying a group activity"
                 className="intro-photo"
               />
@@ -169,7 +169,7 @@ function Home() {
           <div className="president-photo-wrapper">
             <div className="president-photo-item">
               <img
-                src="/images/thika-walking-new/PAT.JPG"
+                src="/images/optimized/PAT.webp"
                 alt="Thika Walking Club president holding the club flag"
                 className="president-photo"
                 loading="lazy"
@@ -183,7 +183,7 @@ function Home() {
 
             <div className="president-photo-item">
               <img
-                src="/images/thika-walking-new/LEADERSHIP2.jpeg"
+                src="/images/optimized/LEADERSHIP2.webp"
                 alt="Thika Walking Club leadership"
                 className="president-photo"
                 loading="lazy"
@@ -375,7 +375,7 @@ function Home() {
 
             <div className="home-training-image">
               <img
-                src="/images/thika-walking-new/PAT.JPG"
+                src="/images/optimized/PAT.webp"
                 alt="Pat Okaji, President of Thika Walking Club"
                 loading="lazy"
               />
@@ -452,7 +452,7 @@ function Home() {
           <div className="twc-gallery-preview">
             <Link to="/gallery" className="twc-gallery-tile twc-gallery-featured">
               <img
-                src="/images/thika-walking-new/CAROUSEL.JPG"
+                src="/images/optimized/CAROUSEL.webp"
                 alt="TWC community moments"
                 loading="lazy"
               />
@@ -464,7 +464,7 @@ function Home() {
 
             <Link to="/gallery" className="twc-gallery-tile">
               <img
-                src="/images/thika-walking-new/ZUMBA2.JPG"
+                src="/images/optimized/ZUMBA2.webp"
                 alt="TWC Zumba session"
                 loading="lazy"
               />
@@ -476,7 +476,7 @@ function Home() {
 
             <Link to="/gallery" className="twc-gallery-tile">
               <img
-                src="/images/thika-walking-new/TEAMBUILDING.JPG"
+                src="/images/optimized/TEAMBUILDING.webp"
                 alt="TWC team building"
                 loading="lazy"
               />
@@ -488,7 +488,7 @@ function Home() {
 
             <Link to="/gallery" className="twc-gallery-tile">
               <img
-                src="/images/thika-walking-new/AEROBICS.JPG"
+                src="/images/optimized/AEROBICS.webp"
                 alt="TWC aerobics session"
                 loading="lazy"
               />
@@ -500,7 +500,7 @@ function Home() {
 
             <Link to="/gallery" className="twc-gallery-tile">
               <img
-                src="/images/thika-walking-new/IMG_1619.JPG"
+                src="/images/optimized/IMG_1619.webp"
                 alt="TWC club moments"
                 loading="lazy"
               />

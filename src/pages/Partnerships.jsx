@@ -81,7 +81,7 @@ function Partnerships() {
 
           <div className="partnerships-intro-image">
             <img
-              src="/images/thika-walking-new/TEAMBUILDING.JPG"
+              src="/images/optimized/TEAMBUILDING.webp"
               alt="Thika Walking Club members enjoying a team activity"
             />
             <div className="partnerships-image-label">
@@ -197,7 +197,7 @@ function Partnerships() {
 
           <div className="partnerships-benefits-image">
             <img
-              src="/images/thika-walking-new/IMG_1619.JPG"
+              src="/images/optimized/IMG_1619.webp"
               alt="Thika Walking Club community members"
               loading="lazy"
             />

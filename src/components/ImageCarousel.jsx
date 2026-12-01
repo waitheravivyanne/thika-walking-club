@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import {
   ChevronLeft,
@@ -10,31 +9,31 @@ import '../styles/ImageCarousel.css';
 
 const fallbackSlides = [
   {
-    image: '/images/thika-walking-new/CAROUSEL.JPG',
+    image: '/images/optimized/CAROUSEL.webp',
     title: 'MORE THAN A WALK.',
     highlight: 'A COMMUNITY.',
     subtitle: 'Movement, friendship and unforgettable experiences. Discover what makes Thika Walking Club special.'
   },
   {
-    image: '/images/thika-walking-new/CAROUSEL2.JPG',
+    image: '/images/optimized/CAROUSEL2.webp',
     title: 'SAME FAMILY.',
     highlight: 'DIFFERENT VIBES.',
     subtitle: 'Different people, different stories, one community united by movement and friendship.'
   },
   {
-    image: '/images/thika-walking-new/CAROUSEL3.JPG',
+    image: '/images/optimized/CAROUSEL3.webp',
     title: 'MOVE TOGETHER.',
     highlight: 'GROW TOGETHER.',
     subtitle: 'Building connections, creating memories and celebrating every step.'
   },
   {
-    image: '/images/thika-walking-new/CAROUSEL4.JPG',
+    image: '/images/optimized/CAROUSEL4.webp',
     title: 'EVERY STEP.',
     highlight: 'A NEW STORY.',
     subtitle: 'From walks to shared adventures, there is always something happening at TWC.'
   },
   {
-    image: '/images/thika-walking-new/CAROUSEL5.JPG',
+    image: '/images/optimized/CAROUSEL5.webp',
     title: 'YOUR PEOPLE.',
     highlight: 'YOUR COMMUNITY.',
     subtitle: 'Come for the movement. Stay for the friendships. Be part of the TWC family.'
@@ -42,46 +41,38 @@ const fallbackSlides = [
 ];
 
 function ImageCarousel() {
-  const [slides] = useState(fallbackSlides);
   const [activeSlide, setActiveSlide] = useState(0);
 
   const nextSlide = () => {
-    setActiveSlide((current) => (current + 1) % slides.length);
+    setActiveSlide((current) => (current + 1) % fallbackSlides.length);
   };
 
   const previousSlide = () => {
     setActiveSlide((current) =>
-      (current - 1 + slides.length) % slides.length
+      (current - 1 + fallbackSlides.length) % fallbackSlides.length
     );
   };
 
   useEffect(() => {
-    if (slides.length < 2) return undefined;
-
     const timer = setInterval(nextSlide, 5000);
-
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, []);
 
-  const currentSlide = slides[activeSlide];
+  const currentSlide = fallbackSlides[activeSlide];
 
   return (
     <section
       className="twc-carousel"
       aria-label="Thika Walking Club community"
     >
-      {slides.map((slide, index) => (
-        <div
-          key={slide.image}
-          className={`carousel-slide ${
-            activeSlide === index ? 'active' : ''
-          }`}
-          style={{
-            backgroundImage: `url("${slide.image}")`
-          }}
-          aria-hidden={activeSlide !== index}
-        />
-      ))}
+      <div
+        key={currentSlide.image}
+        className="carousel-slide active"
+        style={{
+          backgroundImage: `url("${currentSlide.image}")`
+        }}
+        aria-hidden="false"
+      />
 
       <div className="carousel-overlay" />
 
@@ -129,7 +120,7 @@ function ImageCarousel() {
       </button>
 
       <div className="carousel-dots">
-        {slides.map((slide, index) => (
+        {fallbackSlides.map((slide, index) => (
           <button
             key={slide.image}
             className={`carousel-dot ${
@@ -143,7 +134,7 @@ function ImageCarousel() {
       </div>
 
       <span className="carousel-counter">
-        {activeSlide + 1} / {slides.length}
+        {activeSlide + 1} / {fallbackSlides.length}
       </span>
     </section>
   );
