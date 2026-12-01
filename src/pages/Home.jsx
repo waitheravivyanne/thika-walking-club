@@ -206,9 +206,9 @@ function Home() {
               We are building a community that inspires healthier living,
               friendship and transformation."
               <br /><br />
-              <strong>Laurence Kinyua:</strong> "Whether you are taking your first step
-              or chasing a new personal best, there is a place for you here.
-              Together, we walk stronger!"
+              <strong>Laurence Kinyua:</strong> "Welcome to Thika Walking Club! We bring people together through walking, hiking and boot camps to promote physical, mental and social wellness. Through community, connection and partnerships, we make healthy living accessible and enjoyable for everyone.
+
+<strong>Walk. Connect. Grow. Be healthier. Join us!</strong>"
             </p>
 
             <p className="president-message">

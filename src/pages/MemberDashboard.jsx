@@ -947,6 +947,16 @@ function MemberDashboard() {
                     className="member-event-card"
                     key={event.id}
                   >
+                    {event.poster_url && (
+                      <div className="member-event-poster">
+                        <img
+                          src={event.poster_url}
+                          alt={`${event.name} event poster`}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+
                     <span className="member-event-category">
                       {event.category}
                     </span>
@@ -956,6 +966,12 @@ function MemberDashboard() {
                     <p className="member-event-description">
                       {event.description}
                     </p>
+
+                    {event.promo_caption && (
+                      <div className="member-event-promo-caption">
+                        {event.promo_caption}
+                      </div>
+                    )}
 
                     <div className="member-event-info">
                       <span>
