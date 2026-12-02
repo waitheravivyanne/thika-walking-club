@@ -633,6 +633,24 @@ def register_for_event(event_id):
 
     is_free = Decimal(str(event.fee)) == 0
 
+    # Free events allow only one registration per member.
+    if is_free:
+        quantity = 1
+
+        existing_registration = EventRegistration.query.filter_by(
+            event_id=event.id,
+            member_id=member.id
+        ).first()
+
+        if existing_registration:
+            return jsonify({
+                "status": "error",
+                "message": (
+                    "You have already registered for this free event. "
+                    "Each member can register only once."
+                )
+            }), 409
+
     raw_code = data.get(
         "mpesa_transaction_code",
         ""
