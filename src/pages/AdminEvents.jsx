@@ -1154,63 +1154,69 @@ function AdminEvents() {
                         ).toLocaleString()}
                       </p>
 
-                      <h4>INDIVIDUAL TICKETS</h4>
-
-                      {registration.tickets?.length > 0 ? (
+                      {Number(registration.fee) > 0 && (
                         <>
-                          <div className="admin-issued-ticket-list">
-                            {registration.tickets.map((ticket) => (
-                              <div
-                                className="admin-issued-ticket"
-                                key={ticket.id}
-                              >
-                                {ticket.qr_code && (
-                                  <img
-                                    src={ticket.qr_code}
-                                    alt={`QR code for ${ticket.ticket_number}`}
-                                  />
-                                )}
+                          <h4>INDIVIDUAL TICKETS</h4>
 
-                                <div>
-                                  <strong>{ticket.ticket_number}</strong>
-                                  <span className={
-                                    ticket.checked_in
-                                      ? 'admin-ticket-checked-in'
-                                      : 'admin-ticket-not-checked-in'
-                                  }>
-                                    {ticket.checked_in
-                                      ? 'CHECKED IN'
-                                      : 'NOT CHECKED IN'}
-                                  </span>
-                                  {ticket.checked_in_at && (
-                                    <small>
-                                      Checked in: {new Date(
-                                        ticket.checked_in_at
-                                      ).toLocaleString()}
-                                    </small>
-                                  )}
-                                </div>
+                          {registration.payment_status === 'Paid' &&
+                          registration.status === 'Registered' &&
+                          registration.tickets?.length > 0 ? (
+                            <>
+                              <div className="admin-issued-ticket-list">
+                                {registration.tickets.map((ticket) => (
+                                  <div
+                                    className="admin-issued-ticket"
+                                    key={ticket.id}
+                                  >
+                                    {ticket.qr_code && (
+                                      <img
+                                        src={ticket.qr_code}
+                                        alt={`QR code for ${ticket.ticket_number}`}
+                                      />
+                                    )}
+
+                                    <div>
+                                      <strong>{ticket.ticket_number}</strong>
+                                      <span className={
+                                        ticket.checked_in
+                                          ? 'admin-ticket-checked-in'
+                                          : 'admin-ticket-not-checked-in'
+                                      }>
+                                        {ticket.checked_in
+                                          ? 'CHECKED IN'
+                                          : 'NOT CHECKED IN'}
+                                      </span>
+                                      {ticket.checked_in_at && (
+                                        <small>
+                                          Checked in: {new Date(
+                                            ticket.checked_in_at
+                                          ).toLocaleString()}
+                                        </small>
+                                      )}
+                                    </div>
+                                  </div>
+                                ))}
                               </div>
-                            ))}
-                          </div>
 
-                          <button
-                            type="button"
-                            className="admin-resend-tickets-button"
-                            onClick={() => resendTickets(registration)}
-                            disabled={resendingTicketsId === registration.id}
-                          >
-                            <RefreshCw size={16} />
-                            {resendingTicketsId === registration.id
-                              ? 'RESENDING...'
-                              : 'RESEND TICKET EMAIL'}
-                          </button>
+                              <button
+                                type="button"
+                                className="admin-resend-tickets-button"
+                                onClick={() => resendTickets(registration)}
+                                disabled={resendingTicketsId === registration.id}
+                              >
+                                <RefreshCw size={16} />
+                                {resendingTicketsId === registration.id
+                                  ? 'RESENDING...'
+                                  : 'RESEND TICKET EMAIL'}
+                              </button>
+                            </>
+                          ) : (
+                            <p className="admin-no-tickets">
+                              Tickets will be available after M-Pesa payment
+                              has been verified.
+                            </p>
+                          )}
                         </>
-                      ) : (
-                        <p className="admin-no-tickets">
-                          Tickets have not been issued yet. For paid bookings,
-                          verify the M-Pesa payment first.
-                        </p>
                       )}
                     </div>
 

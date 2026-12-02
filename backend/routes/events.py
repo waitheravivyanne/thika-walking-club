@@ -187,6 +187,20 @@ def event_data(event):
 # REGISTRATION SERIALIZATION
 # ==========================================
 
+def paid_ticket_registration(registration):
+    """Tickets are valid only for confirmed, paid events."""
+    try:
+        event_fee = Decimal(str(registration.event.fee))
+    except (TypeError, ValueError, InvalidOperation):
+        return False
+
+    return (
+        event_fee > 0
+        and registration.status == "Registered"
+        and registration.payment_status == "Paid"
+    )
+
+
 def registration_data(registration):
     member = registration.member
 
@@ -212,13 +226,17 @@ def registration_data(registration):
             registration.created_at.isoformat()
             if registration.created_at else None
         ),
-        "tickets": [
-            ticket_data(ticket)
-            for ticket in sorted(
-                registration.tickets,
-                key=lambda item: item.ticket_number
-            )
-        ],
+        "tickets": (
+            [
+                ticket_data(ticket)
+                for ticket in sorted(
+                    registration.tickets,
+                    key=lambda item: item.ticket_number
+                )
+            ]
+            if paid_ticket_registration(registration)
+            else []
+        ),
         "member": {
             "id": member.id if member else None,
             "full_name": member.full_name if member else "Former Member",
@@ -360,11 +378,14 @@ def validate_ticket_quantity(value):
 
 def ensure_tickets_exist(registration):
     """
-    Create only missing tickets.
+    Create only missing tickets for confirmed paid events.
 
     The caller controls the database transaction.
     Existing ticket numbers and QR tokens are preserved.
     """
+
+    if not paid_ticket_registration(registration):
+        return []
 
     existing_numbers = {
         ticket.ticket_number
@@ -411,6 +432,9 @@ def send_registration_tickets(registration):
     The caller saves tickets_email_sent_at after successful
     email delivery.
     """
+
+    if not paid_ticket_registration(registration):
+        return False
 
     if registration.tickets_email_sent_at:
         return True
@@ -699,31 +723,13 @@ def register_for_event(event_id):
         db.session.add(registration)
         db.session.flush()
 
-        if is_free:
-            ensure_tickets_exist(registration)
-
-        # Save the booking and its tickets before sending email.
+        # Free bookings are confirmed without issuing paid-event tickets.
+        # Paid bookings remain pending until an administrator verifies payment.
         db.session.commit()
 
-        email_sent = True
-
-        if is_free:
-            email_sent = send_registration_tickets(
-                registration
-            )
-
-            if email_sent:
-                registration.tickets_email_sent_at = (
-                    datetime.now(timezone.utc)
-                )
-
-                try:
-                    db.session.commit()
-                except SQLAlchemyError:
-                    db.session.rollback()
-
         message = (
-            "Your booking is confirmed and your tickets have been issued."
+            "Your free event registration is confirmed. "
+            "No paid-event ticket is required."
             if is_free
             else (
                 "Your booking has been recorded. Your M-Pesa payment "
@@ -731,12 +737,6 @@ def register_for_event(event_id):
                 "after payment is confirmed."
             )
         )
-
-        if is_free and not email_sent:
-            message += (
-                " Your tickets are available in your member dashboard. "
-                "The email could not be sent."
-            )
 
         return jsonify({
             "status": "success",
@@ -1133,13 +1133,7 @@ def resend_registration_tickets(registration_id):
             "message": "Registration not found."
         }), 404
 
-    if (
-        registration.status != "Registered"
-        or registration.payment_status not in [
-            "Paid",
-            "Not Required"
-        ]
-    ):
+    if not paid_ticket_registration(registration):
         return jsonify({
             "status": "error",
             "message": "Tickets are not available for this booking."
@@ -1221,13 +1215,7 @@ def check_in_ticket():
 
         registration = ticket.registration
 
-        if (
-            registration.status != "Registered"
-            or registration.payment_status not in [
-                "Paid",
-                "Not Required"
-            ]
-        ):
+        if not paid_ticket_registration(registration):
             return jsonify({
                 "status": "error",
                 "message": (

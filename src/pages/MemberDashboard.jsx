@@ -1196,7 +1196,13 @@ function MemberDashboard() {
                   </span>
                   </div>
 
-                  {registration.tickets?.length > 0 ? (
+                  {Number(registration.fee) === 0 ? (
+                    <p className="member-ticket-pending">
+                      Your free event registration is confirmed.
+                      No paid-event QR ticket is required.
+                    </p>
+                  ) : registration.payment_status === 'Paid' &&
+                    registration.tickets?.length > 0 ? (
                     <div className="member-ticket-list">
                       <h4>YOUR EVENT TICKETS</h4>
 
@@ -1228,10 +1234,8 @@ function MemberDashboard() {
                     </div>
                   ) : (
                     <p className="member-ticket-pending">
-                      Your tickets will appear here once your booking is confirmed
-                      {Number(registration.fee) > 0
-                        ? ' and payment has been verified.'
-                        : '.'}
+                      Your QR tickets will appear here after your M-Pesa
+                      payment has been verified by TWC.
                     </p>
                   )}
                 </div>
