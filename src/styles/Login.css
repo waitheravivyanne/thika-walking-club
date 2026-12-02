@@ -1,3 +1,4 @@
+
 /* ===================================
    TWC MEMBER LOGIN
    WHITE & GREEN THEME
@@ -102,6 +103,48 @@
   color: #999999;
 }
 
+/* PASSWORD VISIBILITY CONTROL */
+.member-login-password-wrap {
+  position: relative;
+  padding-right: 48px;
+}
+
+.member-login-password-wrap input {
+  flex: 1;
+}
+
+.member-login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #005C24;
+  cursor: pointer;
+}
+
+.member-login-password-toggle:hover {
+  background: #EAF5EC;
+}
+
+.member-login-password-toggle:focus-visible {
+  outline: 2px solid #008C32;
+  outline-offset: 2px;
+}
+
+.member-login-password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
 .member-login-card form button {
   width: 100%;
   min-height: 49px;
@@ -125,6 +168,21 @@
 .member-login-card form button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Keep the visibility control separate from the submit button. */
+.member-login-card form .member-login-password-toggle {
+  width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #005C24;
+  letter-spacing: normal;
+}
+
+.member-login-card form .member-login-password-toggle:hover {
+  background: #EAF5EC;
 }
 
 .member-login-feedback {

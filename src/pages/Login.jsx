@@ -5,7 +5,9 @@ import {
   LockKeyhole,
   Mail,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 
 import '../styles/PasswordPages.css';
@@ -27,6 +29,8 @@ function Login() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
   const [feedback, setFeedback] = useState({
     type: '',
     message: ''
@@ -179,19 +183,34 @@ function Login() {
           <div className="member-login-field">
             <label htmlFor="login-password">Password</label>
 
-            <div className="member-login-input-wrap">
+            <div className="member-login-input-wrap member-login-password-wrap">
               <LockKeyhole size={18} />
 
               <input
                 id="login-password"
                 name="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
                 autoComplete="current-password"
                 required
               />
+
+              <button
+                type="button"
+                className="member-login-password-toggle"
+                onClick={() => setShowPassword((previous) => !previous)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? (
+                  <EyeOff size={19} />
+                ) : (
+                  <Eye size={19} />
+                )}
+              </button>
             </div>
           </div>
 
