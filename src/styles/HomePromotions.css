@@ -1076,3 +1076,296 @@
   font-size: 12px !important;
   line-height: 1.7 !important;
 }
+
+/* =====================================================
+   TWC HOMEPAGE PROMOTIONS - FINAL MOBILE REFINEMENTS
+   Consistent sponsored, training and membership layouts
+===================================================== */
+
+.home-sponsored-section,
+.home-training-section,
+.home-membership-section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.home-sponsored-card,
+.home-training-card,
+.home-membership-content {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.home-sponsored-content,
+.home-training-content,
+.home-membership-text {
+  min-width: 0;
+}
+
+.home-sponsored-content h3,
+.home-sponsored-content p,
+.home-training-content h2,
+.home-training-content p,
+.home-membership-text h2,
+.home-membership-text p {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .home-sponsored-section {
+    padding: 70px 5%;
+  }
+
+  .home-sponsored-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .home-training-section {
+    padding: 70px 5%;
+  }
+
+  .home-training-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-training-image {
+    width: 100%;
+    height: clamp(240px, 42vw, 360px);
+    min-height: 0;
+  }
+
+  .home-training-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .home-training-content {
+    padding: 38px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .home-sponsored-section {
+    padding: 55px 5%;
+  }
+
+  .home-sponsored-heading {
+    margin-bottom: 28px;
+  }
+
+  .home-sponsored-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .home-sponsored-card {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .home-sponsored-image-link {
+    height: clamp(175px, 55vw, 220px);
+  }
+
+  .home-sponsored-content {
+    padding: 20px;
+  }
+
+  .home-sponsored-content h3 {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .home-sponsored-content p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .home-sponsored-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .home-training-section {
+    padding: 55px 5%;
+  }
+
+  .home-training-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .home-training-image {
+    width: 100%;
+    height: clamp(210px, 65vw, 290px);
+    min-height: 0;
+  }
+
+  .home-training-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .home-training-content {
+    width: 100%;
+    padding: 27px 22px;
+    align-items: stretch;
+  }
+
+  .home-training-label {
+    align-self: flex-start;
+    max-width: 100%;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+
+  .home-training-content h2 {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.18;
+  }
+
+  .home-training-trainer,
+  .home-training-content > p:not(.home-training-trainer) {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .home-training-price {
+    font-size: 28px;
+  }
+
+  .home-training-button {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 15px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .home-training-content small {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .home-membership-section {
+    padding: 55px 5%;
+  }
+
+  .home-membership-content {
+    width: 100%;
+    padding: 28px 21px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .home-membership-text h2 {
+    font-size: clamp(30px, 8vw, 37px);
+    line-height: 1.15;
+  }
+
+  .home-membership-text p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .home-membership-benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .home-membership-benefits span {
+    padding: 12px 13px 12px 37px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .home-membership-action,
+  .home-membership-action .btn {
+    width: 100%;
+  }
+
+  .home-membership-action .btn {
+    min-height: 52px;
+    padding: 13px 16px;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .home-sponsored-section,
+  .home-training-section,
+  .home-membership-section {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .home-sponsored-content {
+    padding: 17px;
+  }
+
+  .home-training-content {
+    padding: 24px 17px;
+  }
+
+  .home-training-image {
+    height: 220px;
+  }
+
+  .home-training-content h2 {
+    font-size: 27px;
+  }
+
+  .home-training-button {
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 13px;
+  }
+
+  .home-membership-content {
+    padding: 24px 17px;
+  }
+
+  .home-membership-text h2 {
+    font-size: 29px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .home-sponsored-card,
+  .home-sponsored-image,
+  .home-sponsored-link,
+  .home-training-image img,
+  .home-training-button,
+  .home-membership-action .btn {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .home-sponsored-card:hover,
+  .home-training-card:hover .home-training-image img,
+  .home-training-button:hover,
+  .home-membership-action .btn:hover {
+    transform: none;
+  }
+}

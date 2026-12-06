@@ -1,20 +1,19 @@
-
 /* =========================================
    THIKA WALKING CLUB
-   PREMIUM COMMUNITY LANDING HERO
+   RESPONSIVE HOMEPAGE HERO CAROUSEL
 ========================================= */
 
 .twc-carousel {
   position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
   height: 680px;
   min-height: 580px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  background: #101510;
   isolation: isolate;
-  border-bottom: 5px solid #008C32;
+  background: #101510;
+  border-bottom: 5px solid #008c32;
 }
 
 /* BACKGROUND PHOTOGRAPHS */
@@ -42,14 +41,13 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(8, 18, 11, 0.92) 0%,
-      rgba(8, 18, 11, 0.78) 35%,
-      rgba(8, 18, 11, 0.38) 68%,
-      rgba(8, 18, 11, 0.12) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(8, 18, 11, 0.92) 0%,
+    rgba(8, 18, 11, 0.78) 35%,
+    rgba(8, 18, 11, 0.38) 68%,
+    rgba(8, 18, 11, 0.12) 100%
+  );
 }
 
 /* HERO CONTENT */
@@ -61,22 +59,22 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 65px 20px;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: left;
   animation: carouselFade 0.8s ease;
 }
 
 .carousel-label {
   display: inline-block;
-  color: #FFFFFF;
+  margin-bottom: 25px;
+  padding: 12px 16px;
+  border-left: 4px solid #39b54a;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 4px;
-  margin-bottom: 25px;
-  padding: 12px 16px;
-  border-left: 4px solid #39B54A;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 /* HEADLINE */
@@ -84,28 +82,29 @@
 .carousel-content h2 {
   display: flex;
   flex-direction: column;
+  max-width: 950px;
+  margin: 0 0 25px;
+  color: #ffffff;
   font-family: 'Anton', sans-serif;
   font-size: clamp(58px, 7.5vw, 100px);
   line-height: 1.02;
   letter-spacing: 1px;
-  color: #FFFFFF;
-  margin: 0 0 25px;
-  max-width: 950px;
   text-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+  overflow-wrap: anywhere;
 }
 
 .carousel-content h2 span {
-  color: #39B54A;
+  color: #39b54a;
 }
 
 .carousel-content p {
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(15px, 1.5vw, 19px);
-  line-height: 1.8;
-  color: #F1F5F1;
-  font-weight: 400;
   max-width: 590px;
   margin: 0 0 32px;
+  color: #f1f5f1;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 400;
+  line-height: 1.8;
 }
 
 /* CALLS TO ACTION */
@@ -129,39 +128,41 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
+  text-align: center;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, transform 0.3s ease;
 }
 
 .carousel-join {
-  color: #FFFFFF;
-  background: #008C32;
-  border: 2px solid #008C32;
+  border: 2px solid #008c32;
+  background: #008c32;
+  color: #ffffff;
 }
 
 .carousel-join:hover {
-  background: #005C24;
-  border-color: #005C24;
   transform: translateY(-3px);
+  border-color: #005c24;
+  background: #005c24;
 }
 
 .carousel-explore {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.08);
   border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
 .carousel-explore:hover {
-  color: #101510;
-  background: #FFFFFF;
   transform: translateY(-3px);
+  background: #ffffff;
+  color: #101510;
 }
 
 /* BRAND SIGNATURE */
 
 .carousel-brand {
   display: inline-block;
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: 'Poppins', sans-serif;
   font-size: 11px;
   font-weight: 800;
@@ -173,24 +174,25 @@
 .carousel-arrow {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.35);
-  color: #FFFFFF;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
   cursor: pointer;
-  transition: 0.3s ease;
-  z-index: 3;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .carousel-arrow:hover {
-  background: #008C32;
-  border-color: #008C32;
+  border-color: #008c32;
+  background: #008c32;
 }
 
 .carousel-prev {
@@ -207,41 +209,42 @@
   position: absolute;
   bottom: 27px;
   left: 50%;
-  transform: translateX(-50%);
+  z-index: 3;
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 12px;
-  z-index: 3;
+  transform: translateX(-50%);
 }
 
 .carousel-dot {
   width: 11px;
   height: 11px;
   padding: 0;
-  border: 1px solid #FFFFFF;
+  border: 1px solid #ffffff;
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .carousel-dot.active {
-  background: #39B54A;
-  border-color: #39B54A;
   transform: scale(1.3);
+  border-color: #39b54a;
+  background: #39b54a;
 }
 
 /* COUNTER */
 
 .carousel-counter {
   position: absolute;
-  bottom: 23px;
   right: 35px;
-  color: #FFFFFF;
-  font-size: 12px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
+  bottom: 23px;
   z-index: 3;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 /* ANIMATION */
@@ -276,8 +279,8 @@
   }
 
   .carousel-arrow {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -285,57 +288,70 @@
 
 @media (max-width: 600px) {
   .twc-carousel {
-    height: 540px;
-    min-height: 540px;
+    height: auto;
+    min-height: 520px;
+    min-height: clamp(500px, 76svh, 590px);
     align-items: center;
+  }
+
+  .carousel-slide {
+    background-position: center;
   }
 
   .carousel-overlay {
     background: linear-gradient(
       90deg,
-      rgba(8, 18, 11, 0.91),
-      rgba(8, 18, 11, 0.68)
+      rgba(8, 18, 11, 0.93) 0%,
+      rgba(8, 18, 11, 0.82) 55%,
+      rgba(8, 18, 11, 0.65) 100%
     );
   }
 
   .carousel-content {
     width: 100%;
-    padding: 45px 42px 65px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 52px 52px 78px;
   }
 
   .carousel-label {
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding: 9px 10px;
     font-size: 9px;
-    letter-spacing: 1.5px;
-    padding: 10px 11px;
-    margin-bottom: 22px;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
   }
 
   .carousel-content h2 {
-    font-size: clamp(42px, 11vw, 58px);
-    line-height: 1.06;
+    margin-bottom: 18px;
+    font-size: clamp(39px, 10.5vw, 56px);
+    line-height: 1.08;
     letter-spacing: 0;
-    margin-bottom: 20px;
   }
 
   .carousel-content p {
+    margin-bottom: 22px;
     font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 24px;
+    line-height: 1.75;
   }
 
   .carousel-actions {
+    width: 100%;
+    max-width: 290px;
     align-items: stretch;
     flex-direction: column;
     gap: 10px;
-    max-width: 260px;
+    margin-bottom: 23px;
   }
 
   .carousel-join,
   .carousel-explore {
     width: 100%;
     min-height: 48px;
-    padding: 0 12px;
+    padding: 11px 12px;
     font-size: 10px;
+    line-height: 1.4;
   }
 
   .carousel-brand {
@@ -344,31 +360,31 @@
   }
 
   .carousel-arrow {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
 
   .carousel-prev {
-    left: 5px;
+    left: 6px;
   }
 
   .carousel-next {
-    right: 5px;
+    right: 6px;
   }
 
   .carousel-dots {
-    bottom: 23px;
-    gap: 9px;
+    bottom: 22px;
+    gap: 10px;
   }
 
   .carousel-dot {
-    width: 9px;
-    height: 9px;
+    width: 12px;
+    height: 12px;
   }
 
   .carousel-counter {
     right: 12px;
-    bottom: 19px;
+    bottom: 18px;
     font-size: 10px;
   }
 }
@@ -377,27 +393,63 @@
 
 @media (max-width: 380px) {
   .twc-carousel {
-    height: 520px;
-    min-height: 520px;
+    min-height: 500px;
   }
 
   .carousel-content {
-    padding-left: 36px;
-    padding-right: 36px;
+    padding-right: 45px;
+    padding-left: 45px;
+  }
+
+  .carousel-label {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .carousel-content h2 {
-    font-size: 39px;
+    font-size: clamp(36px, 10vw, 42px);
+  }
+
+  .carousel-content p {
+    font-size: 12px;
+  }
+
+  .carousel-join,
+  .carousel-explore {
+    font-size: 9px;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-prev {
+    left: 4px;
+  }
+
+  .carousel-next {
+    right: 4px;
   }
 }
 
 /* ACCESSIBILITY */
 
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible,
+.carousel-join:focus-visible,
+.carousel-explore:focus-visible {
+  outline: 3px solid #e5b94b;
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carousel-slide,
   .carousel-content,
   .carousel-join,
-  .carousel-explore {
+  .carousel-explore,
+  .carousel-arrow,
+  .carousel-dot {
     transition: none;
     animation: none;
   }

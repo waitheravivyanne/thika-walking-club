@@ -7,7 +7,9 @@ import {
   CalendarDays,
   Dumbbell,
   Users,
-  MessageCircle
+  MessageCircle,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 import '../styles/Home.css';
@@ -94,8 +96,15 @@ function Home() {
   }, []);
 
   // AUTOMATIC TESTIMONIAL SLIDER
+  // Respect visitors who prefer reduced motion.
   useEffect(() => {
     if (testimonials.length < 2) return undefined;
+
+    const motionPreference = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    if (motionPreference.matches) return undefined;
 
     const timer = setInterval(() => {
       setActiveTestimonial((current) =>
@@ -726,6 +735,19 @@ function Home() {
 
               {testimonials.length > 1 && (
                 <div className="twc-testimonial-controls">
+                  <button
+                    type="button"
+                    className="twc-testimonial-arrow"
+                    onClick={() =>
+                      setActiveTestimonial((current) =>
+                        (current - 1 + testimonials.length) % testimonials.length
+                      )
+                    }
+                    aria-label="Show previous testimonial"
+                  >
+                    <ChevronLeft size={20} aria-hidden="true" />
+                  </button>
+
                   <div className="twc-testimonial-dots">
                     {testimonials.map((testimonial, index) => (
                       <button
@@ -740,6 +762,19 @@ function Home() {
                       />
                     ))}
                   </div>
+
+                  <button
+                    type="button"
+                    className="twc-testimonial-arrow"
+                    onClick={() =>
+                      setActiveTestimonial((current) =>
+                        (current + 1) % testimonials.length
+                      )
+                    }
+                    aria-label="Show next testimonial"
+                  >
+                    <ChevronRight size={20} aria-hidden="true" />
+                  </button>
                 </div>
               )}
 

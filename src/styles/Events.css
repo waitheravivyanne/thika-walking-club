@@ -850,3 +850,320 @@
   font-size: 19px;
   letter-spacing: 0.4px;
 }
+
+/* =====================================================
+   FINAL MOBILE RESPONSIVE REFINEMENTS
+   THIKA WALKING CLUB EVENTS
+   Preserve existing desktop layout and functionality
+===================================================== */
+
+.events-page,
+.events-page * {
+  box-sizing: border-box;
+}
+
+.events-page {
+  min-width: 0;
+}
+
+.events-page .events-grid,
+.events-page .event-card,
+.events-page .event-card-content,
+.events-page .event-expanded-content {
+  min-width: 0;
+}
+
+.events-page .event-card h3,
+.events-page .event-description,
+.events-page .event-promo-caption,
+.events-page .event-details p,
+.events-page .event-preview-details p,
+.events-page .event-payment,
+.events-page .event-auth-options > p {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.events-page .event-total {
+  flex-wrap: wrap;
+}
+
+.events-page .event-total strong {
+  overflow-wrap: anywhere;
+}
+
+.events-page .event-quantity-box input,
+.events-page .event-mpesa-input input {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.events-page .event-action-button,
+.events-page .event-read-more,
+.events-page .events-refresh-button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.events-page .event-action-button:focus-visible,
+.events-page .event-read-more:focus-visible,
+.events-page .events-refresh-button:focus-visible,
+.events-page input:focus-visible {
+  outline: 3px solid rgba(0, 140, 50, 0.35);
+  outline-offset: 3px;
+}
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 900px) {
+  .events-page .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .events-page .event-card-content {
+    padding: 17px;
+  }
+
+  .events-page .event-card h3 {
+    font-size: 23px;
+  }
+}
+
+/* PHONES */
+
+@media (max-width: 650px) {
+  .events-page {
+    width: 100%;
+    padding-bottom: 30px;
+    overflow-x: clip;
+  }
+
+  .events-page .events-hero {
+    padding: 48px 16px;
+  }
+
+  .events-page .events-hero h1 {
+    font-size: clamp(40px, 12vw, 58px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .events-page .events-hero > p {
+    max-width: 100%;
+    line-height: 1.8;
+  }
+
+  .events-page .events-intro {
+    padding: 32px 15px 0;
+  }
+
+  .events-page .events-heading-row {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .events-page .events-heading-row h2 {
+    font-size: clamp(26px, 8vw, 32px);
+    line-height: 1.2;
+  }
+
+  .events-page .events-refresh-button {
+    min-height: 48px;
+  }
+
+  .events-page .events-free-note {
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+
+  .events-page .events-free-note > * {
+    min-width: 0;
+  }
+
+  .events-page .events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .events-page .event-card {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .events-page .event-public-poster {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f7fbf8;
+  }
+
+  .events-page .event-public-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .events-page .event-card-content {
+    width: 100%;
+    padding: 17px;
+  }
+
+  .events-page .event-card h3 {
+    font-size: clamp(21px, 6vw, 25px);
+    line-height: 1.3;
+  }
+
+  .events-page .event-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .events-page .event-preview-details,
+  .events-page .event-details {
+    gap: 12px;
+  }
+
+  .events-page .event-preview-details p,
+  .events-page .event-details p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .events-page .event-expanded-content {
+    padding-top: 16px;
+  }
+
+  .events-page .event-promo-caption {
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .events-page .event-quantity-box,
+  .events-page .event-mpesa-input {
+    width: 100%;
+    padding: 13px;
+  }
+
+  .events-page .event-quantity-box input,
+  .events-page .event-mpesa-input input {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .events-page .event-quantity-box label,
+  .events-page .event-mpesa-input label {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .events-page .event-payment {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .events-page .event-total {
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .events-page .event-total span {
+    font-size: 12px;
+  }
+
+  .events-page .event-total strong {
+    font-size: 17px;
+  }
+
+  .events-page .event-auth-options {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .events-page .event-auth-options > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .events-page .event-auth-options > p strong {
+    font-size: 20px;
+  }
+
+  .events-page .event-action-button,
+  .events-page .event-read-more {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .events-page .events-empty {
+    padding: 40px 16px;
+  }
+
+  .events-page .events-bottom {
+    margin-top: 38px;
+    padding: 38px 16px;
+  }
+
+  .events-page .events-bottom p {
+    line-height: 1.8;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+  .events-page .events-intro {
+    padding-inline: 12px;
+  }
+
+  .events-page .events-hero {
+    padding: 42px 13px;
+  }
+
+  .events-page .events-hero h1 {
+    font-size: clamp(36px, 11.5vw, 46px);
+  }
+
+  .events-page .event-card-content {
+    padding: 14px;
+  }
+
+  .events-page .event-card h3 {
+    font-size: 21px;
+  }
+
+  .events-page .event-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .events-page .event-action-button {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .events-page *,
+  .events-page *::before,
+  .events-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

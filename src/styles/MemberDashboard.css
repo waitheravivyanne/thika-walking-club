@@ -1729,3 +1729,174 @@
     transform: none;
   }
 }
+
+/* =========================================
+   FINAL MOBILE UI REFINEMENTS
+   Keeps existing desktop and dashboard logic intact
+========================================= */
+
+.member-dashboard-page,
+.member-dashboard-content,
+.member-profile-card,
+.member-events-section,
+.member-event-card,
+.member-registration-card,
+.member-privileges-section,
+.member-testimonial-section,
+.member-testimonial-card,
+.member-dashboard-message {
+  min-width: 0;
+}
+
+.member-dashboard-page {
+  overflow-x: clip;
+}
+
+.member-dashboard-page :is(h1, h2, h3, h4, p, span, strong, a, label) {
+  overflow-wrap: anywhere;
+}
+
+.member-event-card img,
+.member-ticket-item img,
+.member-testimonial-card img {
+  max-width: 100%;
+}
+
+.member-event-booking,
+.member-registration-details,
+.member-registration-main,
+.member-ticket-list,
+.member-ticket-info {
+  min-width: 0;
+}
+
+.member-event-booking input,
+.member-event-booking select,
+.member-edit-form input,
+.member-edit-form select,
+.member-testimonial-field textarea,
+.member-testimonial-photo-field input {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .member-dashboard-hero {
+    min-height: 270px;
+    padding: 38px 5%;
+    background-position: center;
+  }
+
+  .member-dashboard-content {
+    width: 94%;
+  }
+
+  .member-quick-nav a {
+    min-height: 44px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .member-dashboard-heading {
+    min-width: 0;
+  }
+
+  .member-dashboard-heading .member-logout-button,
+  .member-dashboard-heading .member-change-password-button {
+    min-height: 44px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .member-profile-card,
+  .member-edit-form,
+  .member-event-card,
+  .member-registration-card,
+  .member-testimonial-card {
+    min-width: 0;
+  }
+
+  .member-event-booking input,
+  .member-event-booking select,
+  .member-edit-form input,
+  .member-edit-form select,
+  .member-testimonial-field textarea {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .member-event-booking button,
+  .member-edit-actions button,
+  .member-testimonial-submit {
+    min-height: 46px;
+  }
+
+  .member-ticket-item {
+    min-width: 0;
+  }
+
+  .member-ticket-info {
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+
+  .member-testimonial-status {
+    min-width: 0;
+  }
+
+  .member-testimonial-status strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .member-testimonial-consent {
+    align-items: flex-start;
+  }
+
+  .member-dashboard-message {
+    min-width: 0;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .member-dashboard-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .member-dashboard-heading > div {
+    grid-column: 1;
+  }
+
+  .member-quick-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .member-ticket-item {
+    width: 100%;
+  }
+
+  .member-testimonial-card {
+    padding: 14px;
+  }
+
+  .member-testimonial-photo-field {
+    padding: 13px;
+  }
+
+  .member-dashboard-message {
+    padding: 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-dashboard-page *,
+  .member-dashboard-page *::before,
+  .member-dashboard-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

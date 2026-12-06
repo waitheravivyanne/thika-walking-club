@@ -1,15 +1,33 @@
-
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, UserRound } from 'lucide-react';
 import '../styles/Navbar.css';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
   const closeMenu = () => setMenuOpen(false);
 
-  const memberToken = localStorage.getItem('twc_member_token');
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
   let member = null;
 
@@ -19,21 +37,20 @@ function Navbar() {
     member = null;
   }
 
+  const memberToken = localStorage.getItem('twc_member_token');
   const isLoggedIn = Boolean(memberToken && member);
   const isAdmin = member?.role?.toLowerCase() === 'admin';
 
   const links = [
     { name: 'HOME', path: '/' },
     { name: 'ABOUT', path: '/about' },
-    // { name: 'MEMBERSHIP', path: '/membership' },
-    // { name: 'ACTIVITIES', path: '/activities' },
     { name: 'EVENTS', path: '/events' },
     { name: 'GALLERY', path: '/gallery' },
     { name: 'PARTNERSHIPS', path: '/partnerships' },
     { name: 'SHOP', path: '/shop' },
     { name: 'PERSONAL TRAINING', path: '/personal-training' },
     { name: 'ADVERTISE', path: '/advertise' },
-    { name: 'CONTACT US', path: '/contact' },
+    { name: 'CONTACT US', path: '/contact' }
   ];
 
   return (
@@ -54,15 +71,21 @@ function Navbar() {
         </Link>
 
         <button
+          type="button"
           className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          onClick={() => setMenuOpen((previous) => !previous)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
+          aria-controls="twc-primary-navigation"
         >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
 
-        <nav className={`nav-links ${menuOpen ? 'active' : ''}`}>
+        <nav
+          id="twc-primary-navigation"
+          className={`nav-links ${menuOpen ? 'active' : ''}`}
+          aria-label="Main navigation"
+        >
           {links.map((link) => (
             <NavLink
               key={link.path}
@@ -83,8 +106,8 @@ function Navbar() {
               className="nav-member-login"
               onClick={closeMenu}
             >
-              <UserRound size={16} />
-              {isAdmin ? 'ADMIN ACCOUNT' : 'MY ACCOUNT'}
+              <UserRound size={17} />
+              <span>{isAdmin ? 'ADMIN ACCOUNT' : 'MY ACCOUNT'}</span>
             </Link>
           ) : (
             <>
@@ -93,8 +116,8 @@ function Navbar() {
                 className="nav-member-login"
                 onClick={closeMenu}
               >
-                <UserRound size={16} />
-                MEMBER LOGIN
+                <UserRound size={17} />
+                <span>MEMBER LOGIN</span>
               </Link>
 
               <Link
