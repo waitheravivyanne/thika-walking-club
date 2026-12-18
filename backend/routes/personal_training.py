@@ -90,8 +90,8 @@ def submit_training_enquiry():
         preferred_days=preferred_days.strip() or None,
         preferred_time=preferred_time.strip() or None,
         message=message.strip() or None,
-        package_name="Personal Training - 5 Sessions",
-        package_price=1000,
+        package_name="Personal Training - 6 Sessions",
+        package_price=2000,
         status="New"
     )
 

@@ -177,11 +177,11 @@ function AdminTraining() {
 
           <div>
             <span>AVAILABLE PACKAGE</span>
-            <h2>Personal Training — 5 Sessions</h2>
+            <h2>Personal Training — 6 Sessions</h2>
             <p>Trainer: Pat Okaji, President of Thika Walking Club</p>
           </div>
 
-          <strong>Ksh 1,000</strong>
+          <strong>Ksh 2,000</strong>
         </section>
 
         {error && (
@@ -267,7 +267,7 @@ function AdminTraining() {
                       <Dumbbell size={17} />
                       <span>
                         Ksh{' '}
-                        {Number(enquiry.package_price || 1000).toLocaleString(
+                        {Number(enquiry.package_price || 2000).toLocaleString(
                           'en-KE'
                         )}
                       </span>

@@ -476,13 +476,13 @@ class TrainingEnquiry(db.Model):
     package_name = db.Column(
         db.String(120),
         nullable=False,
-        default="Personal Training - 5 Sessions"
+        default="Personal Training - 6 Sessions"
     )
 
     package_price = db.Column(
         db.Numeric(10, 2),
         nullable=False,
-        default=1000
+        default=2000
     )
 
     status = db.Column(
