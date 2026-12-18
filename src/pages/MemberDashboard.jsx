@@ -1049,7 +1049,7 @@ function MemberDashboard() {
                           <p>
                             Pay to M-Pesa Till <strong>1874272</strong>
                             <br />
-                            Business: <strong>THIKA WALKING HUB</strong>
+                            Business: <strong>THEEKA WALK & WELLNESS</strong>
                           </p>
 
                           <label htmlFor={`mpesa-code-${event.id}`}>
