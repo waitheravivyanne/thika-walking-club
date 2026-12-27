@@ -81,13 +81,16 @@ def cloudinary_image_url(value):
         public_id,
         secure=True
     )[0]
+
 def upload_video(file, folder, public_id=None):
     """Upload a video to Cloudinary using chunked uploading."""
 
     configure_cloudinary()
 
+    file.stream.seek(0)
+
     result = cloudinary.uploader.upload_large(
-        file,
+        file.stream,
         folder=folder,
         public_id=public_id,
         resource_type="video",
@@ -100,6 +103,7 @@ def upload_video(file, folder, public_id=None):
         "secure_url": result["secure_url"],
         "duration": result.get("duration")
     }
+
 
 
 def delete_video(public_id):
