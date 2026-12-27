@@ -8,11 +8,10 @@
   --twc-bright-green: #39B54A;
   --twc-light-green: #EAF5EC;
 
-  --font-heading: 'Cormorant Garamond', serif;
-  --heading-font: 'Cormorant Garamond', serif;
-  --font-display: 'Cormorant Garamond', serif;
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Cormorant Garamond', serif;
+   --font-heading: 'Anton', 'Bebas Neue', sans-serif;
+  --heading-font: 'Anton', 'Bebas Neue', sans-serif;
+  --font-display: 'Anton', 'Bebas Neue', sans-serif;
+  --font-body: 'Poppins', sans-serif;
 }
 
 /* RESET */
@@ -33,6 +32,8 @@ body {
   background: #FFFFFF;
   color: #101510;
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
 }
 /* GLOBAL DESCRIPTION AND SUPPORTING TEXT */
 p,

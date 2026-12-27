@@ -1,0 +1,109 @@
+
+/* =====================================================
+   THIKA WALKING CLUB — GLOBAL TYPOGRAPHY
+   Display font: Anton
+   Supporting font: Poppins
+===================================================== */
+
+:root {
+  --font-heading: 'Anton', 'Bebas Neue', sans-serif;
+  --heading-font: 'Anton', 'Bebas Neue', sans-serif;
+  --font-display: 'Anton', 'Bebas Neue', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+/* Default typography */
+html,
+body,
+#root {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #101510;
+}
+
+/* All headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title {
+  font-family: 'Anton', 'Bebas Neue', sans-serif !important;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.3px;
+}
+
+/* All supporting text */
+p,
+li,
+small,
+label,
+figcaption,
+caption,
+blockquote,
+address,
+legend,
+dt,
+dd,
+th,
+td {
+  font-family: 'Poppins', sans-serif !important;
+  line-height: 1.7;
+}
+
+/* Navigation and links */
+nav,
+nav a,
+nav button,
+footer,
+footer a {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Form elements */
+input,
+textarea,
+select,
+option,
+button {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Tables and dashboard content */
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Display labels */
+.eyebrow,
+.home-training-label,
+.home-video-details > span {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* Comfortable mobile reading */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  p,
+  li {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
