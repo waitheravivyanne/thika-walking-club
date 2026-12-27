@@ -8,7 +8,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #171717;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 /* HERO */
@@ -34,14 +34,14 @@
 .advertise-form-intro > span {
   display: block;
   color: #39B54A;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 14px;
 }
 
 .advertise-hero h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(42px, 7vw, 76px);
   line-height: 1.08;
   letter-spacing: 1px;
@@ -72,7 +72,7 @@
   padding: 15px 25px;
   border-radius: 7px;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 15px;
   transition: 0.2s ease;
 }
 
@@ -96,7 +96,7 @@
 
 .advertise-section-heading h2,
 .advertise-form-intro h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(30px, 4vw, 43px);
   font-weight: 400;
   margin: 0;
@@ -107,7 +107,7 @@
 .advertise-form-intro > p {
   color: #68736B;
   line-height: 1.8;
-  font-size: 14px;
+  font-size: 16px;
   margin-top: 12px;
 }
 
@@ -140,7 +140,7 @@
 
 .advertise-benefit-grid p {
   color: #748078;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   margin: 0;
 }
@@ -190,7 +190,7 @@
 
 .advertise-payment-card p {
   color: #D8EBDD;
-  font-size: 12px;
+  font-size: 15px;
   margin: 0 0 12px;
 }
 
@@ -203,14 +203,14 @@
 .advertise-payment-card span {
   display: block;
   color: #49D36B;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1.5px;
   margin-top: 5px;
 }
 
 .advertise-payment-note {
-  font-size: 12px !important;
+  font-size: 15px !important;
   color: #222222 !important;
   line-height: 1.8;
   margin-top: 17px !important;
@@ -241,7 +241,7 @@
 
 .advertise-form-heading p {
   color: #89938B;
-  font-size: 11px;
+  font-size: 14px;
   margin: 5px 0 0;
 }
 
@@ -250,7 +250,7 @@
   flex-direction: column;
   gap: 9px;
   color: #303B32;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
 }
@@ -265,7 +265,7 @@
   color: #171717;
   padding: 13px 14px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   outline: none;
   transition: 0.2s ease;
 }
@@ -284,12 +284,12 @@
 .advertise-form input::placeholder,
 .advertise-form textarea::placeholder {
   color: #A2ACA4;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .advertise-form small {
   color: #89938B;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 400;
 }
 
@@ -304,7 +304,7 @@
   flex-direction: column;
   gap: 9px;
   color: #303B32;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
 }
@@ -332,13 +332,13 @@
 
 .advertise-upload span {
   color: #748078;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .advertise-upload input {
   max-width: 100%;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .advertise-upload .advertise-selected-file {
@@ -356,7 +356,7 @@
   padding: 14px;
   border-radius: 8px;
   margin-bottom: 20px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.6;
 }
@@ -384,7 +384,7 @@
   border-left: 4px solid #008C32;
   padding: 13px 15px;
   color: #536258;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.8;
   margin-bottom: 20px;
   border-radius: 4px;
@@ -402,7 +402,7 @@
   color: #FFFFFF;
   padding: 16px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s ease;
@@ -446,7 +446,7 @@
   }
 
   .advertise-hero-content > p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .advertise-benefits {

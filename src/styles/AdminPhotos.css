@@ -8,7 +8,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #171717;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 /* HEADER */
@@ -42,14 +42,14 @@
 .photos-section-heading span {
   display: block;
   color: #39B54A;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 9px;
 }
 
 .admin-photos-header h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(34px, 5vw, 58px);
   letter-spacing: 1px;
   margin: 0;
@@ -83,7 +83,7 @@
   padding: 14px 17px;
   border-radius: 8px;
   margin-bottom: 20px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -114,7 +114,7 @@
 }
 
 .photos-section-heading h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 29px;
   margin: 0;
   color: #171717;
@@ -137,7 +137,7 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: #303B32;
 }
@@ -153,7 +153,7 @@
   color: #171717;
   padding: 13px 14px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
   transition: 0.2s ease;
 }
@@ -193,17 +193,17 @@
 }
 
 .photo-upload-area strong {
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .photo-upload-area span {
   color: #657469;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .photo-upload-area input {
   width: min(85%, 300px);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .photo-upload-preview {
@@ -230,13 +230,13 @@
 
 .photo-placement-group > strong {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: #303B32;
 }
 
 .photo-placement-group > p {
   color: #748078;
-  font-size: 12px;
+  font-size: 15px;
   margin: 5px 0 14px;
 }
 
@@ -255,7 +255,7 @@
   border-radius: 7px;
   background: #FBFDFB;
   color: #303B32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -274,7 +274,7 @@
   align-items: center;
   gap: 11px;
   color: #006B2B;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -296,7 +296,7 @@
   gap: 9px;
   padding: 13px 20px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -383,7 +383,7 @@
   right: 12px;
   padding: 7px 10px;
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.6px;
 }
@@ -403,7 +403,7 @@
 }
 
 .admin-photo-details h3 {
-  font-size: 15px;
+  font-size: 17px;
   color: #17251B;
   margin: 0 0 8px;
   overflow-wrap: anywhere;
@@ -412,7 +412,7 @@
 .admin-photo-details > p {
   min-height: 38px;
   color: #68736B;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   margin: 0 0 13px;
   overflow-wrap: anywhere;
@@ -430,7 +430,7 @@
   color: #006B2B;
   border-radius: 20px;
   padding: 5px 9px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -450,7 +450,7 @@
   border-radius: 6px;
   background: #FFFFFF;
   color: #006B2B;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -481,7 +481,7 @@
   padding-top: 12px;
   margin-top: 14px;
   color: #68736B;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 /* EMPTY STATE */
@@ -495,7 +495,7 @@
   gap: 10px;
   color: #718075;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .photos-empty h3 {

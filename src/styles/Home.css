@@ -33,7 +33,7 @@ main {
 .eyebrow {
   display: inline-block;
   color: var(--home-green);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 3px;
   margin-bottom: 16px;
@@ -41,7 +41,7 @@ main {
 
 .section-title {
   color: var(--home-black);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(32px, 4.5vw, 52px);
   line-height: 1.15;
   margin: 0 0 20px;
@@ -53,8 +53,8 @@ main {
 
 .section-subtitle {
   color: var(--home-grey);
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
   line-height: 1.9;
   margin-bottom: 28px;
 }
@@ -80,8 +80,8 @@ main .btn {
   padding: 14px 25px;
   min-height: 48px;
   border-radius: 5px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1px;
   text-decoration: none;
@@ -165,7 +165,7 @@ main .btn-outline:hover {
   border-left: 4px solid var(--home-green);
   background: var(--home-light);
   color: var(--home-forest);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 25px;
@@ -173,7 +173,7 @@ main .btn-outline:hover {
 
 .hero h1 {
   color: var(--home-black);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(65px, 9vw, 115px);
   line-height: 0.96;
   letter-spacing: 1px;
@@ -186,7 +186,7 @@ main .btn-outline:hover {
 
 .hero h2 {
   color: var(--home-black);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(38px, 5vw, 65px);
   letter-spacing: 3px;
   margin: 8px 0 0;
@@ -213,7 +213,7 @@ main .btn-outline:hover {
 .hero-slogan {
   margin-top: 35px;
   color: var(--home-black);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -229,7 +229,7 @@ main .btn-outline:hover {
   left: 50%;
   transform: translateX(-50%);
   color: var(--home-forest);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
   white-space: nowrap;
@@ -325,14 +325,14 @@ main .btn-outline:hover {
 
 .intro-image-label strong {
   color: var(--home-bright);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 38px;
   letter-spacing: 3px;
 }
 
 .intro-image-label span {
   color: var(--home-white);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -431,7 +431,7 @@ main .btn-outline:hover {
 
 .twc-activity-content h3 {
   color: var(--home-white);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 32px;
   letter-spacing: 1px;
   margin: 0 0 10px;
@@ -440,7 +440,7 @@ main .btn-outline:hover {
 .twc-activity-content p {
   max-width: 420px;
   color: #F0F0F0;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
   margin: 0 0 18px;
 }
@@ -450,7 +450,7 @@ main .btn-outline:hover {
   align-items: center;
   gap: 10px;
   color: var(--home-bright);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
   transition: gap 0.3s ease;
@@ -595,7 +595,7 @@ main .btn-outline:hover {
 
 .event-label {
   color: var(--home-bright);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 3px;
   margin-bottom: 15px;
@@ -605,7 +605,7 @@ main .btn-outline:hover {
   position: relative;
   z-index: 1;
   color: var(--home-white);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(27px, 3vw, 38px);
   line-height: 1.2;
   margin-bottom: 18px;
@@ -615,7 +615,7 @@ main .btn-outline:hover {
   position: relative;
   z-index: 1;
   color: #000000;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
   margin-bottom: 25px;
 }
@@ -627,7 +627,7 @@ main .btn-outline:hover {
   align-items: center;
   gap: 10px;
   color: var(--home-bright);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   text-decoration: none;
 }
@@ -679,7 +679,7 @@ main .btn-outline:hover {
 .video-preview::before {
   content: 'TWC';
   position: absolute;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(130px, 25vw, 280px);
   color: rgba(255, 255, 255, 0.045);
   letter-spacing: 10px;
@@ -713,14 +713,14 @@ main .btn-outline:hover {
 
 .video-caption span {
   color: var(--home-bright);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 3px;
 }
 
 .video-caption h3 {
   color: var(--home-white);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(20px, 3vw, 32px);
   margin-top: 10px;
 }
@@ -777,7 +777,7 @@ main .btn-outline:hover {
 }
 
 .shop-symbol strong {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 75px;
   letter-spacing: 8px;
   color: var(--home-white);
@@ -785,7 +785,7 @@ main .btn-outline:hover {
 
 .shop-symbol span {
   color: var(--home-bright);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 3px;
 }
@@ -883,7 +883,7 @@ main .btn-outline:hover {
 
 .join-content h2 {
   color: var(--home-white);
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(42px, 7vw, 75px);
   line-height: 1.1;
   margin-bottom: 20px;
@@ -895,7 +895,7 @@ main .btn-outline:hover {
 
 .join-content p {
   color: #D0D0D0;
-  font-size: 15px;
+  font-size: 17px;
   margin-bottom: 30px;
 }
 
@@ -971,7 +971,7 @@ main .btn-outline:hover {
   }
 
   .section-subtitle {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   /* HERO */
@@ -986,7 +986,7 @@ main .btn-outline:hover {
   }
 
   .hero-tag {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1.5px;
   }
 
@@ -999,7 +999,7 @@ main .btn-outline:hover {
   }
 
   .hero-content > p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .hero-buttons {
@@ -1013,13 +1013,13 @@ main .btn-outline:hover {
   }
 
   .hero-slogan {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1px;
     line-height: 2;
   }
 
   .hero-scroll {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   /* INTRO */
@@ -1064,7 +1064,7 @@ main .btn-outline:hover {
   }
 
   .twc-activities-header p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .twc-activities-grid {
@@ -1177,7 +1177,7 @@ main .btn-outline:hover {
   }
 
   .hero-tag {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .twc-activities-header h2 {
@@ -1271,13 +1271,13 @@ main .btn-outline:hover {
 
 .president-photo-label span {
   color: var(--home-bright);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 3px;
 }
 
 .president-photo-label strong {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   letter-spacing: 1px;
 }
@@ -1292,7 +1292,7 @@ main .btn-outline:hover {
   border-left: 4px solid var(--home-green);
   color: var(--home-forest);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.7;
 }
 
@@ -1411,7 +1411,7 @@ main .btn-outline:hover {
   }
 
   .twc-stat-item span {
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: 1.5px;
   }
 }
@@ -1439,7 +1439,7 @@ main .btn-outline:hover {
   }
 
   .twc-stat-item span {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
@@ -1505,7 +1505,7 @@ main .btn-outline:hover {
 .twc-stat-item span {
   display: block;
   color: #005C24 !important;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
   line-height: 1.5;
@@ -1610,7 +1610,7 @@ main .btn-outline:hover {
   display: block;
   margin-bottom: 8px;
   color: #55D66B;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -1618,7 +1618,7 @@ main .btn-outline:hover {
 .twc-gallery-caption h3 {
   margin: 0;
   color: #FFFFFF;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(19px, 2vw, 27px);
   letter-spacing: 1px;
   line-height: 1.2;
@@ -1643,7 +1643,7 @@ main .btn-outline:hover {
 .twc-gallery-action p {
   margin: 0;
   color: #333333;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -1684,7 +1684,7 @@ main .btn-outline:hover {
   }
 
   .twc-gallery-caption span {
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 1px;
   }
 
@@ -1714,7 +1714,7 @@ main .btn-outline:hover {
   }
 
   .twc-gallery-caption h3 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .twc-gallery-featured .twc-gallery-caption h3 {
@@ -1802,7 +1802,7 @@ main .btn-outline:hover {
 .twc-testimonial-role {
   margin-top: 6px;
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -1909,12 +1909,12 @@ main .btn-outline:hover {
   }
 
   .twc-testimonial-message {
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.7;
   }
 
   .twc-testimonial-author {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .twc-testimonial-controls {
@@ -2021,7 +2021,7 @@ main .btn-outline:hover {
 .twc-testimonial-role {
   margin-top: 6px;
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -2128,12 +2128,12 @@ main .btn-outline:hover {
   }
 
   .twc-testimonial-message {
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.7;
   }
 
   .twc-testimonial-author {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .twc-testimonial-controls {
@@ -2186,7 +2186,7 @@ main .btn-outline:hover {
   display: inline-block;
   margin-bottom: 14px;
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -2221,7 +2221,7 @@ main .btn-outline:hover {
   color: #ffffff;
   background: #008c32;
   border-radius: 50px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-decoration: none;
@@ -2238,7 +2238,7 @@ main .btn-outline:hover {
   display: block;
   margin-top: 18px;
   color: #222222;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 @media (max-width: 600px) {
@@ -2252,7 +2252,7 @@ main .btn-outline:hover {
   }
 
   .soda-support-card p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .soda-support-button {
@@ -2309,7 +2309,7 @@ main .btn-outline:hover {
   gap: 10px;
   margin-bottom: 20px;
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
@@ -2346,7 +2346,7 @@ main .btn-outline:hover {
   max-width: 590px;
   margin-bottom: 30px;
   color: #303a32;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 400;
   line-height: 2;
   text-align: left;
@@ -2359,7 +2359,7 @@ main .btn-outline:hover {
   min-height: 50px;
   padding: 14px 25px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.8px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -2430,7 +2430,7 @@ main .btn-outline:hover {
 }
 
 .intro-image-label span {
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 2px;
   line-height: 1.7;
 }
@@ -2475,7 +2475,7 @@ main .btn-outline:hover {
 
   .intro-content .eyebrow {
     margin-bottom: 15px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .intro-content .section-title {
@@ -2484,7 +2484,7 @@ main .btn-outline:hover {
   }
 
   .intro-content .section-subtitle {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.9;
   }
 
@@ -2512,7 +2512,7 @@ main .btn-outline:hover {
   }
 
   .intro-image-label span {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 1.5px;
   }
 }
@@ -2581,7 +2581,7 @@ main .btn-outline:hover {
 }
 
 .president-photo-label span {
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 2.5px;
 }
 
@@ -2596,7 +2596,7 @@ main .btn-outline:hover {
 
 .president-content .eyebrow {
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
@@ -2610,7 +2610,7 @@ main .btn-outline:hover {
 
 .president-content .section-subtitle {
   color: #303a32;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.95;
 }
 
@@ -2621,7 +2621,7 @@ main .btn-outline:hover {
   border-radius: 0 8px 8px 0;
   background: #f1f8f2;
   color: #005c24;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -2692,12 +2692,12 @@ main .btn-outline:hover {
   }
 
   .president-content .section-subtitle {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .president-message {
     padding: 15px 17px;
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -2755,7 +2755,7 @@ main .btn-outline:hover {
 
 .twc-stat-item span {
   color: #d5f0dc !important;
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: 2.2px;
 }
 
@@ -2817,7 +2817,7 @@ main .btn-outline:hover {
 .event-info .section-subtitle {
   max-width: 520px;
   color: #303a32;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.9;
 }
 
@@ -2849,7 +2849,7 @@ main .btn-outline:hover {
 
 .event-label {
   color: #a9e9b6;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 2.5px;
 }
 
@@ -2861,13 +2861,13 @@ main .btn-outline:hover {
 
 .event-card p {
   color: #e5f3e8;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
 .event-link {
   color: #a9e9b6;
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: .6px;
   transition: color .2s ease;
 }
@@ -2902,7 +2902,7 @@ main .btn-outline:hover {
   }
 
   .event-info .section-subtitle {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .event-card {
@@ -2916,7 +2916,7 @@ main .btn-outline:hover {
   }
 
   .event-card p {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -2967,7 +2967,7 @@ main .btn-outline:hover {
 
 .twc-gallery-caption span {
   color: #8de49d;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 2px;
 }
 
@@ -2992,7 +2992,7 @@ main .btn-outline:hover {
   min-height: 48px;
   padding: 14px 24px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: .6px;
 }
@@ -3086,7 +3086,7 @@ main .btn-outline:hover {
   display: inline-block;
   margin-bottom: 20px;
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
@@ -3101,7 +3101,7 @@ main .btn-outline:hover {
 .shop-content .section-subtitle {
   margin-bottom: 30px;
   color: #303a32;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.9;
 }
 
@@ -3109,7 +3109,7 @@ main .btn-outline:hover {
   min-height: 52px;
   padding: 15px 26px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: .7px;
   transition: transform .25s ease, box-shadow .25s ease;
@@ -3166,7 +3166,7 @@ main .btn-outline:hover {
   }
 
   .shop-content .section-subtitle {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .shop-action .btn {
@@ -3207,7 +3207,7 @@ main .btn-outline:hover {
 .soda-support-label {
   margin-bottom: 20px;
   color: #a9e9b6;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 2.5px;
 }
 
@@ -3226,7 +3226,7 @@ main .btn-outline:hover {
   max-width: 620px;
   margin: 0 auto 25px;
   color: #e5f3e8;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.9;
 }
 
@@ -3242,7 +3242,7 @@ main .btn-outline:hover {
   border-radius: 5px;
   background: #39b54a;
   color: #101510;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
   transition: transform .25s ease, background .25s ease;
@@ -3258,7 +3258,7 @@ main .btn-outline:hover {
 .soda-support-card small {
   margin-top: 22px;
   color: #c7e5ce;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -3275,7 +3275,7 @@ main .btn-outline:hover {
   }
 
   .soda-support-label {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 1.8px;
   }
 
@@ -3284,7 +3284,7 @@ main .btn-outline:hover {
   }
 
   .soda-support-card p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .soda-support-button {
@@ -3292,7 +3292,7 @@ main .btn-outline:hover {
   }
 
   .soda-support-card small {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
@@ -3321,7 +3321,7 @@ main .btn-outline:hover {
 
 .twc-testimonials-section .section-heading .eyebrow {
   color: #008c32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
@@ -3335,7 +3335,7 @@ main .btn-outline:hover {
 
 .twc-testimonials-section .section-subtitle {
   color: #3d4940;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -3375,14 +3375,14 @@ main .btn-outline:hover {
 
 .twc-testimonial-author {
   color: #101510;
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: 1.2px;
 }
 
 .twc-testimonial-role {
   margin-top: 8px;
   color: #008c32;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 1.8px;
 }
 
@@ -3460,12 +3460,12 @@ main .btn-outline:hover {
   }
 
   .twc-testimonial-message {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
   .twc-testimonial-author {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .twc-testimonial-controls {
@@ -3508,7 +3508,7 @@ main .btn-outline:hover {
   display: block;
   margin-bottom: 9px;
   color: #005c24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
 }

@@ -9,7 +9,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #171717;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .admin-advertisements-main {
@@ -30,7 +30,7 @@
 
 .admin-advertisements-eyebrow {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -40,7 +40,7 @@
   align-items: center;
   gap: 13px;
   color: #003D18;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(29px, 4vw, 42px);
   font-weight: 400;
   margin: 8px 0;
@@ -52,7 +52,7 @@
 
 .admin-advertisements-header p {
   color: #718078;
-  font-size: 13px;
+  font-size: 15px;
   margin: 0;
 }
 
@@ -67,7 +67,7 @@
   background: #FFFFFF;
   color: #005C24;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -104,12 +104,12 @@
 
 .admin-advertisement-notice strong {
   color: #005C24;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .admin-advertisement-notice p {
   color: #65776A;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
   margin: 5px 0 0;
 }
@@ -122,7 +122,7 @@
   gap: 10px;
   padding: 13px 16px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   margin-bottom: 18px;
 }
@@ -154,7 +154,7 @@
 
 .admin-ad-list-heading h2 {
   color: #003D18;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 27px;
   font-weight: 400;
   margin: 0;
@@ -162,7 +162,7 @@
 
 .admin-ad-list-heading p {
   color: #89938B;
-  font-size: 11px;
+  font-size: 14px;
   margin: 5px 0 0;
 }
 
@@ -193,7 +193,7 @@
 
 .admin-ad-reference {
   color: #008C32;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -207,7 +207,7 @@
 
 .admin-ad-business {
   color: #77827A;
-  font-size: 12px;
+  font-size: 15px;
   margin: 0;
 }
 
@@ -218,7 +218,7 @@
   border-radius: 20px;
   background: #F0F2F0;
   color: #4E5B51;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -266,13 +266,13 @@
   background: rgba(0, 45, 19, 0.88);
   color: #FFFFFF;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .admin-ad-description {
   color: #68736B;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
   margin: 12px 0 20px;
 }
@@ -302,14 +302,14 @@
 .admin-ad-payment-details span,
 .admin-ad-schedule-summary span {
   color: #87938A;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .admin-ad-information strong,
 .admin-ad-payment-details strong {
   color: #26352A;
-  font-size: 11px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -318,7 +318,7 @@
   align-items: center;
   gap: 8px;
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   margin: 3px 0 22px;
@@ -345,7 +345,7 @@
   align-items: center;
   gap: 9px;
   color: #005C24;
-  font-size: 13px;
+  font-size: 15px;
   margin: 0 0 16px;
 }
 
@@ -371,7 +371,7 @@
   flex-direction: column;
   gap: 8px;
   color: #36443A;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   min-width: 0;
 }
@@ -387,7 +387,7 @@
   background: #FFFFFF;
   color: #26352A;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -418,7 +418,7 @@
 
 .admin-ad-schedule-summary strong {
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* ACTIVATION */
@@ -434,12 +434,12 @@
 
 .admin-ad-activation strong {
   color: #26352A;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .admin-ad-activation p {
   color: #87938A;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.6;
   margin: 5px 0 0;
 }
@@ -506,7 +506,7 @@
   border: none;
   border-radius: 7px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s ease;
@@ -537,7 +537,7 @@
   border: 1px solid #E7BABA;
   border-radius: 7px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s ease;
@@ -563,7 +563,7 @@
 .admin-ad-created {
   text-align: right;
   color: #9AA49C;
-  font-size: 10px;
+  font-size: 13px;
   margin: 12px 0 0;
 }
 
@@ -586,7 +586,7 @@
 .admin-ad-loading p,
 .admin-ad-empty p {
   color: #87938A;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .admin-ad-empty h3 {

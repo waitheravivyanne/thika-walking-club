@@ -25,13 +25,13 @@
 
 .contact-hero p:first-child {
   color: #008C32;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 .contact-hero h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(45px, 7vw, 75px);
   letter-spacing: 3px;
   margin: 15px 0;
@@ -41,7 +41,7 @@
 .contact-hero p:last-child {
   max-width: 600px;
   color: #555555;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   line-height: 1.8;
 }
 
@@ -58,7 +58,7 @@
 
 .contact-info h2,
 .contact-form-container h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 30px;
   letter-spacing: 1px;
   color: #005C24;
@@ -67,7 +67,7 @@
 
 .contact-description {
   color: #555555;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   line-height: 1.8;
   margin-bottom: 35px;
 }
@@ -89,16 +89,16 @@
 }
 
 .contact-item h3 {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
   margin-bottom: 5px;
   color: #005C24;
 }
 
 .contact-item p {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   color: #555555;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* CONTACT FORM */
@@ -125,8 +125,8 @@
   border: 1px solid #D5E8D9;
   border-radius: 6px;
   color: #101510;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
   outline: none;
 }
 
@@ -157,7 +157,7 @@
   border-radius: 6px;
   background: #008C32;
   color: #FFFFFF;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 800;
   cursor: pointer;
   transition: 0.3s ease;

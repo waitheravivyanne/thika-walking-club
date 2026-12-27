@@ -9,7 +9,7 @@
   overflow: hidden;
   color: #101510;
   background: #ffffff;
-  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-family: var(--font-body, 'Cormorant Garamond', serif);
 }
 
 .partnerships-page .container {
@@ -33,7 +33,7 @@
 .partnerships-page h1,
 .partnerships-page h2,
 .partnerships-page h3 {
-  font-family: var(--font-heading, 'Anton', sans-serif);
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-weight: 400;
   line-height: 1.15;
 }
@@ -166,7 +166,7 @@
 }
 
 .partnerships-image-label strong {
-  font-family: var(--font-heading, 'Anton', sans-serif);
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.5rem;
   font-weight: 400;
 }

@@ -10,7 +10,7 @@
   background: #fff;
   color: #101510;
   padding-bottom: 90px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .shop-page button {
@@ -49,13 +49,13 @@
 .shop-label,
 .shop-section-label {
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 3px;
 }
 
 .shop-hero h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(48px, 8vw, 88px);
   letter-spacing: 3px;
   line-height: 1.1;
@@ -67,7 +67,7 @@
   max-width: 550px;
   color: #555;
   line-height: 1.9;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .shop-hero-button {
@@ -79,7 +79,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1.5px;
   transition: 0.25s ease;
@@ -100,7 +100,7 @@
 }
 
 .shop-intro h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(32px, 5vw, 45px);
   letter-spacing: 2px;
   color: #005c24;
@@ -111,7 +111,7 @@
   max-width: 650px;
   margin: 15px auto 45px;
   color: #666;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .shop-toolbar h3 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   color: #101510;
   font-size: 23px;
   letter-spacing: 1px;
@@ -139,7 +139,7 @@
 
 .shop-toolbar > div > span {
   color: #777;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -161,8 +161,8 @@
   border: none;
   outline: none;
   background: transparent;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   color: #222;
 }
 
@@ -223,7 +223,7 @@
 }
 
 .shop-no-image span {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   letter-spacing: 2px;
 }
 
@@ -235,7 +235,7 @@
   padding: 10px 20px;
   background: #fff;
   color: #005c24;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   white-space: nowrap;
@@ -252,8 +252,8 @@
 }
 
 .shop-product-info h3 {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
   font-weight: 700;
   color: #202820;
   margin-bottom: 9px;
@@ -277,7 +277,7 @@
   background: #005c24;
   border: 1px solid #005c24;
   color: #fff;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   transition: 0.25s ease;
@@ -305,14 +305,14 @@
 }
 
 .shop-message h3 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   color: #005c24;
   letter-spacing: 1px;
 }
 
 .shop-message p {
   color: #666;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .shop-spinner {
@@ -390,7 +390,7 @@
 }
 
 .shop-modal-details h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 34px;
   color: #005c24;
   margin: 12px 0;
@@ -406,7 +406,7 @@
 
 .shop-modal-description {
   color: #666;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   margin-bottom: 25px;
 }
@@ -417,7 +417,7 @@
 
 .shop-option-group h4,
 .shop-quantity-row h4 {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
   margin-bottom: 12px;
@@ -436,7 +436,7 @@
   background: #fff;
   color: #222;
   border: 1px solid #ddd;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -454,7 +454,7 @@
   padding: 7px 13px;
   background: #fff;
   border: 1px solid #ddd;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -479,7 +479,7 @@
 
 .shop-stock {
   color: #008c32;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   margin: 15px 0;
@@ -512,7 +512,7 @@
 .shop-quantity-control span {
   min-width: 35px;
   text-align: center;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -526,7 +526,7 @@
   background: #005c24;
   color: white;
   border: none;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1.5px;
   transition: 0.2s ease;
@@ -551,7 +551,7 @@
   color: white;
   border: none;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -564,7 +564,7 @@
   border-radius: 50%;
   background: white;
   color: #005c24;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* CART PANEL */
@@ -603,7 +603,7 @@
 }
 
 .shop-cart-panel > header h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   color: #005c24;
   font-size: 25px;
   margin-top: 8px;
@@ -627,13 +627,13 @@
 }
 
 .shop-cart-empty h3 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   color: #005c24;
 }
 
 .shop-cart-empty p {
   color: #777;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .shop-cart-items {
@@ -668,13 +668,13 @@
 }
 
 .shop-cart-item-details h3 {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
 .shop-cart-item-details p {
-  font-size: 11px;
+  font-size: 14px;
   color: #777;
   margin-bottom: 7px;
 }
@@ -682,7 +682,7 @@
 .shop-cart-item-details > strong {
   display: block;
   color: #005c24;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 10px;
 }
 
@@ -699,7 +699,7 @@
 }
 
 .shop-cart-panel > footer > div span {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
 }
 
@@ -714,7 +714,7 @@
   border: none;
   background: #005c24;
   color: white;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -776,15 +776,15 @@
   }
 
   .shop-product-info h3 {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .shop-product-price {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .shop-add-button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 8px 5px;
   }
 
@@ -846,7 +846,7 @@
 
   .shop-floating-cart {
     gap: 8px;
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
@@ -877,7 +877,7 @@
 .shop-checkout-header h2,
 .shop-order-success h2 {
   margin: 6px 0 0;
-  font-family: Anton, sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   letter-spacing: .5px;
 }
 
@@ -899,7 +899,7 @@
 .shop-checkout-form > h3,
 .shop-payment-notice h3 {
   margin: 0 0 14px;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   letter-spacing: .5px;
 }
@@ -910,8 +910,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 9px 0;
-  font-family: Poppins, sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
 }
 
 .shop-checkout-total {
@@ -930,8 +930,8 @@
 .shop-checkout-form label {
   display: grid;
   gap: 8px;
-  font-family: Poppins, sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -944,7 +944,7 @@
   border-radius: 7px;
   background: #fff;
   color: #111;
-  font: 14px Poppins, sans-serif;
+  font: 14px 'Cormorant Garamond', serif;
 }
 
 .shop-checkout-form input:focus,
@@ -959,8 +959,8 @@
   border-radius: 9px;
   background: #fff9e8;
   color: #222222;
-  font-family: Poppins, sans-serif;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -982,7 +982,7 @@
   border-radius: 7px;
   background: #fff0f0;
   color: #a30000;
-  font: 13px Poppins, sans-serif;
+  font: 13px 'Cormorant Garamond', serif;
 }
 
 .shop-checkout-submit,
@@ -997,7 +997,7 @@
   border-radius: 7px;
   background: #005c24;
   color: #fff;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
   letter-spacing: .6px;
   cursor: pointer;
@@ -1011,7 +1011,7 @@
 .shop-checkout-footnote {
   margin: 0;
 color: #222222;
-  font: 11px/1.6 Poppins, sans-serif;
+  font: 11px/1.6 'Cormorant Garamond', serif;
   text-align: center;
 }
 
@@ -1036,19 +1036,19 @@ color: #222222;
 }
 
 .shop-order-success p {
-  font: 13px/1.7 Poppins, sans-serif;
+  font: 13px/1.7 'Cormorant Garamond', serif;
 }
 
 .shop-success-order-number {
   margin: 20px 0 8px;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
 }
 
 .shop-order-success > strong {
   display: block;
   margin-bottom: 22px;
-  font-family: Poppins, sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
 }
 
@@ -1064,6 +1064,6 @@ color: #222222;
   }
 
   .shop-checkout-summary-row {
-    font-size: 11px;
+    font-size: 14px;
   }
 }

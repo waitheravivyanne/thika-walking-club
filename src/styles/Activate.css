@@ -38,7 +38,7 @@
 
 .activate-eyebrow {
   color: #008C32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -54,7 +54,7 @@
   margin: 0 auto 28px;
   max-width: 390px;
   color: #666666;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -67,7 +67,7 @@
   display: block;
   margin-bottom: 8px;
   color: #101510;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -101,7 +101,7 @@
   border-radius: 8px;
   background: #008C32;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-decoration: none;
@@ -127,7 +127,7 @@
   margin-bottom: 22px;
   border-radius: 9px;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -150,7 +150,7 @@
 .activate-note {
   margin: 22px 0 14px;
   color: #777777;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -158,7 +158,7 @@
   display: inline-block;
   margin-top: 8px;
   color: #008C32;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }

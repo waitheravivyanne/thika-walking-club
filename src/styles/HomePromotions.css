@@ -501,7 +501,7 @@
 .home-membership-text h2 {
   margin: 10px 0;
   color: #101510;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(25px, 3vw, 38px);
   line-height: 1.15;
 }
@@ -514,7 +514,7 @@
   max-width: 720px;
   margin: 10px 0 18px;
   color: #222222;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.7;
 }
 
@@ -529,7 +529,7 @@
   background: #EAF5EC;
   border-radius: 30px;
   color: #005C24;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -554,7 +554,7 @@
   }
 
   .home-membership-text p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .home-membership-action {
@@ -587,7 +587,7 @@
 
 .home-sponsored-heading p {
   color: #3d4940;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .home-sponsored-grid {
@@ -638,7 +638,7 @@
   padding: 6px 11px;
   background: #eaf5ec;
   color: #005c24;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 1.2px;
 }
 
@@ -651,13 +651,13 @@
 
 .home-sponsored-business {
   color: #008c32;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .home-sponsored-content p {
   margin-bottom: 22px;
   color: #303a32;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -665,7 +665,7 @@
   margin-top: auto;
   padding-top: 5px;
   color: #005c24;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
 }
 
@@ -689,7 +689,7 @@
   }
 
   .home-sponsored-heading p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .home-sponsored-grid {
@@ -761,7 +761,7 @@
   border-color: rgba(114, 216, 135, 0.35);
   background: rgba(57, 181, 74, 0.13);
   color: #a9e9b6;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 1.5px;
 }
 
@@ -775,12 +775,12 @@
 .home-training-trainer {
   margin-bottom: 18px;
   color: #d9e9dd;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .home-training-content > p:not(.home-training-trainer) {
   color: #e0ebe3;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -793,7 +793,7 @@
 
 .home-training-price span {
   color: #b9d8c0;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.3px;
 }
 
@@ -804,7 +804,7 @@
   border-radius: 5px;
   background: #39b54a;
   color: #101510;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: 0.7px;
 }
@@ -817,7 +817,7 @@
 
 .home-training-content small {
   color: #c7d9cb;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -880,7 +880,7 @@
   }
 
   .home-training-content > p:not(.home-training-trainer) {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
   }
 
@@ -930,7 +930,7 @@
   display: inline-block;
   margin-bottom: 15px;
   color: #008c32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2.3px;
 }
@@ -950,7 +950,7 @@
   max-width: 680px;
   margin: 0 0 25px;
   color: #303a32;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -968,7 +968,7 @@
   border-radius: 7px;
   background: #f7fbf8;
   color: #005c24;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -980,7 +980,7 @@
   top: 50%;
   transform: translateY(-50%);
   color: #008c32;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 900;
 }
 
@@ -1000,7 +1000,7 @@
   border-radius: 5px;
   background: #008c32;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: .8px;
   transition: background .25s ease, transform .25s ease;
@@ -1044,7 +1044,7 @@
   }
 
   .home-membership-text p {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
   }
 
@@ -1073,7 +1073,7 @@
   padding-left: 13px;
   border-left: 3px solid #39B54A;
   color: #4A554D !important;
-  font-size: 12px !important;
+  font-size: 15px !important;
   line-height: 1.7 !important;
 }
 
@@ -1185,7 +1185,7 @@
   }
 
   .home-sponsored-content p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
   }
 
@@ -1231,7 +1231,7 @@
   .home-training-label {
     align-self: flex-start;
     max-width: 100%;
-    font-size: 10px;
+    font-size: 13px;
     line-height: 1.5;
     letter-spacing: 1px;
   }
@@ -1243,7 +1243,7 @@
 
   .home-training-trainer,
   .home-training-content > p:not(.home-training-trainer) {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
   }
 
@@ -1261,7 +1261,7 @@
   }
 
   .home-training-content small {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.65;
   }
 
@@ -1282,7 +1282,7 @@
   }
 
   .home-membership-text p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -1293,7 +1293,7 @@
 
   .home-membership-benefits span {
     padding: 12px 13px 12px 37px;
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.55;
   }
 
@@ -1338,7 +1338,7 @@
   .home-training-button {
     padding-right: 10px;
     padding-left: 10px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .home-membership-content {

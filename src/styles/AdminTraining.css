@@ -8,7 +8,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #171717;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .admin-training-main {
@@ -29,7 +29,7 @@
 
 .admin-training-eyebrow {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -39,7 +39,7 @@
   align-items: center;
   gap: 13px;
   color: #003D18;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(30px, 4vw, 42px);
   font-weight: 400;
   margin: 8px 0;
@@ -51,7 +51,7 @@
 
 .admin-training-header p {
   color: #718078;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
   margin: 0;
 }
@@ -67,7 +67,7 @@
   background: #FFFFFF;
   color: #005C24;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -114,7 +114,7 @@
 
 .admin-training-package-banner span {
   color: #80E49A;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -126,14 +126,14 @@
 
 .admin-training-package-banner p {
   color: #D5EBDC;
-  font-size: 11px;
+  font-size: 14px;
   margin: 0;
 }
 
 .admin-training-package-banner > strong {
   flex-shrink: 0;
   color: #FFFFFF;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 29px;
   font-weight: 400;
 }
@@ -146,7 +146,7 @@
   gap: 10px;
   padding: 13px 16px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   margin-bottom: 18px;
 }
@@ -178,7 +178,7 @@
 
 .admin-training-list-heading h2 {
   color: #003D18;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 27px;
   font-weight: 400;
   margin: 0;
@@ -186,7 +186,7 @@
 
 .admin-training-list-heading p {
   color: #89938B;
-  font-size: 11px;
+  font-size: 14px;
   margin: 5px 0 0;
 }
 
@@ -219,7 +219,7 @@
 
 .admin-training-reference {
   color: #008C32;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -233,7 +233,7 @@
 
 .admin-training-card-header p {
   color: #89938B;
-  font-size: 11px;
+  font-size: 14px;
   margin: 0;
 }
 
@@ -246,7 +246,7 @@
   border-radius: 20px;
   background: #F0F2F0;
   color: #4E5B51;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -303,7 +303,7 @@
 .admin-training-details span,
 .admin-training-details a {
   color: #3D4A40;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -331,7 +331,7 @@
   align-items: center;
   gap: 8px;
   color: #005C24;
-  font-size: 12px;
+  font-size: 15px;
   margin: 0 0 11px;
 }
 
@@ -343,7 +343,7 @@
 .admin-training-preferences p,
 .admin-training-message p {
   color: #68736B;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.8;
   margin: 5px 0;
   overflow-wrap: anywhere;
@@ -360,7 +360,7 @@
   padding: 13px 0;
   border-top: 1px solid #E8EEE9;
   color: #89938B;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 /* STATUS EDITOR */
@@ -375,7 +375,7 @@
 
 .admin-training-status-editor label {
   color: #36443A;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -389,7 +389,7 @@
   background: #FFFFFF;
   color: #26352A;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -412,7 +412,7 @@
   border: none;
   border-radius: 7px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.2s ease;
@@ -451,7 +451,7 @@
 
 .admin-training-empty p {
   color: #87938A;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .admin-training-spin {
@@ -525,6 +525,6 @@
   }
 
   .admin-training-package-banner h2 {
-    font-size: 14px;
+    font-size: 16px;
   }
 }

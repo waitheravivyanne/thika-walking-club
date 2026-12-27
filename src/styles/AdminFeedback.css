@@ -8,7 +8,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #101510;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 /* HEADER */
@@ -36,7 +36,7 @@
 }
 
 .feedback-header-brand span {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -60,7 +60,7 @@
   border-radius: 7px;
   background: #005C24;
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -98,7 +98,7 @@
 
 .feedback-welcome > div > span {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 2px;
 }
@@ -112,7 +112,7 @@
 .feedback-welcome p {
   margin: 0;
   color: #68736A;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -151,7 +151,7 @@
 
 .feedback-stat-card span {
   color: #68736A;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.8px;
 }
@@ -171,7 +171,7 @@
   border: 1px solid #F2CACA;
   border-radius: 7px;
   color: #A32121;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -194,7 +194,7 @@
 
 .feedback-list-heading > span {
   color: #68736A;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -238,7 +238,7 @@
 .feedback-status {
   padding: 6px 11px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -263,7 +263,7 @@
   align-items: center;
   gap: 7px;
   color: #788179;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .feedback-sender {
@@ -279,7 +279,7 @@
   align-items: center;
   gap: 8px;
   color: #475249;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -299,7 +299,7 @@
   background: #F7FBF8;
   border-radius: 7px;
   color: #333D35;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -315,7 +315,7 @@
 
 .feedback-card-actions label {
   color: #68736A;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.8px;
 }
@@ -327,7 +327,7 @@
   border: 1px solid #CBDACD;
   border-radius: 6px;
   color: #005C24;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   outline: none;
   cursor: pointer;
@@ -345,7 +345,7 @@
 
 .feedback-card-actions > span {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -380,7 +380,7 @@
 .feedback-empty p {
   max-width: 400px;
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -413,11 +413,11 @@
   }
 
   .feedback-header-brand h1 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .feedback-header-brand span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .feedback-header-brand > svg {
@@ -469,7 +469,7 @@
   }
 
   .feedback-list-heading h3 {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .feedback-card-actions {
@@ -484,11 +484,11 @@
 
 @media (max-width: 380px) {
   .feedback-header-brand h1 {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .feedback-header-brand span {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .feedback-stat-card strong {
@@ -496,6 +496,6 @@
   }
 
   .feedback-subject {
-    font-size: 15px;
+    font-size: 17px;
   }
 }

@@ -51,7 +51,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.08;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
   letter-spacing: 0.4px;
   color: #101510;
@@ -60,7 +60,7 @@
 
 .brand-text strong {
   color: #008c32;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.8px;
 }
 
@@ -80,7 +80,7 @@
   align-items: center;
   min-height: 44px;
   color: #26372b;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.35px;
   text-decoration: none;
@@ -122,7 +122,7 @@
   border-radius: 6px;
   color: #005c24;
   background: #f7fbf8;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.3px;
   text-decoration: none;
@@ -148,7 +148,7 @@
   border-radius: 6px;
   background: #005c24;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.7px;
   text-decoration: none;
@@ -200,7 +200,7 @@
   }
 
   .brand-text strong {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .menu-toggle {
@@ -240,7 +240,7 @@
     min-height: 49px;
     padding: 12px 10px;
     border-bottom: 1px solid #edf3ee;
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 0.45px;
   }
 
@@ -260,14 +260,14 @@
     min-height: 48px;
     margin-top: 14px;
     padding: 12px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .nav-join {
     width: 100%;
     min-height: 49px;
     margin-top: 10px;
-    font-size: 12px;
+    font-size: 15px;
   }
 }
 
@@ -290,12 +290,12 @@
   }
 
   .brand-text {
-    font-size: 15px;
+    font-size: 17px;
     letter-spacing: 0;
   }
 
   .brand-text strong {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 0.5px;
   }
 

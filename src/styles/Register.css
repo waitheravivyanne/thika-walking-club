@@ -32,14 +32,14 @@
 
 .register-hero > p:first-of-type {
   color: #008C32;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 3px;
 }
 
 .register-hero h1 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(45px, 7vw, 75px);
   letter-spacing: 3px;
   margin: 12px 0;
@@ -49,7 +49,7 @@
 .register-hero > p:last-of-type {
   max-width: 600px;
   color: #555555;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   line-height: 1.8;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .register-heading h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 32px;
   color: #005C24;
   letter-spacing: 1px;
@@ -75,7 +75,7 @@
 
 .register-heading p {
   color: #555555;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   margin-top: 10px;
 }
 
@@ -109,8 +109,8 @@
 
 .register-field label {
   color: #005C24;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -125,8 +125,8 @@
   border: 1px solid #D5E8D9;
   border-radius: 6px;
   color: #101510;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   outline: none;
 }
 
@@ -156,7 +156,7 @@
   color: #FFFFFF;
   border: none;
   border-radius: 6px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 800;
   cursor: pointer;
   transition: 0.3s ease;
@@ -172,8 +172,8 @@
 .register-note {
   margin-top: 18px;
   color: #555555;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   text-align: center;
   line-height: 1.7;
 }
@@ -207,7 +207,7 @@
   padding: 16px 18px;
   margin-bottom: 24px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 

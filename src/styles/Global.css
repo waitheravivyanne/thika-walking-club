@@ -8,11 +8,11 @@
   --twc-bright-green: #39B54A;
   --twc-light-green: #EAF5EC;
 
-  --font-heading: 'Anton', sans-serif;
-  --heading-font: 'Anton', sans-serif;
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-body: 'Poppins', sans-serif;
+  --font-heading: 'Cormorant Garamond', serif;
+  --heading-font: 'Cormorant Garamond', serif;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Cormorant Garamond', serif;
 }
 
 /* RESET */

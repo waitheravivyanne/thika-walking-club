@@ -11,7 +11,7 @@
   padding-bottom: 60px;
   background: #f4f8f4;
   color: #17251c;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .admin-merchandise-page * {
@@ -58,7 +58,7 @@
   border-radius: 7px;
   background: #ffffff;
   color: #176b3a;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   transition: 0.2s ease;
 }
@@ -85,7 +85,7 @@
 .merchandise-brand span {
   display: block;
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
   letter-spacing: 1.5px;
 }
@@ -93,7 +93,7 @@
 .merchandise-brand h1 {
   margin: 3px 0 0;
   color: #155c35;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
   font-weight: 400;
   letter-spacing: 1px;
@@ -113,7 +113,7 @@
 
 .merchandise-title > span {
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 17px;
   letter-spacing: 2px;
 }
@@ -121,7 +121,7 @@
 .merchandise-title h2 {
   margin: 7px 0 10px;
   color: #153c27;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(30px, 4vw, 43px);
   font-weight: 400;
   letter-spacing: 0.5px;
@@ -130,7 +130,7 @@
 .merchandise-title p {
   margin: 0;
   color: #68756c;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -143,7 +143,7 @@
   padding: 15px 18px;
   margin-bottom: 20px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -196,15 +196,15 @@
   display: block;
   margin-bottom: 7px;
   color: #78847b;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   letter-spacing: 1px;
 }
 
 .merchandise-stat strong {
   display: block;
   color: #176b3a;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(21px, 2vw, 29px);
   font-weight: 400;
   overflow-wrap: anywhere;
@@ -233,7 +233,7 @@
   border-bottom: 3px solid transparent;
   background: transparent;
   color: #66736a;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   transition: 0.2s ease;
 }
@@ -281,7 +281,7 @@
 
 .merchandise-loading p {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .merchandise-spin {
@@ -317,7 +317,7 @@
 .merchandise-panel-heading h3 {
   margin: 0 0 7px;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 25px;
   font-weight: 400;
 }
@@ -325,7 +325,7 @@
 .merchandise-panel-heading p {
   margin: 0;
   color: #78847b;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -342,7 +342,7 @@
   border-radius: 7px;
   background: #176b3a;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   transition: 0.2s ease;
 }
@@ -375,7 +375,7 @@
 .merchandise-empty h3 {
   margin: 5px 0 10px;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 25px;
   font-weight: 400;
 }
@@ -384,7 +384,7 @@
   max-width: 480px;
   margin: 0 0 22px;
   color: #78847b;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -442,7 +442,7 @@
   left: 13px;
   padding: 7px 11px;
   border-radius: 30px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -464,7 +464,7 @@
 .merchandise-product-info h4 {
   margin: 0 0 9px;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 21px;
   font-weight: 400;
 }
@@ -473,7 +473,7 @@
   display: block;
   margin-bottom: 8px;
   color: #176b3a;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   font-weight: 400;
 }
@@ -481,7 +481,7 @@
 .merchandise-product-info > p {
   margin: 0 0 17px;
   color: #78847b;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .merchandise-product-actions {
@@ -503,7 +503,7 @@
   border-radius: 6px;
   background: #edf5ef;
   color: #176b3a;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -547,7 +547,7 @@
 
 .merchandise-order-heading > div > span {
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
   letter-spacing: 1px;
 }
@@ -555,7 +555,7 @@
 .merchandise-order-heading h4 {
   margin: 5px 0;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 21px;
   font-weight: 400;
 }
@@ -563,12 +563,12 @@
 .merchandise-order-heading p {
   margin: 0;
   color: #78847b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .merchandise-order-heading > strong {
   color: #176b3a;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   font-weight: 400;
   white-space: nowrap;
@@ -584,7 +584,7 @@
 .merchandise-order-customer p {
   margin: 0;
   color: #68756c;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -603,7 +603,7 @@
   display: block;
   margin-bottom: 12px;
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
   letter-spacing: 1px;
 }
@@ -615,7 +615,7 @@
   padding: 9px 0;
   border-top: 1px solid #e1ebe3;
   color: #526157;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -631,7 +631,7 @@
   flex-direction: column;
   gap: 8px;
   color: #526157;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -644,7 +644,7 @@
   border-radius: 6px;
   background: #ffffff;
   color: #173e28;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .merchandise-payment-note,
@@ -654,7 +654,7 @@
   border-radius: 6px;
   background: #fff7e8;
   color: #8a610e;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -702,15 +702,15 @@
 
 .merchandise-modal-heading span {
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
   letter-spacing: 1.5px;
 }
 
 .merchandise-modal-heading h3 {
   margin: 4px 0 0;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 25px;
   font-weight: 400;
 }
@@ -751,7 +751,7 @@
   flex-direction: column;
   gap: 9px;
   color: #405348;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -771,7 +771,7 @@
   outline: none;
   background: #ffffff;
   color: #17251c;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 400;
   letter-spacing: normal;
 }
@@ -809,7 +809,7 @@
   max-width: 65%;
   border: none;
   background: transparent;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .merchandise-image-preview {
@@ -831,7 +831,7 @@
 .merchandise-form-hint {
   margin: 8px 0 0;
   color: #78847b;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: normal;
 }
@@ -849,7 +849,7 @@
 .merchandise-stock-section h4 {
   margin: 0 0 7px;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 20px;
   font-weight: 400;
 }
@@ -857,7 +857,7 @@
 .merchandise-stock-section > p {
   margin: 0 0 17px;
   color: #78847b;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -878,8 +878,8 @@
   background: #176b3a;
   color: #ffffff;
   text-align: center;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
   font-weight: 400;
   letter-spacing: 1px;
 }
@@ -889,12 +889,12 @@
   border-bottom: 1px solid #e5ece6;
   text-align: center;
   color: #173e28;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .merchandise-stock-table td:first-child {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 16px;
 }
 
@@ -907,7 +907,7 @@
   text-align: center;
   color: #173e28;
   background: #ffffff;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 /* MODAL ACTIONS */
@@ -930,7 +930,7 @@
   border-radius: 7px;
   background: #ffffff;
   color: #526157;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -967,7 +967,7 @@
   }
 
   .merchandise-brand span {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .merchandise-brand h1 {
@@ -976,7 +976,7 @@
 
   .merchandise-back {
     padding: 10px 12px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .merchandise-content {
@@ -1006,7 +1006,7 @@
   }
 
   .merchandise-stat span {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .merchandise-panel {
@@ -1066,17 +1066,17 @@
 
 @media (max-width: 380px) {
   .merchandise-brand h1 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .merchandise-brand span {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .merchandise-back {
     gap: 5px;
     padding: 9px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .merchandise-stats {

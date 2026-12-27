@@ -51,7 +51,7 @@
   border-radius: 30px;
   background: rgba(255,255,255,0.12);
   color: #E1F5E7;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -123,7 +123,7 @@
 
 .member-dashboard-eyebrow {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -138,7 +138,7 @@
 .member-dashboard-heading p {
   margin: 0;
   color: #555F58;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -154,7 +154,7 @@
   border-radius: 30px;
   background: #FFFFFF;
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   transition: 0.25s ease;
@@ -178,7 +178,7 @@
   border-radius: 30px;
   background: #FFFFFF;
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -218,7 +218,7 @@
   border: 1px solid transparent;
   border-radius: 30px;
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   text-decoration: none;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -279,7 +279,7 @@
   border-radius: 30px;
   background: #EAF5EC;
   color: #008C32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   text-transform: capitalize;
 }
@@ -318,7 +318,7 @@
   display: block;
   margin-bottom: 7px;
   color: #59645C;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -326,7 +326,7 @@
 .member-detail strong {
   display: block;
   color: #101510;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -349,7 +349,7 @@
   padding: 13px 21px;
   border: 1px solid transparent;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -392,7 +392,7 @@
 
 .member-edit-field label {
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -407,7 +407,7 @@
   background: #FFFFFF;
   color: #101510;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .member-edit-field input:focus {
@@ -423,7 +423,7 @@
 
 .member-edit-field small {
   color: #59645C;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .member-edit-actions {
@@ -456,7 +456,7 @@
   margin-bottom: 20px;
   padding: 14px 18px;
   border-radius: 12px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -497,7 +497,7 @@
   border-radius: 30px;
   background: #E5F3E9;
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -512,7 +512,7 @@
 .member-events-heading p {
   margin: 0;
   color: #4D584F;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -552,7 +552,7 @@
   border-radius: 30px;
   background: #EAF5EC;
   color: #008C32;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -570,7 +570,7 @@
   min-height: 45px;
   margin: 0;
   color: #424B44;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -590,7 +590,7 @@
   align-items: flex-start;
   gap: 9px;
   color: #424B44;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -628,7 +628,7 @@
   border-radius: 0 8px 8px 0;
   background: #EAF5EC;
   color: #101510;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.7;
   white-space: pre-line;
@@ -652,7 +652,7 @@
 .member-event-booking label,
 .member-event-payment label {
   color: #101510;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -692,7 +692,7 @@
 .member-event-payment small {
   margin: 0;
   color: #26352A;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -706,7 +706,7 @@
   border-radius: 30px;
   background: #008C32;
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -734,7 +734,7 @@
   border-radius: 15px;
   background: #FFFFFF;
   color: #59645C;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   text-align: center;
 }
@@ -749,7 +749,7 @@
   border-radius: 30px;
   background: #FFFFFF;
   color: #008C32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   transition: 0.2s ease;
@@ -763,7 +763,7 @@
 .member-events-error {
   margin-bottom: 15px;
   color: #9B1C1C;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -816,7 +816,7 @@
   gap: 8px;
   margin: 7px 0;
   color: #424B44;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -835,7 +835,7 @@
   border-radius: 30px;
   background: #EAF5EC;
   color: #005C24;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -859,7 +859,7 @@
   display: block;
   margin: 7px 0;
   color: #26352A;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -878,7 +878,7 @@
 .member-ticket-list h4 {
   margin: 0 0 12px;
   color: #005C24;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -919,13 +919,13 @@
 
 .member-ticket-info strong {
   color: #101510;
-  font-size: 13px;
+  font-size: 15px;
   overflow-wrap: anywhere;
 }
 
 .member-ticket-info span {
   color: #005C24;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   overflow-wrap: anywhere;
 }
@@ -938,7 +938,7 @@
   border-radius: 12px;
   background: #F8FBF9;
   color: #6B6250;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -962,7 +962,7 @@
 
 .member-privileges-heading > span {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -976,7 +976,7 @@
 
 .member-privileges-heading p {
   color: #454D47;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -1016,14 +1016,14 @@
 .member-privilege-card h3 {
   margin: 0 0 10px;
   color: #005C24;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
 .member-privilege-card p {
   margin: 0;
   color: #424B44;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -1037,14 +1037,14 @@
 
 .member-privileges-footer strong {
   color: #FFFFFF;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 1.5px;
 }
 
 .member-privileges-footer p {
   margin: 8px 0 0;
   color: #D9F5DF;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -1092,7 +1092,7 @@
 .member-testimonial-intro p {
   margin: 0;
   color: #555F58;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -1110,7 +1110,7 @@
 
 .member-testimonial-status > span {
   color: #555555;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.7px;
 }
@@ -1118,7 +1118,7 @@
 .member-testimonial-status strong {
   padding: 8px 14px;
   border-radius: 30px;
-  font-size: 11px;
+  font-size: 14px;
   text-transform: uppercase;
 }
 
@@ -1155,7 +1155,7 @@
 .member-testimonial-name label,
 .member-testimonial-field label {
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -1168,7 +1168,7 @@
 .member-testimonial-name small,
 .member-testimonial-field small {
   color: #59645C;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1188,7 +1188,7 @@
   background: #FFFFFF;
   color: #101510;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   resize: vertical;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1222,7 +1222,7 @@
 
 .member-testimonial-photo-field label {
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -1232,12 +1232,12 @@
   max-width: 100%;
   color: #101510;
   font: inherit;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .member-testimonial-photo-field small {
   color: #555F58;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1259,7 +1259,7 @@
   border-radius: 10px;
   background: #F8FBF9;
   color: #4D594F;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   cursor: pointer;
 }
@@ -1284,7 +1284,7 @@
   border-radius: 30px;
   background: #008C32;
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -1305,7 +1305,7 @@
 .member-testimonial-note {
   margin: -8px 0 0;
   color: #59645C;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -1335,7 +1335,7 @@
 .member-dashboard-message p {
   margin: 0;
   color: #424B44;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -1361,7 +1361,7 @@
 
 .member-dashboard-loading p {
   color: #005C24;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -1430,7 +1430,7 @@
   }
 
   .member-dashboard-hero p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .member-dashboard-hero-icon {
@@ -1460,7 +1460,7 @@
     justify-content: flex-start;
     min-width: 0;
     padding: 10px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .member-dashboard-heading {
@@ -1484,7 +1484,7 @@
     min-width: 0;
     margin: 0;
     padding: 11px 8px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .member-profile-card {
@@ -1555,7 +1555,7 @@
 
   .member-event-promo-caption {
     padding: 12px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .member-event-booking {
@@ -1595,11 +1595,11 @@
   }
 
   .member-ticket-info strong {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .member-ticket-info span {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .member-booking-summary {
@@ -1626,7 +1626,7 @@
   }
 
   .member-privileges-footer strong {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
@@ -1681,7 +1681,7 @@
   .member-quick-nav a {
     gap: 5px;
     padding: 9px 7px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .member-event-card {

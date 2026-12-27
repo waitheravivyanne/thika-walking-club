@@ -32,7 +32,7 @@
 
 .activities-hero h1 {
   color: #005C24;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(55px, 8vw, 95px);
   margin: 22px 0;
   line-height: 1.05;
@@ -47,12 +47,12 @@
   margin-bottom: 30px;
   max-width: 570px;
   line-height: 1.9;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .activities-hero .eyebrow {
   color: #008C32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -70,13 +70,13 @@
 .activities-intro .section-title {
   margin: 18px 0;
   color: #005C24;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .activities-intro .section-subtitle {
   max-width: 700px;
   color: #555555;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -142,7 +142,7 @@
   background: #008C32;
   color: #FFFFFF;
   padding: 8px 13px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 1.2px;
   border-radius: 4px;
@@ -165,7 +165,7 @@
 
 .twc-activity-content h3 {
   color: #005C24;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 25px;
   margin-bottom: 13px;
   letter-spacing: 0.4px;
@@ -173,7 +173,7 @@
 
 .twc-activity-content p {
   color: #555555;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
   margin-bottom: 15px;
   flex: 1;
@@ -189,7 +189,7 @@
   padding-top: 17px;
   border-top: 1px solid #DCEBDD;
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.8px;
   text-decoration: none;
@@ -225,7 +225,7 @@
 }
 
 .activity-placeholder span {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   text-transform: uppercase;
   color: #005C24;
@@ -246,7 +246,7 @@
 
 .activities-cta h2 {
   color: #005C24;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(35px, 6vw, 65px);
   margin: 20px 0;
   line-height: 1.15;
@@ -261,7 +261,7 @@
   margin: 0 auto 30px;
   max-width: 600px;
   line-height: 1.9;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .activities-cta .btn {
@@ -312,7 +312,7 @@
   }
 
   .activities-hero p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .activities-intro {

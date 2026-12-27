@@ -9,7 +9,7 @@
   min-height: 100vh;
   background: #f4f8f4;
   color: #17251c;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   padding-bottom: 35px;
 }
 
@@ -48,7 +48,7 @@
 .admin-brand span {
   display: block;
   color: #64736a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 17px;
   letter-spacing: 2px;
 }
@@ -56,7 +56,7 @@
 .admin-brand h1 {
   margin: 3px 0 0;
   color: #155c35;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 27px;
   letter-spacing: 1px;
 }
@@ -71,8 +71,8 @@
   border-radius: 7px;
   background: #176b3a;
   color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -106,7 +106,7 @@
   display: inline-block;
   margin-bottom: 10px;
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 17px;
   letter-spacing: 2px;
 }
@@ -114,7 +114,7 @@
 .admin-welcome h2 {
   margin: 0 0 12px;
   color: #153c27;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(30px, 4vw, 43px);
   font-weight: 400;
   letter-spacing: 0.5px;
@@ -124,7 +124,7 @@
   max-width: 620px;
   margin: 0;
   color: #68756c;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -138,8 +138,8 @@
   border-radius: 7px;
   background: #ffffff;
   color: #176b3a;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s ease;
@@ -161,7 +161,7 @@
   padding: 15px 18px;
   margin-bottom: 25px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .admin-message.error {
@@ -191,7 +191,7 @@
   border-radius: 13px;
   background: #ffffff;
   color: #17251c;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   cursor: pointer;
   transition: 0.25s ease;
 }
@@ -222,15 +222,15 @@
   display: block;
   margin-bottom: 7px;
   color: #78847b;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
   letter-spacing: 1.5px;
 }
 
 .admin-card-content h3 {
   margin: 0 0 7px;
   color: #173e28;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
   font-weight: 400;
 }
@@ -239,7 +239,7 @@
   display: block;
   margin: 4px 0;
   color: #176b3a;
-  font-family: 'Anton', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 34px;
   font-weight: 400;
 }
@@ -247,7 +247,7 @@
 .admin-card-content p {
   margin: 3px 0 18px;
   color: #78847b;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .admin-card-link {
@@ -260,7 +260,7 @@
   gap: 10px;
   border-top: 1px solid #edf1ed;
   color: #176b3a;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 17px;
   letter-spacing: 1px;
 }
@@ -281,8 +281,8 @@
 .admin-dashboard-footer p {
   margin: 0;
   color: #68756c;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
   letter-spacing: 1.5px;
 }
 
@@ -327,7 +327,7 @@
   }
 
   .admin-brand span {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .admin-brand h1 {
@@ -336,7 +336,7 @@
 
   .admin-logout {
     padding: 10px 13px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .admin-content {
@@ -349,7 +349,7 @@
   }
 
   .admin-welcome p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .admin-management-card {

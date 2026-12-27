@@ -8,7 +8,7 @@
   min-height: 100vh;
   background: #F7FBF8;
   color: #101510;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Cormorant Garamond', serif;
 }
 
 /* HEADER */
@@ -36,7 +36,7 @@
 }
 
 .testimonials-header-brand span {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -60,7 +60,7 @@
   border-radius: 7px;
   background: #005C24;
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -99,7 +99,7 @@
 
 .testimonials-welcome > div > span {
   color: #008C32;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 2px;
 }
@@ -113,7 +113,7 @@
 .testimonials-welcome p {
   margin: 0;
   color: #68736A;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -152,7 +152,7 @@
 
 .testimonials-stat-card span {
   color: #68736A;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.6px;
 }
@@ -192,7 +192,7 @@
   margin-bottom: 22px;
   padding: 15px 18px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -227,7 +227,7 @@
 
 .testimonials-list-heading > div > span {
   color: #68736A;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .testimonials-filter {
@@ -235,7 +235,7 @@
   align-items: center;
   gap: 10px;
   color: #005C24;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.7px;
 }
@@ -248,7 +248,7 @@
   background: #FFFFFF;
   color: #101510;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -282,7 +282,7 @@
   max-width: 420px;
   margin: 0;
   color: #68736A;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -339,7 +339,7 @@
 
 .admin-testimonial-member span {
   color: #849087;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.8px;
 }
@@ -347,7 +347,7 @@
 .admin-testimonial-status {
   padding: 7px 13px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -383,7 +383,7 @@
 .admin-testimonial-message p {
   margin: 0;
   color: #38433B;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -395,7 +395,7 @@
   gap: 8px;
   padding-bottom: 18px;
   color: #778078;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .admin-testimonial-actions {
@@ -418,7 +418,7 @@
   border: none;
   border-radius: 7px;
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.4px;
   cursor: pointer;
@@ -452,7 +452,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -485,11 +485,11 @@
   }
 
   .testimonials-header-brand h1 {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .testimonials-header-brand span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .testimonials-header-brand > svg {
@@ -534,7 +534,7 @@
   }
 
   .testimonials-stat-card span {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .testimonials-stat-card strong {
@@ -564,7 +564,7 @@
   }
 
   .admin-testimonial-message p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .admin-testimonial-actions {
@@ -594,7 +594,7 @@
   gap: 9px;
   margin-bottom: 15px;
   color: #005C24;
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: 0.6px;
 }
 
@@ -612,7 +612,7 @@
   display: block;
   margin-bottom: 9px;
   color: #005C24;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.8px;
 }
@@ -633,7 +633,7 @@
 .admin-testimonial-no-photos {
   margin: 0;
   color: #68736A;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .admin-testimonial-photo-consent {
@@ -643,7 +643,7 @@
   margin-top: 16px;
   padding: 12px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
 }
 

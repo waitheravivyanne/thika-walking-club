@@ -26,7 +26,7 @@
 
 .analytics-brand span {
   color: #39b54a;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -53,7 +53,7 @@
 
 .analytics-eyebrow {
   color: #008c32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -136,7 +136,7 @@
 }
 
 .analytics-stat-top span {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.7px;
 }
@@ -153,7 +153,7 @@
 .analytics-stat-card p {
   margin: 0;
   color: #444;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -176,7 +176,7 @@
 }
 
 .analytics-panel-heading span:first-child {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -192,7 +192,7 @@
   background: #eaf5ec;
   color: #005c24;
   border-radius: 5px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -241,7 +241,7 @@
 
 .analytics-chart-column > span {
   color: #555;
-  font-size: 9px;
+  font-size: 12px;
   white-space: nowrap;
   transform: rotate(-35deg);
   transform-origin: top center;
@@ -250,7 +250,7 @@
 .analytics-chart-note {
   margin: 20px 0 0;
   color: #555;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .analytics-empty {
@@ -295,19 +295,19 @@
   background: #eaf5ec;
   color: #005c24;
   border-radius: 50%;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
 }
 
 .analytics-page-name strong {
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .analytics-page-views {
   flex-shrink: 0;
   color: #005c24;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
 }
 
@@ -330,7 +330,7 @@
 .analytics-privacy-note p {
   margin: 0;
   color: #263d2b;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -338,7 +338,7 @@
   padding: 25px 10px;
   color: #555;
   text-align: center;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -381,7 +381,7 @@
   }
 
   .analytics-stat-top span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .analytics-stat-top svg {
@@ -395,7 +395,7 @@
   }
 
   .analytics-stat-card p {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .analytics-panel {
@@ -411,11 +411,11 @@
   }
 
   .analytics-page-name strong {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .analytics-page-views {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 

@@ -39,7 +39,7 @@
 
 .member-login-eyebrow {
   color: #008C32;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -54,7 +54,7 @@
   margin: 0 auto 28px;
   max-width: 380px;
   color: #666666;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -67,7 +67,7 @@
   display: block;
   margin-bottom: 8px;
   color: #101510;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -154,7 +154,7 @@
   border-radius: 8px;
   background: #008C32;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.7px;
   cursor: pointer;
@@ -193,7 +193,7 @@
   margin-bottom: 22px;
   border-radius: 9px;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -216,7 +216,7 @@
 .member-login-register {
   margin: 24px 0 12px;
   color: #666666;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .member-login-register a,
@@ -234,7 +234,7 @@
 .member-login-home {
   display: inline-block;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 @media (max-width: 520px) {
