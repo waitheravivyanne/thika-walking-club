@@ -46,6 +46,7 @@ function Navbar() {
     { name: 'ABOUT', path: '/about' },
     { name: 'EVENTS', path: '/events' },
     { name: 'GALLERY', path: '/gallery' },
+    { name: 'VIDEOS', path: '/videos' },
     { name: 'PARTNERSHIPS', path: '/partnerships' },
     { name: 'SHOP', path: '/shop' },
     { name: 'PERSONAL TRAINING', path: '/personal-training' },

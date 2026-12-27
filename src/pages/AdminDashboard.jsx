@@ -10,7 +10,8 @@ import {
   RefreshCw,
   ArrowRight,
   ShieldCheck,
-  BarChart3
+  BarChart3,
+  Video
 } from 'lucide-react';
 
 import AdminNavbar from '../components/AdminNavbar';
@@ -247,6 +248,28 @@ function AdminDashboard() {
               <ArrowRight size={18} />
             </div>
           </button>
+
+          {/* VIDEO MANAGEMENT */}
+<button
+  className="admin-management-card"
+  onClick={() => navigate('/admin/videos')}
+>
+  <div className="admin-card-icon">
+    <Video size={32} />
+  </div>
+
+  <div className="admin-card-content">
+    <span>WEBSITE MEDIA</span>
+    <h3>Videos</h3>
+    <strong>→</strong>
+    <p>Upload videos and manage the website video library</p>
+  </div>
+
+  <div className="admin-card-link">
+    MANAGE VIDEOS
+    <ArrowRight size={18} />
+  </div>
+</button>
 
           {/* WEBSITE ANALYTICS */}
           <button

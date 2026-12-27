@@ -15,6 +15,7 @@ from routes.activation import activation_bp
 from routes.feedback import feedback_bp
 from routes.events import events_bp
 from routes.photos import photos_bp
+from routes.videos import videos_bp
 from routes.merchandise import merchandise_bp
 from routes.testimonials import testimonials_bp
 from routes.advertisements import advertisements_bp
@@ -99,6 +100,11 @@ def create_app():
     app.register_blueprint(
         photos_bp,
         url_prefix="/api/photos"
+    )
+
+    app.register_blueprint(
+        videos_bp,
+        url_prefix="/api/videos"
     )
     app.register_blueprint(
     merchandise_bp,

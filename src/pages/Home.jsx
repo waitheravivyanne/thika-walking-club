@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
@@ -24,6 +23,7 @@ function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [testimonials, setTestimonials] = useState([]);
   const [advertisements, setAdvertisements] = useState([]);
+  const [featuredVideos, setFeaturedVideos] = useState([]);
 
   // LOAD APPROVED AND ACTIVE ADVERTISEMENTS
   useEffect(() => {
@@ -78,7 +78,9 @@ function Home() {
         const data = await response.json();
 
         setTestimonials(
-          Array.isArray(data.testimonials) ? data.testimonials : []
+          Array.isArray(data.testimonials)
+            ? data.testimonials
+            : []
         );
 
         setActiveTestimonial(0);
@@ -91,6 +93,41 @@ function Home() {
     };
 
     loadTestimonials();
+
+    return () => controller.abort();
+  }, []);
+
+  // LOAD FEATURED PUBLISHED VIDEOS
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadFeaturedVideos = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/api/videos/?featured=true`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error('Unable to load featured videos.');
+        }
+
+        const result = await response.json();
+
+        setFeaturedVideos(
+          Array.isArray(result.videos)
+            ? result.videos
+            : []
+        );
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to load featured videos:', error);
+          setFeaturedVideos([]);
+        }
+      }
+    };
+
+    loadFeaturedVideos();
 
     return () => controller.abort();
   }, []);
@@ -217,7 +254,7 @@ function Home() {
               <br /><br />
               <strong>Laurence Kinyua:</strong> "Welcome to Thika Walking Club! We bring people together through walking, hiking and boot camps to promote physical, mental and social wellness. Through community, connection and partnerships, we make healthy living accessible and enjoyable for everyone.
 
-<strong>Walk. Connect. Grow. Be healthier. Join us!</strong>"
+              <strong>Walk. Connect. Grow. Be healthier. Join us!</strong>"
             </p>
 
             <p className="president-message">
@@ -533,6 +570,74 @@ function Home() {
 
         </div>
       </section>
+
+      {/* FEATURED TWC VIDEOS */}
+      {featuredVideos.length > 0 && (
+        <section className="home-videos-section">
+          <div className="container">
+
+            <div className="home-videos-heading">
+              <span className="eyebrow">WATCH OUR STORIES</span>
+
+              <h2 className="section-title">
+                LIFE IN
+                <span className="highlight"> MOTION.</span>
+              </h2>
+
+              <p className="section-subtitle">
+                Experience our walks, events, workouts and community
+                moments through the TWC video collection.
+              </p>
+            </div>
+
+            <div className="home-videos-grid">
+              {featuredVideos.slice(0, 3).map((video) => (
+                <article className="home-video-card" key={video.id}>
+
+                  <div className="home-video-player">
+                    {video.source_type === 'youtube' ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${video.youtube_id}`}
+                        title={video.title}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <video
+                        src={video.video_url}
+                        poster={video.thumbnail_url || undefined}
+                        controls
+                        preload="metadata"
+                        playsInline
+                      />
+                    )}
+                  </div>
+
+                  <div className="home-video-details">
+                    <span>{video.category}</span>
+
+                    <h3>{video.title}</h3>
+
+                    <p>
+                      {video.description || 'Discover another TWC moment.'}
+                    </p>
+                  </div>
+
+                </article>
+              ))}
+            </div>
+
+            <div className="home-videos-action">
+              <Link to="/videos" className="btn btn-primary">
+                EXPLORE ALL VIDEOS <ArrowRight size={18} />
+              </Link>
+            </div>
+
+          </div>
+        </section>
+      )}
 
       {/* MERCHANDISE */}
       <section className="shop-section">

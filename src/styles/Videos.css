@@ -1,0 +1,326 @@
+/* =====================================================
+   THIKA WALKING CLUB
+   PUBLIC VIDEO LIBRARY
+===================================================== */
+
+.twc-videos-page {
+  background: #FFFFFF;
+  color: #171717;
+  font-family: 'Poppins', sans-serif;
+}
+
+.videos-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(100deg, rgba(0,35,14,0.94), rgba(0,92,36,0.76)),
+    url('/images/optimized/CAROUSEL.webp') center 45% / cover no-repeat;
+  color: #FFFFFF;
+  padding: 70px 7%;
+}
+
+.videos-hero-content {
+  width: min(850px, 100%);
+}
+
+.videos-hero .eyebrow,
+.videos-page-heading .eyebrow,
+.videos-community-cta .eyebrow {
+  display: block;
+  color: #39B54A;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.videos-hero h1 {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.videos-hero h1 span {
+  display: block;
+  color: #39B54A;
+}
+
+.videos-hero p {
+  max-width: 650px;
+  color: #EAF5EC;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 22px 0 28px;
+}
+
+.videos-hero-button,
+.videos-community-cta > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #39B54A;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: 0.2s ease;
+}
+
+.videos-hero-button:hover,
+.videos-community-cta > a:hover {
+  background: #FFFFFF;
+  color: #005C24;
+}
+
+.videos-library-section {
+  width: min(1250px, 90%);
+  margin: 75px auto;
+  scroll-margin-top: 35px;
+}
+
+.videos-page-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 42px;
+}
+
+.videos-page-heading h2 {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.videos-page-heading h2 span {
+  color: #008C32;
+}
+
+.videos-page-heading p {
+  color: #68736A;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.videos-category-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 17px;
+  background: #F7FBF8;
+  border: 1px solid #E1EAE3;
+  border-radius: 9px;
+}
+
+.videos-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #005C24;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.videos-category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.videos-category-buttons button {
+  border: 1px solid #D3E2D6;
+  background: #FFFFFF;
+  color: #34513B;
+  border-radius: 5px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.videos-category-buttons button:hover,
+.videos-category-buttons button.active {
+  background: #005C24;
+  border-color: #005C24;
+  color: #FFFFFF;
+}
+
+.public-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.public-video-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E1EAE3;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 40, 15, 0.06);
+}
+
+.public-video-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101510;
+}
+
+.public-video-player iframe,
+.public-video-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.public-video-details {
+  padding: 21px;
+}
+
+.public-video-category {
+  display: inline-block;
+  background: #EAF5EC;
+  color: #005C24;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.public-video-details h3 {
+  margin: 13px 0 8px;
+  color: #171717;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.public-video-details p {
+  color: #68736A;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.videos-page-empty {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #748078;
+  padding: 30px 20px;
+}
+
+.videos-page-empty svg {
+  color: #008C32;
+}
+
+.videos-page-empty h3 {
+  color: #303B32;
+  font-size: 20px;
+}
+
+.videos-page-empty.error {
+  color: #A51F1F;
+}
+
+.videos-community-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 55px 7%;
+  background: #101510;
+  color: #FFFFFF;
+}
+
+.videos-community-cta > div {
+  max-width: 700px;
+}
+
+.videos-community-cta h2 {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 4vw, 43px);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.videos-community-cta p {
+  color: #D6E2D8;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.videos-community-cta > a {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .videos-hero {
+    min-height: 350px;
+    padding: 55px 6%;
+  }
+
+  .videos-library-section {
+    width: 92%;
+    margin: 50px auto;
+  }
+
+  .public-videos-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .videos-category-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .videos-community-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 42px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .videos-hero h1 {
+    font-size: 42px;
+  }
+
+  .videos-hero p {
+    font-size: 14px;
+  }
+
+  .videos-category-buttons {
+    width: 100%;
+  }
+
+  .videos-category-buttons button {
+    flex: 1 1 auto;
+  }
+
+  .public-video-details {
+    padding: 17px;
+  }
+}

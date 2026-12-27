@@ -19,6 +19,7 @@ function AdminNavbar() {
     { label: 'Activities', path: '/activities' },
     { label: 'Events', path: '/events' },
     { label: 'Gallery', path: '/gallery' },
+    { label: 'Videos', path: '/videos' },
     { label: 'Shop', path: '/shop' },
     { label: 'Contact', path: '/contact' }
   ];
@@ -33,6 +34,7 @@ function AdminNavbar() {
     { label: 'Testimonials', path: '/admin/testimonials' },
     { label: 'Event Management', path: '/admin/events' },
     { label: 'Photo Manager', path: '/admin/photos' },
+    { label: 'Video Manager', path: '/admin/videos' },
     { label: 'Advertisements', path: '/admin/advertisements' },
     { label: 'Personal Training', path: '/admin/training' }
   ];

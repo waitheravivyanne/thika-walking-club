@@ -38,6 +38,8 @@ import AdminTraining from './pages/AdminTraining';
 import Advertise from './pages/Advertise';
 import PersonalTraining from './pages/PersonalTraining';
 import AdminAnalytics from './pages/AdminAnalytics';
+import Videos from './pages/Videos';
+import AdminVideos from './pages/AdminVideos';
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
@@ -149,6 +151,7 @@ function AppContent() {
     '/admin/testimonials',
     '/admin/events',
     '/admin/photos',
+    '/admin/videos',
     '/admin/advertisements',
     '/admin/training',
     '/admin/analytics'
@@ -192,6 +195,8 @@ function AppContent() {
         <Route path="/admin/testimonials" element={<AdminTestimonials />} />
         <Route path="/admin/events" element={<AdminEvents />} />
         <Route path="/admin/photos" element={<AdminPhotos />} />
+        <Route path="/videos" element={<Videos />} />
+        <Route path="/admin/videos" element={<AdminVideos />} />
 
         {/* ADMIN ADVERTISEMENTS AND TRAINING */}
         <Route

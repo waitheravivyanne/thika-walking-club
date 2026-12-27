@@ -291,6 +291,79 @@ class WebsitePhoto(db.Model):
         nullable=False
     )
 
+class WebsiteVideo(db.Model):
+    __tablename__ = "website_videos"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+
+    category = db.Column(
+        db.String(50),
+        nullable=False,
+        default="Community"
+    )
+
+    source_type = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    video_url = db.Column(
+        db.String(1000),
+        nullable=False
+    )
+
+    youtube_id = db.Column(
+        db.String(50),
+        nullable=True
+    )
+
+    cloudinary_public_id = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    original_filename = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    thumbnail_url = db.Column(
+        db.String(1000),
+        nullable=True
+    )
+
+    thumbnail_public_id = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    is_featured = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
+    is_published = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
 
 class Testimonial(db.Model):
     __tablename__ = "testimonials"
